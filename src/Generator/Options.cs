@@ -210,6 +210,13 @@ namespace CppSharp
         /// </summary>
         public CommentKind? CommentKind;
 
+        /// <summary>
+        /// Adds the Doxygen group of a declaration (the group's name or title and
+        /// the description from the comment that opens the group) to the remarks
+        /// of the declaration's documentation, like Doxygen's DISTRIBUTE_GROUP_DOC.
+        /// </summary>
+        public bool GenerateCommentGroupRemarks { get; set; } = true;
+
         public Encoding Encoding { get; set; } = Encoding.UTF8;
 
         public bool IsCSharpGenerator => GeneratorKind == GeneratorKind.CSharp;

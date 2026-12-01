@@ -51,7 +51,8 @@ namespace CppSharp.Passes
                 Access = field.Access,
                 Field = field,
                 AssociatedDeclaration = field,
-                Comment = field.Comment
+                Comment = field.Comment,
+                CommentGroup = field.CommentGroup
             };
 
             if (Options.GeneratorKind == GeneratorKind.C ||

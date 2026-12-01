@@ -63,6 +63,7 @@ namespace AST {
 
     class DeclarationContext;
     class RawComment;
+    class DocCommentGroup;
     class PreprocessedEntity;
 
     class ExpressionObsolete;
@@ -95,6 +96,7 @@ namespace AST {
         VECTOR(Declaration*, Redeclarations)
         void* originalPtr;
         RawComment* comment;
+        DocCommentGroup* commentGroup;
     };
 
     class Class;

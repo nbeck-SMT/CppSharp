@@ -250,6 +250,33 @@ namespace CppSharp { namespace CppParser { namespace AST {
         FullComment* fullCommentBlock;
     };
 
+    enum class DocCommentGroupKind
+    {
+        Unnamed,
+        Member,
+        DefGroup,
+        AddToGroup,
+        WeakGroup
+    };
+
+    /// A Doxygen group, delimited by an opening and a closing group marker.
+    class CS_API DocCommentGroup
+    {
+    public:
+        DocCommentGroup();
+        DocCommentGroupKind kind;
+        /// The header text of a member group, or the identifier of a defgroup,
+        /// addtogroup or weakgroup group. Empty for unnamed groups.
+        std::string name;
+        /// The optional title of a defgroup, addtogroup or weakgroup group.
+        std::string title;
+        /// Documentation text of the comment that opens the group, without the
+        /// grouping command and the markers. Lines are separated by newlines.
+        std::string description;
+        /// The group that encloses this group, if any.
+        DocCommentGroup* parent;
+    };
+
 #pragma region Commands
 
 #pragma endregion

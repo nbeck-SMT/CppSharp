@@ -38,6 +38,7 @@ class FunctionTemplateSpecializationInfo;
 class PreprocessingRecord;
 class PreprocessedEntity;
 class RawComment;
+class DocCommentGroup;
 class TemplateSpecializationTypeLoc;
 class TemplateArgumentList;
 class VTableLayout;
@@ -161,6 +162,8 @@ namespace CppSharp { namespace CppParser {
 
         void HandleOriginalText(const clang::Decl* D, AST::Declaration* Decl);
         void HandleComments(const clang::Decl* D, AST::Declaration* Decl);
+        AST::DocCommentGroup* WalkDocCommentGroup(const clang::DocCommentGroup* G, const clang::Decl* D);
+        bool IsDocCommentGroupMarkup(const clang::RawComment* RC);
         void HandleDiagnostics(ParserResult* res);
 
         ParserResultKind ReadSymbols(llvm::StringRef File,
@@ -192,6 +195,7 @@ namespace CppSharp { namespace CppParser {
         std::unordered_map<const clang::TemplateTemplateParmDecl*, AST::TemplateTemplateParameter*> walkedTemplateTemplateParameters;
         std::unordered_map<const clang::NonTypeTemplateParmDecl*, AST::NonTypeTemplateParameter*> walkedNonTypeTemplateParameters;
         std::unordered_map<const clang::ParmVarDecl*, AST::Parameter*> walkedParameters;
+        std::unordered_map<const clang::DocCommentGroup*, AST::DocCommentGroup*> walkedDocCommentGroups;
         std::unordered_set<std::string> supportedStdTypes;
         std::unordered_set<std::string> supportedFunctionTemplates;
     };

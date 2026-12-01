@@ -17,10 +17,12 @@ namespace CppSharp
         {
             enum class ArchType;
             enum class CommentKind;
+            enum class DocCommentGroupKind;
             enum class RawCommentKind;
             ref class BlockCommandComment;
             ref class BlockContentComment;
             ref class Comment;
+            ref class DocCommentGroup;
             ref class FullComment;
             ref class HTMLEndTagComment;
             ref class HTMLStartTagComment;
@@ -56,6 +58,15 @@ namespace CppSharp
                 JavaDoc = 5,
                 Qt = 6,
                 Merged = 7
+            };
+
+            public enum class DocCommentGroupKind
+            {
+                Unnamed = 0,
+                Member = 1,
+                DefGroup = 2,
+                AddToGroup = 3,
+                WeakGroup = 4
             };
 
             public enum class CommentKind
@@ -792,6 +803,73 @@ namespace CppSharp
                 {
                     CppSharp::Parser::AST::FullComment^ get();
                     void set(CppSharp::Parser::AST::FullComment^);
+                }
+
+            protected:
+
+                bool __ownsNativeInstance;
+            };
+
+            /// <summary>A Doxygen group, delimited by an opening and a closing group marker.</summary>
+            public ref class DocCommentGroup : ICppInstance
+            {
+            public:
+
+                property class ::CppSharp::CppParser::AST::DocCommentGroup* NativePtr;
+                property ::System::IntPtr __Instance
+                {
+                    virtual ::System::IntPtr get();
+                    virtual void set(::System::IntPtr instance);
+                }
+
+                DocCommentGroup(class ::CppSharp::CppParser::AST::DocCommentGroup* native);
+                DocCommentGroup(class ::CppSharp::CppParser::AST::DocCommentGroup* native, bool ownNativeInstance);
+                static DocCommentGroup^ __CreateInstance(::System::IntPtr native);
+                static DocCommentGroup^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+                DocCommentGroup();
+
+                DocCommentGroup(CppSharp::Parser::AST::DocCommentGroup^ _0);
+
+                ~DocCommentGroup();
+
+                property CppSharp::Parser::AST::DocCommentGroupKind Kind
+                {
+                    CppSharp::Parser::AST::DocCommentGroupKind get();
+                    void set(CppSharp::Parser::AST::DocCommentGroupKind);
+                }
+
+                /// <summary>
+                /// <para>The header text of a member group, or the identifier of a defgroup,</para>
+                /// <para>addtogroup or weakgroup group. Empty for unnamed groups.</para>
+                /// </summary>
+                property ::System::String^ Name
+                {
+                    ::System::String^ get();
+                    void set(::System::String^);
+                }
+
+                /// <summary>The optional title of a defgroup, addtogroup or weakgroup group.</summary>
+                property ::System::String^ Title
+                {
+                    ::System::String^ get();
+                    void set(::System::String^);
+                }
+
+                /// <summary>
+                /// <para>Documentation text of the comment that opens the group, without the</para>
+                /// <para>grouping command and the markers. Lines are separated by newlines.</para>
+                /// </summary>
+                property ::System::String^ Description
+                {
+                    ::System::String^ get();
+                    void set(::System::String^);
+                }
+
+                /// <summary>The group that encloses this group, if any.</summary>
+                property CppSharp::Parser::AST::DocCommentGroup^ Parent
+                {
+                    CppSharp::Parser::AST::DocCommentGroup^ get();
+                    void set(CppSharp::Parser::AST::DocCommentGroup^);
                 }
 
             protected:

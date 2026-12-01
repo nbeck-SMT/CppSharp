@@ -362,6 +362,16 @@ void CppSharp::Parser::AST::Declaration::Comment::set(CppSharp::Parser::AST::Raw
     ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->comment = (class ::CppSharp::CppParser::AST::RawComment*)value->NativePtr;
 }
 
+CppSharp::Parser::AST::DocCommentGroup^ CppSharp::Parser::AST::Declaration::CommentGroup::get()
+{
+    return (NativePtr->commentGroup == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::DocCommentGroup((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr->commentGroup);
+}
+
+void CppSharp::Parser::AST::Declaration::CommentGroup::set(CppSharp::Parser::AST::DocCommentGroup^ value)
+{
+    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->commentGroup = value != nullptr ? (class ::CppSharp::CppParser::AST::DocCommentGroup*)value->NativePtr : nullptr;
+}
+
 unsigned int CppSharp::Parser::AST::Declaration::PreprocessedEntitiesCount::get()
 {
     auto ___ret = ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->getPreprocessedEntitiesCount();

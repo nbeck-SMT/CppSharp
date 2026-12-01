@@ -239,3 +239,25 @@ class TestArrayParamOverrideDerived : public TestArrayParamOverrideBase
 public:
     void Method(double values[3]) override;
 };
+
+class TestCommentGroups
+{
+public:
+    /** \defgroup Shapes Shape functions
+     *  Functions working on shapes.
+     *  @{
+     */
+
+    /// \name Accessors
+    /// \{
+
+    /// Returns the area.
+    int area();
+    int perimeter();
+    /// \}
+
+    void scale();
+    /** @} */
+
+    void ungrouped();
+};

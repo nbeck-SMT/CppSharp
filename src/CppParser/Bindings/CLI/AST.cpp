@@ -1767,3 +1767,104 @@ void CppSharp::Parser::AST::RawComment::FullCommentBlock::set(CppSharp::Parser::
     ((class ::CppSharp::CppParser::AST::RawComment*)NativePtr)->fullCommentBlock = (class ::CppSharp::CppParser::AST::FullComment*)value->NativePtr;
 }
 
+CppSharp::Parser::AST::DocCommentGroup::DocCommentGroup(class ::CppSharp::CppParser::AST::DocCommentGroup* native)
+    : __ownsNativeInstance(false)
+{
+    NativePtr = native;
+}
+
+CppSharp::Parser::AST::DocCommentGroup^ CppSharp::Parser::AST::DocCommentGroup::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::DocCommentGroup((class ::CppSharp::CppParser::AST::DocCommentGroup*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::DocCommentGroup::DocCommentGroup(class ::CppSharp::CppParser::AST::DocCommentGroup* native, bool ownNativeInstance)
+    : __ownsNativeInstance(ownNativeInstance)
+{
+    NativePtr = native;
+}
+
+CppSharp::Parser::AST::DocCommentGroup^ CppSharp::Parser::AST::DocCommentGroup::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::DocCommentGroup((class ::CppSharp::CppParser::AST::DocCommentGroup*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::DocCommentGroup::~DocCommentGroup()
+{
+    delete NativePtr;
+}
+
+CppSharp::Parser::AST::DocCommentGroup::DocCommentGroup()
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::DocCommentGroup();
+}
+
+CppSharp::Parser::AST::DocCommentGroup::DocCommentGroup(CppSharp::Parser::AST::DocCommentGroup^ _0)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::DocCommentGroup*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::DocCommentGroup(__arg0);
+}
+
+::System::IntPtr CppSharp::Parser::AST::DocCommentGroup::__Instance::get()
+{
+    return ::System::IntPtr(NativePtr);
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::__Instance::set(::System::IntPtr object)
+{
+    NativePtr = (class ::CppSharp::CppParser::AST::DocCommentGroup*)object.ToPointer();
+}
+
+CppSharp::Parser::AST::DocCommentGroupKind CppSharp::Parser::AST::DocCommentGroup::Kind::get()
+{
+    return (CppSharp::Parser::AST::DocCommentGroupKind)NativePtr->kind;
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::Kind::set(CppSharp::Parser::AST::DocCommentGroupKind value)
+{
+    ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->kind = (enum ::CppSharp::CppParser::AST::DocCommentGroupKind)value;
+}
+
+::System::String^ CppSharp::Parser::AST::DocCommentGroup::Name::get()
+{
+    return clix::marshalString<clix::E_UTF8>(NativePtr->name);
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::Name::set(::System::String^ value)
+{
+    ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->name = clix::marshalString<clix::E_UTF8>(value);
+}
+
+::System::String^ CppSharp::Parser::AST::DocCommentGroup::Title::get()
+{
+    return clix::marshalString<clix::E_UTF8>(NativePtr->title);
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::Title::set(::System::String^ value)
+{
+    ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->title = clix::marshalString<clix::E_UTF8>(value);
+}
+
+::System::String^ CppSharp::Parser::AST::DocCommentGroup::Description::get()
+{
+    return clix::marshalString<clix::E_UTF8>(NativePtr->description);
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::Description::set(::System::String^ value)
+{
+    ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->description = clix::marshalString<clix::E_UTF8>(value);
+}
+
+CppSharp::Parser::AST::DocCommentGroup^ CppSharp::Parser::AST::DocCommentGroup::Parent::get()
+{
+    return (NativePtr->parent == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::DocCommentGroup((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr->parent);
+}
+
+void CppSharp::Parser::AST::DocCommentGroup::Parent::set(CppSharp::Parser::AST::DocCommentGroup^ value)
+{
+    ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->parent = value != nullptr ? (class ::CppSharp::CppParser::AST::DocCommentGroup*)value->NativePtr : nullptr;
+}

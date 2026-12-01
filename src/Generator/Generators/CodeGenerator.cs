@@ -88,10 +88,37 @@ namespace CppSharp.Generators
 
         public virtual void GenerateDeclarationCommon(Declaration decl)
         {
+            var groupRemarks = GetCommentGroupRemarks(decl);
+
             if (decl.Comment != null)
-                GenerateComment(decl.Comment);
+                GenerateComment(decl.Comment, groupRemarks);
+            else
+                GenerateRemarks(groupRemarks);
 
             GenerateDebug(decl);
+        }
+
+        /// <summary>
+        /// Returns the lines describing the Doxygen group of the declaration,
+        /// or an empty list if there is none or they are disabled.
+        /// </summary>
+        public virtual List<string> GetCommentGroupRemarks(Declaration decl)
+        {
+            var lines = new List<string>();
+
+            var group = decl.CommentGroup;
+            if (!Options.GenerateCommentGroupRemarks || group == null)
+                return lines;
+
+            if (!string.IsNullOrWhiteSpace(group.DisplayName))
+                lines.Add($"Group: {group.DisplayName.Trim()}");
+
+            if (!string.IsNullOrWhiteSpace(group.Description))
+                lines.AddRange(group.Description.Split('\n')
+                    .Select(line => line.Trim())
+                    .Where(line => line.Length > 0));
+
+            return lines;
         }
 
         public virtual void GenerateDebug(Declaration decl)
@@ -127,16 +154,28 @@ namespace CppSharp.Generators
 
         public virtual void GenerateComment(RawComment comment)
         {
+            GenerateComment(comment, null);
+        }
+
+        /// <summary>
+        /// Generates the documentation for a comment, adding the given lines to
+        /// its remarks.
+        /// </summary>
+        public virtual void GenerateComment(RawComment comment, IReadOnlyList<string> extraRemarks)
+        {
             if (comment.FullComment != null)
             {
                 PushBlock(BlockKind.BlockComment);
-                ActiveBlock.Text.Print(comment.FullComment, DocumentationCommentKind);
+                ActiveBlock.Text.Print(comment.FullComment, DocumentationCommentKind, extraRemarks);
                 PopBlock();
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(comment.BriefText))
+            {
+                GenerateRemarks(extraRemarks);
                 return;
+            }
 
             var lines = new List<string>();
 
@@ -160,7 +199,37 @@ namespace CppSharp.Generators
                 lines.Add($"<summary>{comment.BriefText}</summary>");
             }
 
+            lines.AddRange(FormatRemarks(extraRemarks));
+
             GenerateMultiLineComment(lines, CommentKind);
+        }
+
+        /// <summary>
+        /// Generates a documentation comment with only remarks.
+        /// </summary>
+        public virtual void GenerateRemarks(IReadOnlyList<string> remarks)
+        {
+            var lines = FormatRemarks(remarks);
+            if (lines.Count != 0)
+                GenerateMultiLineComment(lines, DocumentationCommentKind);
+        }
+
+        private static List<string> FormatRemarks(IReadOnlyList<string> remarks)
+        {
+            var lines = new List<string>();
+            if (remarks == null || remarks.Count == 0)
+                return lines;
+
+            if (remarks.Count == 1)
+            {
+                lines.Add($"<remarks>{HtmlEncoder.HtmlEncode(remarks[0])}</remarks>");
+                return lines;
+            }
+
+            lines.Add("<remarks>");
+            lines.AddRange(remarks.Select(line => $"<para>{HtmlEncoder.HtmlEncode(line)}</para>"));
+            lines.Add("</remarks>");
+            return lines;
         }
 
         public virtual void GenerateMultiLineComment(List<string> lines, CommentKind kind)

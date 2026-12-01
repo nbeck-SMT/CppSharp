@@ -315,6 +315,7 @@ namespace CppSharp.Passes
         private static void CombineComments(Property property)
         {
             Method getter = property.GetMethod;
+            property.CommentGroup = getter.CommentGroup ?? property.SetMethod?.CommentGroup;
             if (getter.Comment == null)
                 return;
 

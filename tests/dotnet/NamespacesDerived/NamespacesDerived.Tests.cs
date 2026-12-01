@@ -60,6 +60,31 @@ public class NamespaceDerivedTests
         TestGetIOHandlerControlSequence(testCommentsType, members);
         TestSBAttachInfo(testCommentsType, members);
         TestGlfwDestroyWindow(testCommentsType, members);
+        TestCommentGroups(testCommentsType, members);
+    }
+
+    private static void TestCommentGroups(Type testCommentsType, XElement members)
+    {
+        XElement FindMember(string prefix, string name) => members.Elements().SingleOrDefault(
+            m => m.Attribute("name").Value == $"{prefix}:{testCommentsType.FullName}.{name}");
+
+        string[] accessors = { "Group: Accessors", "Functions to read the stored values." };
+
+        XElement width = FindMember("P", "Width");
+        Assert.That(width.Element("summary").Value, Is.EqualTo("Returns the width."));
+        Assert.That(width.Element("remarks").Elements("para").Select(p => p.Value), Is.EqualTo(accessors));
+
+        XElement height = FindMember("P", "Height");
+        Assert.That(height.Element("summary"), Is.Null);
+        Assert.That(height.Element("remarks").Elements("para").Select(p => p.Value), Is.EqualTo(accessors));
+
+        // The comment opening the group documents the group, not the method after it.
+        XElement reset = FindMember("M", "Reset");
+        Assert.That(reset.Element("summary"), Is.Null);
+        Assert.That(reset.Element("remarks").Value, Is.EqualTo("Group: Functions changing state"));
+
+        // The comment closing the group does not document the method after it.
+        Assert.That(FindMember("M", "Ungrouped"), Is.Null);
     }
 
     private static void TestClassComment(Type testCommentsType, XElement members)

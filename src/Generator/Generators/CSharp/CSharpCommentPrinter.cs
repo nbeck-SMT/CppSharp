@@ -11,11 +11,21 @@ namespace CppSharp.Generators.CSharp
     {
         public static void Print(this ITextGenerator textGenerator, Comment comment, CommentKind kind)
         {
+            Print(textGenerator, comment, kind, null);
+        }
+
+        /// <summary>
+        /// Prints a comment, adding <paramref name="extraRemarks"/> as the last
+        /// lines of its remarks.
+        /// </summary>
+        public static void Print(this ITextGenerator textGenerator, Comment comment, CommentKind kind,
+            IReadOnlyList<string> extraRemarks)
+        {
             var sections = new List<Section>();
             GetCommentSections(comment, sections);
             foreach (var section in sections)
                 TrimSection(section);
-            FormatComment(textGenerator, sections, kind);
+            FormatComment(textGenerator, sections, kind, extraRemarks);
         }
 
         private static void GetCommentSections(this Comment comment, List<Section> sections)
@@ -223,7 +233,8 @@ namespace CppSharp.Generators.CSharp
             }
         }
 
-        private static void FormatComment(ITextGenerator textGenerator, List<Section> sections, CommentKind kind)
+        private static void FormatComment(ITextGenerator textGenerator, List<Section> sections, CommentKind kind,
+            IReadOnlyList<string> extraRemarks)
         {
             sections.Sort((x, y) => x.Type.CompareTo(y.Type));
 
@@ -233,6 +244,24 @@ namespace CppSharp.Generators.CSharp
 
             if (remarks.Count > 1)
                 sections.RemoveRange(sections.IndexOf(remarks.First()) + 1, remarks.Count - 1);
+
+            if (extraRemarks != null && extraRemarks.Count != 0)
+            {
+                var encoded = extraRemarks.Select(HtmlEncoder.HtmlEncode);
+                var remarksSection = remarks.FirstOrDefault();
+                if (remarksSection != null)
+                {
+                    remarksSection.GetLines().AddRange(encoded);
+                }
+                else
+                {
+                    // Keep the sections sorted without reordering the existing ones.
+                    remarksSection = new Section(CommentElement.Remarks);
+                    remarksSection.GetLines().AddRange(encoded);
+                    var index = sections.FindIndex(s => s.Type.CompareTo(CommentElement.Remarks) > 0);
+                    sections.Insert(index < 0 ? sections.Count : index, remarksSection);
+                }
+            }
 
             var commentPrefix = Comment.GetMultiLineCommentPrologue(kind);
             foreach (var section in sections.Where(s => s.HasLines))

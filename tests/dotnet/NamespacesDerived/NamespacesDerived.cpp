@@ -117,6 +117,24 @@ void TestComments::glfwDestroyWindow(int* window)
 {
 }
 
+int TestComments::getWidth()
+{
+    return 1;
+}
+
+int TestComments::getHeight()
+{
+    return 2;
+}
+
+void TestComments::reset()
+{
+}
+
+void TestComments::ungrouped()
+{
+}
+
 void forceUseSpecializations(ForwardedInIndependentHeader value)
 {
 }

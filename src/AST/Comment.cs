@@ -5,6 +5,67 @@ using System.Linq;
 namespace CppSharp.AST
 {
     /// <summary>
+    /// Kind of a Doxygen group.
+    /// </summary>
+    public enum DocCommentGroupKind
+    {
+        /// <summary>An opening marker without a grouping command.</summary>
+        Unnamed,
+        /// <summary>A member group started with the name command.</summary>
+        Member,
+        /// <summary>A group started with the defgroup command.</summary>
+        DefGroup,
+        /// <summary>A group started with the addtogroup command.</summary>
+        AddToGroup,
+        /// <summary>A group started with the weakgroup command.</summary>
+        WeakGroup
+    }
+
+    /// <summary>
+    /// A Doxygen group of declarations, delimited by opening and closing group
+    /// markers in documentation comments. Declarations of the same group share
+    /// the same instance.
+    /// </summary>
+    public class DocCommentGroup
+    {
+        /// <summary>
+        /// Kind of the group.
+        /// </summary>
+        public DocCommentGroupKind Kind;
+
+        /// <summary>
+        /// The header text of a member group, or the identifier of a defgroup,
+        /// addtogroup or weakgroup group. Empty for unnamed groups.
+        /// </summary>
+        public string Name;
+
+        /// <summary>
+        /// The optional title of a defgroup, addtogroup or weakgroup group.
+        /// </summary>
+        public string Title;
+
+        /// <summary>
+        /// Documentation text of the comment that opens the group, without the
+        /// grouping command and the markers. Lines are separated by newlines.
+        /// </summary>
+        public string Description;
+
+        /// <summary>
+        /// The group that encloses this group, if any.
+        /// </summary>
+        public DocCommentGroup Parent;
+
+        /// <summary>
+        /// The name to show for the group: the title if there is one, otherwise
+        /// the name. Empty for unnamed groups.
+        /// </summary>
+        public string DisplayName =>
+            !string.IsNullOrWhiteSpace(Title) ? Title : Name ?? string.Empty;
+
+        public override string ToString() => DisplayName;
+    }
+
+    /// <summary>
     /// Comment kind.
     /// </summary>
     public enum CommentKind

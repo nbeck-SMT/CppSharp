@@ -209,6 +209,22 @@ public:
      */
     class LinphoneAddress
     {};
+
+    /// \name Accessors
+    /// Functions to read the stored values.
+    /// \{
+
+    /// Returns the width.
+    int getWidth();
+    int getHeight();
+    /// \}
+
+    /// \defgroup Mutators Functions changing state
+    /// @{
+    void reset();
+    /// @}
+
+    void ungrouped();
 };
 
 DLL_API void forceUseSpecializations(ForwardedInIndependentHeader value);

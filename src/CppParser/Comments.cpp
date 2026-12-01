@@ -9,6 +9,7 @@
 
 #include <clang/AST/Comment.h>
 #include <clang/AST/ASTContext.h>
+#include <clang/AST/RawCommentList.h>
 
 using namespace CppSharp::CppParser;
 using namespace CppSharp::CppParser::AST;
@@ -206,16 +207,189 @@ void Parser::HandleComments(const clang::Decl* D, Declaration* Decl)
 {
     using namespace clang;
 
-    const clang::RawComment* RC = c->getASTContext().getRawCommentForAnyRedecl(D);
+    auto& Context = c->getASTContext();
+
+    if (D->getLocation().isValid())
+    {
+        if (const clang::DocCommentGroup* G = Context.getDocCommentGroupForDecl(D))
+            Decl->commentGroup = WalkDocCommentGroup(G, D);
+    }
+
+    const clang::RawComment* RC = Context.getRawCommentForAnyRedecl(D);
     if (!RC)
+        return;
+
+    // A comment opening or closing a Doxygen group documents the group, not the
+    // declaration that happens to follow it.
+    if (IsDocCommentGroupMarkup(RC))
         return;
 
     auto RawComment = WalkRawComment(RC);
     Decl->comment = RawComment;
 
-    if (clang::comments::FullComment* FC = RC->parse(c->getASTContext(), &c->getPreprocessor(), D))
+    if (clang::comments::FullComment* FC = RC->parse(Context, &c->getPreprocessor(), D))
     {
         auto CB = static_cast<FullComment*>(ConvertCommentBlock(FC, c.get()));
         RawComment->fullCommentBlock = CB;
     }
+}
+
+//-----------------------------------//
+
+static bool IsLocInRange(const clang::SourceManager& SM, clang::SourceLocation Loc,
+                         clang::FileID File, unsigned Begin, unsigned End)
+{
+    if (Loc.isInvalid())
+        return false;
+
+    auto Decomposed = SM.getDecomposedLoc(SM.getFileLoc(Loc));
+    return Decomposed.first == File && Decomposed.second >= Begin && Decomposed.second < End;
+}
+
+bool Parser::IsDocCommentGroupMarkup(const clang::RawComment* RC)
+{
+    auto& Context = c->getASTContext();
+    auto& SM = c->getSourceManager();
+
+    auto Begin = SM.getDecomposedLoc(SM.getFileLoc(RC->getBeginLoc()));
+    auto End = SM.getDecomposedLoc(SM.getFileLoc(RC->getEndLoc()));
+    if (Begin.first.isInvalid() || Begin.first != End.first)
+        return false;
+
+    for (const clang::DocCommentGroup* G : Context.getDocCommentGroupsInFile(Begin.first))
+    {
+        if (IsLocInRange(SM, G->getOpenLoc(), Begin.first, Begin.second, End.second + 1) ||
+            IsLocInRange(SM, G->getCloseLoc(), Begin.first, Begin.second, End.second + 1))
+            return true;
+    }
+
+    return false;
+}
+
+//-----------------------------------//
+
+static void CollectParagraphLines(const clang::comments::ParagraphComment* PC,
+                                  std::vector<std::string>& Lines)
+{
+    using namespace clang::comments;
+
+    std::string Line;
+    for (auto I = PC->child_begin(), E = PC->child_end(); I != E; ++I)
+    {
+        auto Inline = llvm::dyn_cast<clang::comments::InlineContentComment>(*I);
+        if (auto Text = llvm::dyn_cast<clang::comments::TextComment>(*I))
+            Line += Text->getText().str();
+
+        if (Inline && Inline->hasTrailingNewline())
+        {
+            Lines.push_back(Line);
+            Line.clear();
+        }
+    }
+
+    if (!Line.empty())
+        Lines.push_back(Line);
+}
+
+static std::string StripGroupMarkers(std::string Line)
+{
+    for (const char* Marker : { "@{", "@}", "\\{", "\\}" })
+    {
+        for (auto Pos = Line.find(Marker); Pos != std::string::npos; Pos = Line.find(Marker))
+            Line.erase(Pos, 2);
+    }
+
+    auto First = Line.find_first_not_of(" \t");
+    if (First == std::string::npos)
+        return {};
+
+    auto Last = Line.find_last_not_of(" \t");
+    return Line.substr(First, Last - First + 1);
+}
+
+/// Returns the documentation text of the comment that opens a group: its
+/// paragraphs, without the grouping command (a verbatim line) and the markers.
+static std::string GetDocCommentGroupDescription(clang::ASTContext& Context,
+                                                 clang::Preprocessor& PP,
+                                                 const clang::DocCommentGroup* G,
+                                                 const clang::Decl* D)
+{
+    using namespace clang;
+
+    auto& SM = Context.getSourceManager();
+    auto Open = SM.getDecomposedLoc(SM.getFileLoc(G->getOpenLoc()));
+
+    auto Comments = Context.Comments.getCommentsInFile(Open.first);
+    if (!Comments || Comments->empty())
+        return {};
+
+    // The comment that contains the opening marker.
+    auto It = Comments->upper_bound(Open.second);
+    if (It == Comments->begin())
+        return {};
+    --It;
+
+    clang::RawComment* RC = It->second;
+    if (Context.Comments.getCommentEndOffset(RC) <= Open.second)
+        return {};
+
+    auto FC = RC->parse(Context, &PP, D);
+    if (!FC)
+        return {};
+
+    std::vector<std::string> Lines;
+    for (auto I = FC->child_begin(), E = FC->child_end(); I != E; ++I)
+    {
+        if (auto PC = llvm::dyn_cast<comments::ParagraphComment>(*I))
+            CollectParagraphLines(PC, Lines);
+    }
+
+    std::string Description;
+    for (const auto& Line : Lines)
+    {
+        auto Stripped = StripGroupMarkers(Line);
+        if (Stripped.empty())
+            continue;
+
+        if (!Description.empty())
+            Description += '\n';
+        Description += Stripped;
+    }
+
+    return Description;
+}
+
+static DocCommentGroupKind ConvertDocCommentGroupKind(clang::DocCommentGroup::GroupKind Kind)
+{
+    switch (Kind)
+    {
+        case clang::DocCommentGroup::GK_Unnamed: return DocCommentGroupKind::Unnamed;
+        case clang::DocCommentGroup::GK_Member: return DocCommentGroupKind::Member;
+        case clang::DocCommentGroup::GK_DefGroup: return DocCommentGroupKind::DefGroup;
+        case clang::DocCommentGroup::GK_AddToGroup: return DocCommentGroupKind::AddToGroup;
+        case clang::DocCommentGroup::GK_WeakGroup: return DocCommentGroupKind::WeakGroup;
+    }
+
+    llvm_unreachable("Unknown doc comment group kind");
+}
+
+AST::DocCommentGroup* Parser::WalkDocCommentGroup(const clang::DocCommentGroup* G, const clang::Decl* D)
+{
+    if (!G)
+        return nullptr;
+
+    auto It = walkedDocCommentGroups.find(G);
+    if (It != walkedDocCommentGroups.end())
+        return It->second;
+
+    auto Group = new AST::DocCommentGroup();
+    walkedDocCommentGroups[G] = Group;
+
+    Group->kind = ConvertDocCommentGroupKind(G->getKind());
+    Group->name = G->getName().str();
+    Group->title = G->getTitle().str();
+    Group->description = GetDocCommentGroupDescription(c->getASTContext(), c->getPreprocessor(), G, D);
+    Group->parent = WalkDocCommentGroup(G->getParent(), D);
+
+    return Group;
 }

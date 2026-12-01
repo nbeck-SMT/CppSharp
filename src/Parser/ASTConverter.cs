@@ -850,6 +850,7 @@ namespace CppSharp
         readonly Dictionary<IntPtr, AST.Declaration> Declarations;
         readonly Dictionary<IntPtr, AST.PreprocessedEntity> PreprocessedEntities;
         readonly Dictionary<IntPtr, AST.FunctionTemplateSpecialization> FunctionTemplateSpecializations;
+        readonly Dictionary<IntPtr, AST.DocCommentGroup> DocCommentGroups;
 
         public DeclConverter(TypeConverter type, CommentConverter comment, StmtConverter stmt)
         {
@@ -860,6 +861,7 @@ namespace CppSharp
             Declarations = new Dictionary<IntPtr, AST.Declaration>();
             PreprocessedEntities = new Dictionary<IntPtr, AST.PreprocessedEntity>();
             FunctionTemplateSpecializations = new Dictionary<IntPtr, AST.FunctionTemplateSpecialization>();
+            DocCommentGroups = new Dictionary<IntPtr, AST.DocCommentGroup>();
         }
 
         public HashSet<IDisposable> NativeObjects { get; private set; }
@@ -947,6 +949,50 @@ namespace CppSharp
             return _rawComment;
         }
 
+        AST.DocCommentGroup VisitDocCommentGroup(DocCommentGroup group)
+        {
+            if (group == null)
+                return null;
+
+            // Groups are shared by declarations: convert (and dispose) each native group once.
+            if (DocCommentGroups.TryGetValue(group.__Instance, out var _group))
+                return _group;
+
+            _group = new AST.DocCommentGroup
+            {
+                Kind = ConvertDocCommentGroupKind(group.Kind),
+                Name = group.Name,
+                Title = group.Title,
+                Description = group.Description,
+            };
+            DocCommentGroups[group.__Instance] = _group;
+
+            _group.Parent = VisitDocCommentGroup(group.Parent);
+
+            NativeObjects.Add(group);
+
+            return _group;
+        }
+
+        private static AST.DocCommentGroupKind ConvertDocCommentGroupKind(DocCommentGroupKind kind)
+        {
+            switch (kind)
+            {
+                case DocCommentGroupKind.Unnamed:
+                    return AST.DocCommentGroupKind.Unnamed;
+                case DocCommentGroupKind.Member:
+                    return AST.DocCommentGroupKind.Member;
+                case DocCommentGroupKind.DefGroup:
+                    return AST.DocCommentGroupKind.DefGroup;
+                case DocCommentGroupKind.AddToGroup:
+                    return AST.DocCommentGroupKind.AddToGroup;
+                case DocCommentGroupKind.WeakGroup:
+                    return AST.DocCommentGroupKind.WeakGroup;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(kind));
+            }
+        }
+
         private AST.CommentKind ConvertRawCommentKind(RawCommentKind kind)
         {
             switch (kind)
@@ -1012,6 +1058,7 @@ namespace CppSharp
                 _decl.CompleteDeclaration = Visit(decl.CompleteDeclaration);
             if (decl.Comment != null)
                 _decl.Comment = VisitRawComment(decl.Comment);
+            _decl.CommentGroup = VisitDocCommentGroup(decl.CommentGroup);
 
             for (uint i = 0; i < decl.PreprocessedEntitiesCount; ++i)
             {

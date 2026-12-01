@@ -392,6 +392,7 @@ namespace CppSharp { namespace CppParser { namespace AST {
         , lineNumberStart(0)
         , lineNumberEnd(0)
         , comment(0)
+        , commentGroup(0)
         , isIncomplete(false)
         , isDependent(false)
         , isImplicit(false)
@@ -414,6 +415,7 @@ namespace CppSharp { namespace CppParser { namespace AST {
         , lineNumberEnd(rhs.lineNumberEnd)
         , name(rhs.name)
         , comment(rhs.comment)
+        , commentGroup(rhs.commentGroup)
         , debugText(rhs.debugText)
         , isIncomplete(rhs.isIncomplete)
         , isDependent(rhs.isDependent)
@@ -1224,6 +1226,12 @@ namespace CppSharp { namespace CppParser { namespace AST {
 
     RawComment::RawComment()
         : fullCommentBlock(0)
+    {
+    }
+
+    DocCommentGroup::DocCommentGroup()
+        : kind(DocCommentGroupKind::Unnamed)
+        , parent(0)
     {
     }
 

@@ -606,5 +606,38 @@ namespace CppSharp.Generator.Tests.AST
             Assert.AreSame(baseMethod, derivedClass.GetBaseMethod(method));
             Assert.IsTrue(method.IsGeneratedOverride());
         }
+
+        [Test]
+        public void TestCommentGroups()
+        {
+            var @class = AstContext.FindClass("TestCommentGroups").First();
+            var area = @class.Methods.First(m => m.Name == "area");
+            var perimeter = @class.Methods.First(m => m.Name == "perimeter");
+            var scale = @class.Methods.First(m => m.Name == "scale");
+            var ungrouped = @class.Methods.First(m => m.Name == "ungrouped");
+
+            var accessors = area.CommentGroup;
+            Assert.That(accessors, Is.Not.Null);
+            Assert.That(accessors.Kind, Is.EqualTo(DocCommentGroupKind.Member));
+            Assert.That(accessors.Name, Is.EqualTo("Accessors"));
+            Assert.AreSame(accessors, perimeter.CommentGroup);
+
+            var shapes = accessors.Parent;
+            Assert.That(shapes, Is.Not.Null);
+            Assert.That(shapes.Kind, Is.EqualTo(DocCommentGroupKind.DefGroup));
+            Assert.That(shapes.Name, Is.EqualTo("Shapes"));
+            Assert.That(shapes.Title, Is.EqualTo("Shape functions"));
+            Assert.That(shapes.Description, Is.EqualTo("Functions working on shapes."));
+            Assert.That(shapes.Parent, Is.Null);
+            Assert.AreSame(shapes, scale.CommentGroup);
+
+            Assert.That(ungrouped.CommentGroup, Is.Null);
+
+            // Comments with group markers belong to the groups, not to the declarations after them.
+            Assert.That(area.Comment.BriefText, Is.EqualTo("Returns the area."));
+            Assert.That(perimeter.Comment, Is.Null);
+            Assert.That(scale.Comment, Is.Null);
+            Assert.That(ungrouped.Comment, Is.Null);
+        }
     }
 }

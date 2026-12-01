@@ -53,6 +53,15 @@ namespace CppSharp
                 VerbatimBlockLineComment = 14
             }
 
+            public enum DocCommentGroupKind
+            {
+                Unnamed = 0,
+                Member = 1,
+                DefGroup = 2,
+                AddToGroup = 3,
+                WeakGroup = 4
+            }
+
             public enum ArchType
             {
                 UnknownArch = 0,
@@ -2992,6 +3001,210 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->fullCommentBlock = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+            }
+
+            /// <summary>A Doxygen group, delimited by an opening and a closing group marker.</summary>
+            public unsafe partial class DocCommentGroup : IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 92)]
+                public partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.DocCommentGroupKind kind;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C name;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C title;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C description;
+                    internal __IntPtr parent;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DocCommentGroup@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DocCommentGroup@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1DocCommentGroup@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern void dtor(__IntPtr __instance);
+                }
+
+                public __IntPtr __Instance { get; protected set; }
+
+                internal static readonly new global::System.Collections.Concurrent.ConcurrentDictionary<IntPtr, global::CppSharp.Parser.AST.DocCommentGroup> NativeToManagedMap =
+                    new global::System.Collections.Concurrent.ConcurrentDictionary<IntPtr, global::CppSharp.Parser.AST.DocCommentGroup>();
+
+                internal static void __RecordNativeToManagedMapping(IntPtr native, global::CppSharp.Parser.AST.DocCommentGroup managed)
+                {
+                    NativeToManagedMap[native] = managed;
+                }
+
+                internal static bool __TryGetNativeToManagedMapping(IntPtr native, out global::CppSharp.Parser.AST.DocCommentGroup managed)
+                {
+    
+                    return NativeToManagedMap.TryGetValue(native, out managed);
+                }
+
+                protected bool __ownsNativeInstance;
+
+                internal static DocCommentGroup __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new DocCommentGroup(native.ToPointer(), skipVTables);
+                }
+
+                internal static DocCommentGroup __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (DocCommentGroup)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static DocCommentGroup __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new DocCommentGroup(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    global::CppSharp.Parser.AST.DocCommentGroup.__Internal.cctor(ret, new __IntPtr(&native));
+                    return ret.ToPointer();
+                }
+
+                private DocCommentGroup(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected DocCommentGroup(void* native, bool skipVTables = false)
+                {
+                    if (native == null)
+                        return;
+                    __Instance = new __IntPtr(native);
+                }
+
+                public DocCommentGroup()
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DocCommentGroup.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public DocCommentGroup(global::CppSharp.Parser.AST.DocCommentGroup _0)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DocCommentGroup.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    if (ReferenceEquals(_0, null))
+                        throw new global::System.ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+                    var __arg0 = _0.__Instance;
+                    __Internal.cctor(__Instance, __arg0);
+                }
+
+                public void Dispose()
+                {
+                    Dispose(disposing: true, callNativeDtor: __ownsNativeInstance);
+                }
+
+                partial void DisposePartial(bool disposing);
+
+                internal protected virtual void Dispose(bool disposing, bool callNativeDtor)
+                {
+                    if (__Instance == IntPtr.Zero)
+                        return;
+                    NativeToManagedMap.TryRemove(__Instance, out _);
+                    DisposePartial(disposing);
+                    if (callNativeDtor)
+                        __Internal.dtor(__Instance);
+                    if (__ownsNativeInstance)
+                        Marshal.FreeHGlobal(__Instance);
+                    __Instance = IntPtr.Zero;
+                }
+
+                public global::CppSharp.Parser.AST.DocCommentGroupKind Kind
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->kind;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->kind = value;
+                    }
+                }
+
+                /// <summary>
+                /// <para>The header text of a member group, or the identifier of a defgroup,</para>
+                /// <para>addtogroup or weakgroup group. Empty for unnamed groups.</para>
+                /// </summary>
+                public string Name
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->name));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->name), value);
+                    }
+                }
+
+                /// <summary>The optional title of a defgroup, addtogroup or weakgroup group.</summary>
+                public string Title
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->title));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->title), value);
+                    }
+                }
+
+                /// <summary>
+                /// <para>Documentation text of the comment that opens the group, without the</para>
+                /// <para>grouping command and the markers. Lines are separated by newlines.</para>
+                /// </summary>
+                public string Description
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->description));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->description), value);
+                    }
+                }
+
+                /// <summary>The group that encloses this group, if any.</summary>
+                public global::CppSharp.Parser.AST.DocCommentGroup Parent
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.DocCommentGroup.__GetOrCreateInstance(((__Internal*)__Instance)->parent, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->parent = value is null ? __IntPtr.Zero : value.__Instance;
                     }
                 }
             }
@@ -6443,7 +6656,7 @@ namespace CppSharp
 
             public unsafe partial class Declaration : IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 172)]
+                [StructLayout(LayoutKind.Sequential, Size = 176)]
                 public partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -6468,6 +6681,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0Declaration@AST@CppParser@CppSharp@@QAE@W4DeclarationKind@123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance, global::CppSharp.Parser.AST.DeclarationKind kind);
@@ -6918,6 +7132,20 @@ namespace CppSharp
                     }
                 }
 
+                public global::CppSharp.Parser.AST.DocCommentGroup CommentGroup
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.DocCommentGroup.__GetOrCreateInstance(((__Internal*)__Instance)->commentGroup, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->commentGroup = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
                 public uint PreprocessedEntitiesCount
                 {
                     get
@@ -6939,7 +7167,7 @@ namespace CppSharp
 
             public unsafe partial class DeclarationContext : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 332)]
+                [StructLayout(LayoutKind.Sequential, Size = 336)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -6964,6 +7192,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -7464,7 +7693,7 @@ namespace CppSharp
 
             public unsafe partial class TypedefNameDecl : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 180)]
+                [StructLayout(LayoutKind.Sequential, Size = 184)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -7489,6 +7718,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0TypedefNameDecl@AST@CppParser@CppSharp@@QAE@W4DeclarationKind@123@@Z", CallingConvention = __CallingConvention.ThisCall)]
@@ -7603,7 +7833,7 @@ namespace CppSharp
 
             public unsafe partial class TypedefDecl : global::CppSharp.Parser.AST.TypedefNameDecl, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 180)]
+                [StructLayout(LayoutKind.Sequential, Size = 184)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -7628,6 +7858,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0TypedefDecl@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -7722,7 +7953,7 @@ namespace CppSharp
 
             public unsafe partial class TypeAlias : global::CppSharp.Parser.AST.TypedefNameDecl, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 184)]
+                [StructLayout(LayoutKind.Sequential, Size = 188)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -7747,6 +7978,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
                     internal __IntPtr describedAliasTemplate;
 
@@ -7856,7 +8088,7 @@ namespace CppSharp
 
             public unsafe partial class Friend : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 176)]
+                [StructLayout(LayoutKind.Sequential, Size = 180)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -7881,6 +8113,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr declaration;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0Friend@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -8709,7 +8942,7 @@ namespace CppSharp
 
             public unsafe partial class Parameter : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 196)]
+                [StructLayout(LayoutKind.Sequential, Size = 200)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -8734,6 +8967,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
                     internal byte isIndirect;
                     internal byte hasDefaultValue;
@@ -8915,7 +9149,7 @@ namespace CppSharp
 
             public unsafe partial class Function : global::CppSharp.Parser.AST.DeclarationContext, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 480)]
+                [StructLayout(LayoutKind.Sequential, Size = 484)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -8940,6 +9174,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -9363,7 +9598,7 @@ namespace CppSharp
 
             public unsafe partial class Method : global::CppSharp.Parser.AST.Function, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 524)]
+                [StructLayout(LayoutKind.Sequential, Size = 528)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -9388,6 +9623,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -9711,7 +9947,7 @@ namespace CppSharp
 
             public unsafe partial class Enumeration : global::CppSharp.Parser.AST.DeclarationContext, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 360)]
+                [StructLayout(LayoutKind.Sequential, Size = 364)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -9736,6 +9972,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -9787,7 +10024,7 @@ namespace CppSharp
 
                 public unsafe partial class Item : global::CppSharp.Parser.AST.Declaration, IDisposable
                 {
-                    [StructLayout(LayoutKind.Sequential, Size = 208)]
+                    [StructLayout(LayoutKind.Sequential, Size = 216)]
                     public new partial struct __Internal
                     {
                         internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -9812,6 +10049,7 @@ namespace CppSharp
                         internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                         internal __IntPtr originalPtr;
                         internal __IntPtr comment;
+                        internal __IntPtr commentGroup;
                         internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C expression;
                         internal ulong value;
 
@@ -10038,8 +10276,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, Name);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindItemByName(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.Enumeration.Item.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -10096,7 +10334,7 @@ namespace CppSharp
 
             public unsafe partial class Variable : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 216)]
+                [StructLayout(LayoutKind.Sequential, Size = 220)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -10121,6 +10359,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal byte isConstExpr;
                     internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C mangled;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
@@ -10442,7 +10681,7 @@ namespace CppSharp
 
             public unsafe partial class Field : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 192)]
+                [StructLayout(LayoutKind.Sequential, Size = 196)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -10467,6 +10706,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
                     internal __IntPtr _class;
                     internal byte isBitField;
@@ -10619,7 +10859,7 @@ namespace CppSharp
 
             public unsafe partial class AccessSpecifierDecl : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 172)]
+                [StructLayout(LayoutKind.Sequential, Size = 176)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -10644,6 +10884,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0AccessSpecifierDecl@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -11920,7 +12161,7 @@ namespace CppSharp
 
             public unsafe partial class Class : global::CppSharp.Parser.AST.DeclarationContext, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 416)]
+                [StructLayout(LayoutKind.Sequential, Size = 420)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -11945,6 +12186,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -12390,7 +12632,7 @@ namespace CppSharp
 
             public unsafe partial class Template : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 192)]
+                [StructLayout(LayoutKind.Sequential, Size = 196)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -12415,6 +12657,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
 
@@ -12583,7 +12826,7 @@ namespace CppSharp
 
             public unsafe partial class TypeAliasTemplate : global::CppSharp.Parser.AST.Template, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 196)]
+                [StructLayout(LayoutKind.Sequential, Size = 200)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -12608,6 +12851,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
                     internal __IntPtr CanonicalDecl;
@@ -12718,7 +12962,7 @@ namespace CppSharp
 
             public unsafe partial class TemplateParameter : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 184)]
+                [StructLayout(LayoutKind.Sequential, Size = 188)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -12743,6 +12987,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal uint depth;
                     internal uint index;
                     internal byte isParameterPack;
@@ -12883,7 +13128,7 @@ namespace CppSharp
 
             public unsafe partial class TemplateTemplateParameter : global::CppSharp.Parser.AST.Template, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 196)]
+                [StructLayout(LayoutKind.Sequential, Size = 200)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -12908,6 +13153,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
                     internal byte isParameterPack;
@@ -13045,7 +13291,7 @@ namespace CppSharp
 
             public unsafe partial class TypeTemplateParameter : global::CppSharp.Parser.AST.TemplateParameter, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 192)]
+                [StructLayout(LayoutKind.Sequential, Size = 196)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -13070,6 +13316,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal uint depth;
                     internal uint index;
                     internal byte isParameterPack;
@@ -13182,7 +13429,7 @@ namespace CppSharp
 
             public unsafe partial class NonTypeTemplateParameter : global::CppSharp.Parser.AST.TemplateParameter, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 208)]
+                [StructLayout(LayoutKind.Sequential, Size = 212)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -13207,6 +13454,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal uint depth;
                     internal uint index;
                     internal byte isParameterPack;
@@ -13391,7 +13639,7 @@ namespace CppSharp
 
             public unsafe partial class ClassTemplate : global::CppSharp.Parser.AST.Template, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 208)]
+                [StructLayout(LayoutKind.Sequential, Size = 212)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -13416,6 +13664,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_ClassTemplateSpecialization___N_std_S_allocator__S0_ Specializations;
@@ -13554,8 +13803,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, usr);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindSpecialization(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.ClassTemplateSpecialization.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -13565,8 +13814,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, usr);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindPartialSpecialization(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.ClassTemplatePartialSpecialization.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -13582,7 +13831,7 @@ namespace CppSharp
 
             public unsafe partial class ClassTemplateSpecialization : global::CppSharp.Parser.AST.Class, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 440)]
+                [StructLayout(LayoutKind.Sequential, Size = 444)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -13607,6 +13856,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -13798,7 +14048,7 @@ namespace CppSharp
 
             public unsafe partial class ClassTemplatePartialSpecialization : global::CppSharp.Parser.AST.ClassTemplateSpecialization, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 456)]
+                [StructLayout(LayoutKind.Sequential, Size = 460)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -13823,6 +14073,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -13989,7 +14240,7 @@ namespace CppSharp
 
             public unsafe partial class FunctionTemplate : global::CppSharp.Parser.AST.Template, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 208)]
+                [StructLayout(LayoutKind.Sequential, Size = 212)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -14014,6 +14265,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_FunctionTemplateSpecialization___N_std_S_allocator__S0_ Specializations;
@@ -14149,8 +14401,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, usr);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindSpecialization(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.FunctionTemplateSpecialization.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -14371,7 +14623,7 @@ namespace CppSharp
 
             public unsafe partial class VarTemplate : global::CppSharp.Parser.AST.Template, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 208)]
+                [StructLayout(LayoutKind.Sequential, Size = 212)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -14396,6 +14648,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal __IntPtr TemplatedDecl;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Parameters;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_VarTemplateSpecialization___N_std_S_allocator__S0_ Specializations;
@@ -14534,8 +14787,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, usr);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindSpecialization(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.VarTemplateSpecialization.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -14545,8 +14798,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, usr);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindPartialSpecialization(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.VarTemplatePartialSpecialization.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -14562,7 +14815,7 @@ namespace CppSharp
 
             public unsafe partial class VarTemplateSpecialization : global::CppSharp.Parser.AST.Variable, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 240)]
+                [StructLayout(LayoutKind.Sequential, Size = 244)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -14587,6 +14840,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal byte isConstExpr;
                     internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C mangled;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
@@ -14755,7 +15009,7 @@ namespace CppSharp
 
             public unsafe partial class VarTemplatePartialSpecialization : global::CppSharp.Parser.AST.VarTemplateSpecialization, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 240)]
+                [StructLayout(LayoutKind.Sequential, Size = 244)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -14780,6 +15034,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal byte isConstExpr;
                     internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C mangled;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal qualifiedType;
@@ -14880,7 +15135,7 @@ namespace CppSharp
 
             public unsafe partial class UnresolvedUsingTypename : global::CppSharp.Parser.AST.Declaration, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 172)]
+                [StructLayout(LayoutKind.Sequential, Size = 176)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -14905,6 +15160,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0UnresolvedUsingTypename@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -14998,7 +15254,7 @@ namespace CppSharp
 
             public unsafe partial class Namespace : global::CppSharp.Parser.AST.DeclarationContext, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 336)]
+                [StructLayout(LayoutKind.Sequential, Size = 340)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -15023,6 +15279,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -15596,7 +15853,7 @@ namespace CppSharp
 
             public unsafe partial class TranslationUnit : global::CppSharp.Parser.AST.Namespace, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 384)]
+                [StructLayout(LayoutKind.Sequential, Size = 388)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.DeclarationKind kind;
@@ -15621,6 +15878,7 @@ namespace CppSharp
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Declaration___N_std_S_allocator__S0_ Redeclarations;
                     internal __IntPtr originalPtr;
                     internal __IntPtr comment;
+                    internal __IntPtr commentGroup;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Namespace___N_std_S_allocator__S0_ Namespaces;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Enumeration___N_std_S_allocator__S0_ Enums;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_Function___N_std_S_allocator__S0_ Functions;
@@ -15937,8 +16195,8 @@ namespace CppSharp
                     global::Std.BasicStringExtensions.Assign(__basicString0, File);
                     var __arg0 = __basicString0.__Instance;
                     var ___ret = __Internal.FindOrCreateModule(__Instance, __arg0);
-                    __basicString0.Dispose();
                     var __result0 = global::CppSharp.Parser.AST.TranslationUnit.__GetOrCreateInstance(___ret, false);
+                    __basicString0.Dispose();
                     return __result0;
                 }
 
@@ -16123,10 +16381,8 @@ namespace CppSharp
             }
 
             /// <summary>
-            /// <para>&gt;</para>
-            /// <para>&gt;In an if statement, this denotes whether the statement is&gt;</para>
-            /// <para>&gt;a constexpr or consteval if statement.&gt;</para>
-            /// <para>&gt;</para>
+            /// <para><para>In an if statement, this denotes whether the statement is</para></para>
+            /// <para><para>a constexpr or consteval if statement.</para></para>
             /// </summary>
             public enum IfStatementKind : uint
             {
@@ -16156,19 +16412,17 @@ namespace CppSharp
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
                 }
 
-                /// <summary>&gt;The likelihood of a branch being taken.&gt;</summary>
+                /// <summary>The likelihood of a branch being taken.</summary>
                 public enum Likelihood
                 {
-                    /// <summary>&gt;Branch has the [[unlikely]] attribute.&gt;</summary>
+                    /// <summary>Branch has the [[unlikely]] attribute.</summary>
                     Unlikely = -1,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;No attribute set or branches of the IfStmt have&gt;</para>
-                    /// <para>&gt;the same attribute.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>No attribute set or branches of the IfStmt have</para></para>
+                    /// <para><para>the same attribute.</para></para>
                     /// </summary>
                     None = 0,
-                    /// <summary>&gt;Branch has the [[likely]] attribute.&gt;</summary>
+                    /// <summary>Branch has the [[likely]] attribute.</summary>
                     Likely = 1
                 }
 
@@ -20549,10 +20803,8 @@ namespace CppSharp
                 }
 
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;The different capture forms: by 'this', by reference, capture for&gt;</para>
-                /// <para>&gt;variable-length array type etc.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>The different capture forms: by 'this', by reference, capture for</para></para>
+                /// <para><para>variable-length array type etc.</para></para>
                 /// </summary>
                 public enum VariableCaptureKind
                 {
@@ -21521,31 +21773,31 @@ namespace CppSharp
 
                 public enum SubStmt
                 {
-                    /// <summary>&gt;The body of the coroutine.&gt;</summary>
+                    /// <summary>The body of the coroutine.</summary>
                     Body = 0,
-                    /// <summary>&gt;The promise statement.&gt;</summary>
+                    /// <summary>The promise statement.</summary>
                     Promise = 1,
-                    /// <summary>&gt;The initial suspend statement, run before the body.&gt;</summary>
+                    /// <summary>The initial suspend statement, run before the body.</summary>
                     InitSuspend = 2,
-                    /// <summary>&gt;The final suspend statement, run after the body.&gt;</summary>
+                    /// <summary>The final suspend statement, run after the body.</summary>
                     FinalSuspend = 3,
-                    /// <summary>&gt;Handler for exceptions thrown in the body.&gt;</summary>
+                    /// <summary>Handler for exceptions thrown in the body.</summary>
                     OnException = 4,
-                    /// <summary>&gt;Handler for control flow falling off the body.&gt;</summary>
+                    /// <summary>Handler for control flow falling off the body.</summary>
                     OnFallthrough = 5,
-                    /// <summary>&gt;Coroutine frame memory allocation.&gt;</summary>
+                    /// <summary>Coroutine frame memory allocation.</summary>
                     Allocate = 6,
-                    /// <summary>&gt;Coroutine frame memory deallocation.&gt;</summary>
+                    /// <summary>Coroutine frame memory deallocation.</summary>
                     Deallocate = 7,
-                    /// <summary>&gt;Declaration holding the result of get_return_object.&gt;</summary>
+                    /// <summary>Declaration holding the result of get_return_object.</summary>
                     ResultDecl = 8,
-                    /// <summary>&gt;Return value for thunk function: p.get_return_object().&gt;</summary>
+                    /// <summary>Return value for thunk function: p.get_return_object().</summary>
                     ReturnValue = 9,
-                    /// <summary>&gt;Return statement for the thunk function.&gt;</summary>
+                    /// <summary>Return statement for the thunk function.</summary>
                     ReturnStmt = 10,
-                    /// <summary>&gt;Return statement if allocation failed.&gt;</summary>
+                    /// <summary>Return statement if allocation failed.</summary>
                     ReturnStmtOnAllocFailure = 11,
-                    /// <summary>&gt;First offset for move construction of parameter copies.&gt;</summary>
+                    /// <summary>First offset for move construction of parameter copies.</summary>
                     FirstParamMove = 12
                 }
 
@@ -22134,7 +22386,7 @@ namespace CppSharp
                 LLVM_BITMASK_LARGEST_ENUMERATOR = 16
             }
 
-            /// <summary>&gt;CastKind - The kind of operation required for a conversion.&gt;</summary>
+            /// <summary>CastKind - The kind of operation required for a conversion.</summary>
             public enum CastKind
             {
                 Dependent = 0,
@@ -22259,135 +22511,127 @@ namespace CppSharp
                 Comma = 32
             }
 
-            /// <summary>&gt;The kind of bridging performed by the Objective-C bridge cast.&gt;</summary>
+            /// <summary>The kind of bridging performed by the Objective-C bridge cast.</summary>
             public enum ObjCBridgeCastKind
             {
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge, which does nothing but reinterpret&gt;</para>
-                /// <para>&gt;the bits.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>Bridging via __bridge, which does nothing but reinterpret</para></para>
+                /// <para><para>the bits.</para></para>
                 /// </summary>
                 Bridge = 0,
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge_transfer, which transfers ownership of an&gt;</para>
-                /// <para>&gt;Objective-C pointer into ARC.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>Bridging via __bridge_transfer, which transfers ownership of an</para></para>
+                /// <para><para>Objective-C pointer into ARC.</para></para>
                 /// </summary>
                 BridgeTransfer = 1,
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge_retain, which makes an ARC object available&gt;</para>
-                /// <para>&gt;as a +1 C pointer.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>Bridging via __bridge_retain, which makes an ARC object available</para></para>
+                /// <para><para>as a +1 C pointer.</para></para>
                 /// </summary>
                 BridgeRetained = 2
             }
 
             /// <summary>
-            /// <para>&gt;</para>
-            /// <para>&gt;Enumeration specifying the different kinds of C++ overloaded&gt;</para>
-            /// <para>&gt;operators.&gt;</para>
-            /// <para>&gt;</para>
+            /// <para><para>Enumeration specifying the different kinds of C++ overloaded</para></para>
+            /// <para><para>operators.</para></para>
             /// </summary>
             public enum OverloadedOperatorKind
             {
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 None = 0,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 New = 1,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Delete = 2,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 ArrayNew = 3,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 ArrayDelete = 4,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Plus = 5,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Minus = 6,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Star = 7,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Slash = 8,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Percent = 9,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Caret = 10,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Amp = 11,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Pipe = 12,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Tilde = 13,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Exclaim = 14,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Equal = 15,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Less = 16,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Greater = 17,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 PlusEqual = 18,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 MinusEqual = 19,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 StarEqual = 20,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 SlashEqual = 21,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 PercentEqual = 22,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 CaretEqual = 23,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 AmpEqual = 24,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 PipeEqual = 25,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 LessLess = 26,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 GreaterGreater = 27,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 LessLessEqual = 28,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 GreaterGreaterEqual = 29,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 EqualEqual = 30,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 ExclaimEqual = 31,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 LessEqual = 32,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 GreaterEqual = 33,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Spaceship = 34,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 AmpAmp = 35,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 PipePipe = 36,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 PlusPlus = 37,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 MinusMinus = 38,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Comma = 39,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 ArrowStar = 40,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Arrow = 41,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Call = 42,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Subscript = 43,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Conditional = 44,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
+                /// <summary>Not an overloaded operator</summary>
                 Coawait = 45
             }
 
-            /// <summary>&gt;Names for the&quot;expression or type&quot;traits.&gt;</summary>
+            /// <summary>Names for the &quot;expression or type&quot;traits.</summary>
             public enum UnaryExprOrTypeTrait
             {
                 SizeOf = 0,
@@ -22398,30 +22642,25 @@ namespace CppSharp
                 Last = 4
             }
 
-            /// <summary>&gt;The reason why a DeclRefExpr does not constitute an odr-use.&gt;</summary>
+            /// <summary>The reason why a DeclRefExpr does not constitute an odr-use.</summary>
             public enum NonOdrUseReason
             {
-                /// <summary>&gt;This is an odr-use.&gt;</summary>
+                /// <summary>This is an odr-use.</summary>
                 None = 0,
-                /// <summary>&gt;This name appears in an unevaluated operand.&gt;</summary>
+                /// <summary>This name appears in an unevaluated operand.</summary>
                 Unevaluated = 1,
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;This name appears as a potential result of an lvalue-to-rvalue&gt;</para>
-                /// <para>&gt;conversion that is a constant expression.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>This name appears as a potential result of an lvalue-to-rvalue</para></para>
+                /// <para><para>conversion that is a constant expression.</para></para>
                 /// </summary>
                 Constant = 2,
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;This name appears as a potential result of a discarded value&gt;</para>
-                /// <para>&gt;expression.&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>This name appears as a potential result of a discarded value</para></para>
+                /// <para><para>expression.</para></para>
                 /// </summary>
                 Discarded = 3
             }
 
-            /// <summary>&gt;@{&gt;</summary>
             public enum FloatSemantics
             {
                 IEEEhalf = 0,
@@ -22513,92 +22752,76 @@ namespace CppSharp
 
                 public enum SideEffectsKind
                 {
-                    /// <summary>&gt;Strictly evaluate the expression.&gt;</summary>
+                    /// <summary>Strictly evaluate the expression.</summary>
                     NoSideEffects = 0,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Allow UB that we can give a value, but not&gt;</para>
-                    /// <para>&gt;arbitrary unmodeled side effects.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>Allow UB that we can give a value, but not</para></para>
+                    /// <para><para>arbitrary unmodeled side effects.</para></para>
                     /// </summary>
                     AllowUndefinedBehavior = 1,
-                    /// <summary>&gt;Allow any unmodeled side effect.&gt;</summary>
+                    /// <summary>Allow any unmodeled side effect.</summary>
                     AllowSideEffects = 2
                 }
 
                 public enum ConstantExprKind
                 {
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;An integer constant expression (an array bound, enumerator, case value,&gt;</para>
-                    /// <para>&gt;bit-field width, or similar) or similar.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>An integer constant expression (an array bound, enumerator, case value,</para></para>
+                    /// <para><para>bit-field width, or similar) or similar.</para></para>
                     /// </summary>
                     Normal = 0,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;A non-class template argument. Such a value is only used for mangling,&gt;</para>
-                    /// <para>&gt;not for code generation, so can refer to dllimported functions.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>A non-class template argument. Such a value is only used for mangling,</para></para>
+                    /// <para><para>not for code generation, so can refer to dllimported functions.</para></para>
                     /// </summary>
                     NonClassTemplateArgument = 1,
-                    /// <summary>&gt;A class template argument. Such a value is used for code generation.&gt;</summary>
+                    /// <summary>A class template argument. Such a value is used for code generation.</summary>
                     ClassTemplateArgument = 2,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;An immediate invocation. The destruction of the end result of this&gt;</para>
-                    /// <para>&gt;evaluation is not part of the evaluation, but all other temporaries&gt;</para>
-                    /// <para>&gt;are destroyed.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>An immediate invocation. The destruction of the end result of this</para></para>
+                    /// <para><para>evaluation is not part of the evaluation, but all other temporaries</para></para>
+                    /// <para><para>are destroyed.</para></para>
                     /// </summary>
                     ImmediateInvocation = 3
                 }
 
                 /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Enumeration used to describe the kind of Null pointer constant&gt;</para>
-                /// <para>&gt;returned from&gt;</para>
-                /// <para>&gt;</para>
+                /// <para><para>Enumeration used to describe the kind of Null pointer constant</para></para>
+                /// <para><para>returned from</para></para>
                 /// </summary>
                 public enum NullPointerConstantKind
                 {
-                    /// <summary>&gt;Expression is not a Null pointer constant.&gt;</summary>
+                    /// <summary>Expression is not a Null pointer constant.</summary>
                     NotNull = 0,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Expression is a Null pointer constant built from a zero integer&gt;</para>
-                    /// <para>&gt;expression that is not a simple, possibly parenthesized, zero literal.&gt;</para>
-                    /// <para>&gt;C++ Core Issue 903 will classify these expressions as&quot;not pointers&quot;&gt;</para>
-                    /// <para>&gt;once it is adopted.&gt;</para>
-                    /// <para>&gt;http://www.open-std.org/jtc1/sc22/wg21/docs/cwg_active.html#903&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>Expression is a Null pointer constant built from a zero integer</para></para>
+                    /// <para><para>expression that is not a simple, possibly parenthesized, zero literal.</para></para>
+                    /// <para><para>C++ Core Issue 903 will classify these expressions as &quot;not pointers&quot;</para></para>
+                    /// <para><para>once it is adopted.</para></para>
+                    /// <para><para>http://www.open-std.org/jtc1/sc22/wg21/docs/cwg_active.html#903</para></para>
                     /// </summary>
                     ZeroExpression = 1,
-                    /// <summary>&gt;Expression is a Null pointer constant built from a literal zero.&gt;</summary>
+                    /// <summary>Expression is a Null pointer constant built from a literal zero.</summary>
                     ZeroLiteral = 2,
-                    /// <summary>&gt;Expression is a C++11 nullptr.&gt;</summary>
+                    /// <summary>Expression is a C++11 nullptr.</summary>
                     CXX11_nullptr = 3,
-                    /// <summary>&gt;Expression is a GNU-style __null constant.&gt;</summary>
+                    /// <summary>Expression is a GNU-style __null constant.</summary>
                     GNUNull = 4
                 }
 
-                /// <summary>&gt;Enumeration used to describe howshould cope with value-dependent expressions.&gt;</summary>
+                /// <summary>Enumeration used to describe howshould cope with value-dependent expressions.</summary>
                 public enum NullPointerConstantValueDependence
                 {
-                    /// <summary>&gt;Specifies that the expression should never be value-dependent.&gt;</summary>
+                    /// <summary>Specifies that the expression should never be value-dependent.</summary>
                     NeverValueDependent = 0,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Specifies that a value-dependent expression of integral or&gt;</para>
-                    /// <para>&gt;dependent type should be considered a null pointer constant.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>Specifies that a value-dependent expression of integral or</para></para>
+                    /// <para><para>dependent type should be considered a null pointer constant.</para></para>
                     /// </summary>
                     ValueDependentIsNull = 1,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Specifies that a value-dependent expression should be considered&gt;</para>
-                    /// <para>&gt;to never be a null pointer constant.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>Specifies that a value-dependent expression should be considered</para></para>
+                    /// <para><para>to never be a null pointer constant.</para></para>
                     /// </summary>
                     ValueDependentIsNotNull = 2
                 }
@@ -22624,7 +22847,7 @@ namespace CppSharp
                         internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
                     }
 
-                    /// <summary>&gt;The various classification results. Most of these mean prvalue.&gt;</summary>
+                    /// <summary>The various classification results. Most of these mean prvalue.</summary>
                     public enum Kinds
                     {
                         LValue = 0,
@@ -22641,7 +22864,7 @@ namespace CppSharp
                         PRValue = 11
                     }
 
-                    /// <summary>&gt;The results of modification testing.&gt;</summary>
+                    /// <summary>The results of modification testing.</summary>
                     public enum ModifiableType
                     {
                         Untested = 0,
@@ -23309,7 +23532,7 @@ namespace CppSharp
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
                 }
 
-                /// <summary>&gt;Describes the kind of result that can be tail-allocated.&gt;</summary>
+                /// <summary>Describes the kind of result that can be tail-allocated.</summary>
                 public enum ResultStorageKind
                 {
                     None = 0,
@@ -24566,20 +24789,18 @@ namespace CppSharp
                     internal static extern void dtor(__IntPtr __instance);
                 }
 
-                /// <summary>
-                /// <para>&gt;StringLiteral is followed by several trailing objects. They are in order:&gt;</para>
-                /// <para>&gt;</para>
-                /// <para>&gt;* A single unsigned storing the length in characters of this string. The&gt;</para>
-                /// <para>&gt;length in bytes is this length times the width of a single character.&gt;</para>
-                /// <para>&gt;Always present and stored as a trailing objects because storing it in&gt;</para>
-                /// <para>&gt;StringLiteral would increase the size of StringLiteral by sizeof(void *)&gt;</para>
-                /// <para>&gt;due to alignment requirements. If you add some data to StringLiteral,&gt;</para>
-                /// <para>&gt;consider moving it inside StringLiteral.&gt;</para>
-                /// <para>&gt;* An array of getNumConcatenated() SourceLocation, one for each of the&gt;</para>
-                /// <para>&gt;token this string is made of.&gt;</para>
-                /// <para>&gt;* An array of getByteLength() char used to store the string data.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
+                /// <summary>StringLiteral is followed by several trailing objects. They are in order:</summary>
+                /// <remarks>
+                /// <para><para>* A single unsigned storing the length in characters of this string. The</para></para>
+                /// <para><para>length in bytes is this length times the width of a single character.</para></para>
+                /// <para><para>Always present and stored as a trailing objects because storing it in</para></para>
+                /// <para><para>StringLiteral would increase the size of StringLiteral by sizeof(void *)</para></para>
+                /// <para><para>due to alignment requirements. If you add some data to StringLiteral,</para></para>
+                /// <para><para>consider moving it inside StringLiteral.</para></para>
+                /// <para><para>* An array of getNumConcatenated() SourceLocation, one for each of the</para></para>
+                /// <para><para>token this string is made of.</para></para>
+                /// <para><para>* An array of getByteLength() char used to store the string data.</para></para>
+                /// </remarks>
                 public enum StringKind
                 {
                     Ordinary = 0,
@@ -24930,10 +25151,8 @@ namespace CppSharp
                     LFuncSig = 5,
                     PrettyFunction = 6,
                     /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;The same as PrettyFunction, except that the&gt;</para>
-                    /// <para>&gt;'virtual' keyword is omitted for virtual member functions.&gt;</para>
-                    /// <para>&gt;</para>
+                    /// <para><para>The same as PrettyFunction, except that the</para></para>
+                    /// <para><para>'virtual' keyword is omitted for virtual member functions.</para></para>
                     /// </summary>
                     PrettyFunctionNoVirtual = 7
                 }
@@ -30302,7 +30521,7 @@ namespace CppSharp
                         internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
                     }
 
-                    /// <summary>&gt;The kind of designator this describes.&gt;</summary>
+                    /// <summary>The kind of designator this describes.</summary>
                     public enum DesignatorKind
                     {
                         FieldDesignator = 0,
@@ -34529,20 +34748,20 @@ namespace CppSharp
                     internal static extern void dtor(__IntPtr __instance);
                 }
 
-                /// <summary>&gt;The kind of literal operator which is invoked.&gt;</summary>
+                /// <summary>The kind of literal operator which is invoked.</summary>
                 public enum LiteralOperatorKind
                 {
-                    /// <summary>&gt;Raw form: operator&quot;&quot;X (const char *)&gt;</summary>
+                    /// <summary>Raw form: operator &quot;&quot;X (const char *)</summary>
                     Raw = 0,
-                    /// <summary>&gt;Raw form: operator&quot;&quot;X...&gt;()&gt;</summary>
+                    /// <summary>Raw form: operator &quot;&quot;X...&gt;()</summary>
                     Template = 1,
-                    /// <summary>&gt;operator&quot;&quot;X (unsigned long long)&gt;</summary>
+                    /// <summary>operator &quot;&quot;X (unsigned long long)</summary>
                     Integer = 2,
-                    /// <summary>&gt;operator&quot;&quot;X (long double)&gt;</summary>
+                    /// <summary>operator &quot;&quot;X (long double)</summary>
                     Floating = 3,
-                    /// <summary>&gt;operator&quot;&quot;X (const CharT *, size_t)&gt;</summary>
+                    /// <summary>operator &quot;&quot;X (const CharT *, size_t)</summary>
                     String = 4,
-                    /// <summary>&gt;operator&quot;&quot;X (CharT)&gt;</summary>
+                    /// <summary>operator &quot;&quot;X (CharT)</summary>
                     Character = 5
                 }
 
@@ -37444,11 +37663,11 @@ namespace CppSharp
 
                 public enum InitializationStyle
                 {
-                    /// <summary>&gt;New-expression has no initializer as written.&gt;</summary>
+                    /// <summary>New-expression has no initializer as written.</summary>
                     NoInit = 0,
-                    /// <summary>&gt;New-expression has a C++98 paren-delimited initializer.&gt;</summary>
+                    /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
                     CallInit = 1,
-                    /// <summary>&gt;New-expression has a C++11 list-initializer.&gt;</summary>
+                    /// <summary>New-expression has a C++11 list-initializer.</summary>
                     ListInit = 2
                 }
 
@@ -44213,14 +44432,11 @@ namespace CppSharp
             }
         }
 
-        public unsafe partial class ClangParser : IDisposable
+        public unsafe static partial class ClangParser
         {
             [StructLayout(LayoutKind.Sequential, Size = 1)]
             public partial struct __Internal
             {
-                [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ClangParser@CppParser@CppSharp@@QAE@ABV012@@Z", CallingConvention = __CallingConvention.ThisCall)]
-                internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
-
                 [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "?ParseHeader@ClangParser@CppParser@CppSharp@@SAPAUParserResult@23@PAUCppParserOptions@23@@Z", CallingConvention = __CallingConvention.Cdecl)]
                 internal static extern __IntPtr ParseHeader(__IntPtr Opts);
 
@@ -44235,102 +44451,6 @@ namespace CppSharp
 
                 [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "?Link@ClangParser@CppParser@CppSharp@@SAPAUParserResult@23@PAUCppParserOptions@23@PBUCppLinkerOptions@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z", CallingConvention = __CallingConvention.Cdecl)]
                 internal static extern __IntPtr Link(__IntPtr Opts, __IntPtr LinkerOptions, __IntPtr File, bool Last);
-            }
-
-            public __IntPtr __Instance { get; protected set; }
-
-            internal static readonly new global::System.Collections.Concurrent.ConcurrentDictionary<IntPtr, global::CppSharp.Parser.ClangParser> NativeToManagedMap =
-                new global::System.Collections.Concurrent.ConcurrentDictionary<IntPtr, global::CppSharp.Parser.ClangParser>();
-
-            internal static void __RecordNativeToManagedMapping(IntPtr native, global::CppSharp.Parser.ClangParser managed)
-            {
-                NativeToManagedMap[native] = managed;
-            }
-
-            internal static bool __TryGetNativeToManagedMapping(IntPtr native, out global::CppSharp.Parser.ClangParser managed)
-            {
-    
-                return NativeToManagedMap.TryGetValue(native, out managed);
-            }
-
-            protected bool __ownsNativeInstance;
-
-            internal static ClangParser __CreateInstance(__IntPtr native, bool skipVTables = false)
-            {
-                if (native == __IntPtr.Zero)
-                    return null;
-                return new ClangParser(native.ToPointer(), skipVTables);
-            }
-
-            internal static ClangParser __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
-            {
-                if (native == __IntPtr.Zero)
-                    return null;
-                if (__TryGetNativeToManagedMapping(native, out var managed))
-                    return (ClangParser)managed;
-                var result = __CreateInstance(native, skipVTables);
-                if (saveInstance)
-                    __RecordNativeToManagedMapping(native, result);
-                return result;
-            }
-
-            internal static ClangParser __CreateInstance(__Internal native, bool skipVTables = false)
-            {
-                return new ClangParser(native, skipVTables);
-            }
-
-            private static void* __CopyValue(__Internal native)
-            {
-                var ret = Marshal.AllocHGlobal(sizeof(__Internal));
-                *(__Internal*) ret = native;
-                return ret.ToPointer();
-            }
-
-            private ClangParser(__Internal native, bool skipVTables = false)
-                : this(__CopyValue(native), skipVTables)
-            {
-                __ownsNativeInstance = true;
-                __RecordNativeToManagedMapping(__Instance, this);
-            }
-
-            protected ClangParser(void* native, bool skipVTables = false)
-            {
-                if (native == null)
-                    return;
-                __Instance = new __IntPtr(native);
-            }
-
-            public ClangParser()
-            {
-                __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.ClangParser.__Internal));
-                __ownsNativeInstance = true;
-                __RecordNativeToManagedMapping(__Instance, this);
-            }
-
-            public ClangParser(global::CppSharp.Parser.ClangParser _0)
-            {
-                __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.ClangParser.__Internal));
-                __ownsNativeInstance = true;
-                __RecordNativeToManagedMapping(__Instance, this);
-                *((global::CppSharp.Parser.ClangParser.__Internal*) __Instance) = *((global::CppSharp.Parser.ClangParser.__Internal*) _0.__Instance);
-            }
-
-            public void Dispose()
-            {
-                Dispose(disposing: true, callNativeDtor: __ownsNativeInstance);
-            }
-
-            partial void DisposePartial(bool disposing);
-
-            internal protected virtual void Dispose(bool disposing, bool callNativeDtor)
-            {
-                if (__Instance == IntPtr.Zero)
-                    return;
-                NativeToManagedMap.TryRemove(__Instance, out _);
-                DisposePartial(disposing);
-                if (__ownsNativeInstance)
-                    Marshal.FreeHGlobal(__Instance);
-                __Instance = IntPtr.Zero;
             }
 
             public static global::CppSharp.Parser.ParserResult ParseHeader(global::CppSharp.Parser.CppParserOptions Opts)
@@ -44357,8 +44477,8 @@ namespace CppSharp
                 global::Std.BasicStringExtensions.Assign(__basicString2, File);
                 var __arg2 = __basicString2.__Instance;
                 var ___ret = __Internal.Build(__arg0, __arg1, __arg2, Last);
-                __basicString2.Dispose();
                 var __result0 = global::CppSharp.Parser.ParserResult.__GetOrCreateInstance(___ret, false);
+                __basicString2.Dispose();
                 return __result0;
             }
 
@@ -44369,8 +44489,8 @@ namespace CppSharp
                 global::Std.BasicStringExtensions.Assign(__basicString1, File);
                 var __arg1 = __basicString1.__Instance;
                 var ___ret = __Internal.Compile(__arg0, __arg1);
-                __basicString1.Dispose();
                 var __result0 = global::CppSharp.Parser.ParserResult.__GetOrCreateInstance(___ret, false);
+                __basicString1.Dispose();
                 return __result0;
             }
 
@@ -44382,8 +44502,8 @@ namespace CppSharp
                 global::Std.BasicStringExtensions.Assign(__basicString2, File);
                 var __arg2 = __basicString2.__Instance;
                 var ___ret = __Internal.Link(__arg0, __arg1, __arg2, Last);
-                __basicString2.Dispose();
                 var __result0 = global::CppSharp.Parser.ParserResult.__GetOrCreateInstance(___ret, false);
+                __basicString2.Dispose();
                 return __result0;
             }
         }

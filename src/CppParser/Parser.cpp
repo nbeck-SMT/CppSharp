@@ -2179,6 +2179,16 @@ Field* Parser::WalkFieldCXX(const clang::FieldDecl* FD, Class* Class)
     if (auto alignedAttr = FD->getAttr<AlignedAttr>())
         F->alignAs = GetAlignAs(alignedAttr);
 
+    // Walking the field type can walk this same field again (e.g. a field whose type
+    // refers to a class deriving from the field's class), so check again before adding.
+    FoundField = std::find_if(Class->Fields.begin(), Class->Fields.end(),
+                              [&](Field* Field)
+                              {
+                                  return Field->USR == USR;
+                              });
+    if (FoundField != Class->Fields.end())
+        return *FoundField;
+
     Class->Fields.push_back(F);
 
     return F;

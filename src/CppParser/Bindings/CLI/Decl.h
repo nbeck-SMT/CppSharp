@@ -63,6 +63,7 @@ namespace CppSharp
             ref class Parameter;
             ref class PreprocessedEntity;
             ref class QualifiedType;
+            ref class DocCommentGroup;
             ref class RawComment;
             ref class StatementObsolete;
             ref class Stmt;
@@ -443,6 +444,12 @@ namespace CppSharp
                 {
                     CppSharp::Parser::AST::RawComment^ get();
                     void set(CppSharp::Parser::AST::RawComment^);
+                }
+
+                property CppSharp::Parser::AST::DocCommentGroup^ CommentGroup
+                {
+                    CppSharp::Parser::AST::DocCommentGroup^ get();
+                    void set(CppSharp::Parser::AST::DocCommentGroup^);
                 }
 
                 property unsigned int PreprocessedEntitiesCount

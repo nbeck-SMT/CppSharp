@@ -272,6 +272,9 @@ namespace CppSharp.AST
         // Comment associated with declaration.
         public RawComment Comment;
 
+        // Innermost Doxygen group the declaration belongs to, if any.
+        public DocCommentGroup CommentGroup;
+
         public AccessSpecifier Access { get; set; }
 
         // Contains debug text about the declaration.
@@ -338,6 +341,7 @@ namespace CppSharp.AST
             OriginalName = declaration.OriginalName;
             name = declaration.Name;
             Comment = declaration.Comment;
+            CommentGroup = declaration.CommentGroup;
             generationKind = declaration.generationKind;
             Access = declaration.Access;
             DebugText = declaration.DebugText;
