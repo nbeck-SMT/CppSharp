@@ -9,17 +9,24 @@
 #include "Parser.h"
 #include <Driver/ToolChains/MSVC.h>
 #include <Driver/ToolChains/Linux.h>
+#ifndef CPPSHARP_NO_LLD
 #include <lld/Common/Driver.h>
 
 LLD_HAS_DRIVER(coff)
 LLD_HAS_DRIVER(elf)
 LLD_HAS_DRIVER(mingw)
 LLD_HAS_DRIVER(macho)
+#endif
 
 using namespace CppSharp::CppParser;
 
 bool Parser::Link(const std::string& File, const CppLinkerOptions* LinkerOptions)
 {
+#ifdef CPPSHARP_NO_LLD
+    llvm::errs() << "CppSharp was built against an LLVM without lld; linking is not supported.\n";
+    return false;
+#endif
+
     std::vector<const char*> args;
     llvm::StringRef Dir(llvm::sys::path::parent_path(File));
     llvm::StringRef Stem = llvm::sys::path::stem(File);
@@ -107,7 +114,11 @@ bool Parser::LinkWindows(const CppLinkerOptions* LinkerOptions,
     std::string Out("-out:" + std::string(Output));
     args.push_back(Out.data());
 
+#ifndef CPPSHARP_NO_LLD
     return lld::coff::link(args, outs(), errs(), /*exitEarly=*/false, /*disableOutput=*/false);
+#else
+    return false;
+#endif
 #else
     return false;
 #endif
@@ -149,7 +160,11 @@ bool Parser::LinkELF(const CppLinkerOptions* LinkerOptions,
     std::string Out(Output);
     args.push_back(Out.data());
 
+#ifndef CPPSHARP_NO_LLD
     return lld::elf::link(args, outs(), errs(), /*exitEarly=*/false, /*disableOutput=*/false);
+#else
+    return false;
+#endif
 #else
     return false;
 #endif
@@ -191,7 +206,11 @@ bool Parser::LinkMachO(const CppLinkerOptions* LinkerOptions,
     std::string Out(Output);
     args.push_back(Out.data());
 
+#ifndef CPPSHARP_NO_LLD
     return lld::macho::link(args, outs(), errs(), /*exitEarly=*/false, /*disableOutput=*/false);
+#else
+    return false;
+#endif
 #else
     return false;
 #endif

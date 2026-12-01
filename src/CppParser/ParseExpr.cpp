@@ -1301,28 +1301,6 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _Expr = _S;
         break;
     }
-    case clang::Stmt::TypoExprClass:
-    {
-        auto S = const_cast<clang::TypoExpr*>(llvm::cast<clang::TypoExpr>(Expr));
-        auto _S = new AST::TypoExpr();
-        _S->dependence = (AST::ExprDependence)S->getDependence();
-        _S->type = GetQualifiedType(S->getType());
-        _S->isValueDependent = S->isValueDependent();
-        _S->isTypeDependent = S->isTypeDependent();
-        _S->isInstantiationDependent = S->isInstantiationDependent();
-        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
-        _S->containsErrors = S->containsErrors();
-        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
-        _S->isLValue = S->isLValue();
-        _S->isPRValue = S->isPRValue();
-        _S->isXValue = S->isXValue();
-        _S->isGLValue = S->isGLValue();
-        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
-        _S->refersToMatrixElement = S->refersToMatrixElement();
-        _S->hasPlaceholderType = S->hasPlaceholderType();
-        _Expr = _S;
-        break;
-    }
     case clang::Stmt::RecoveryExprClass:
     {
         auto S = const_cast<clang::RecoveryExpr*>(llvm::cast<clang::RecoveryExpr>(Expr));
@@ -2099,7 +2077,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->capture_size = S->capture_size();
         _S->callOperator = static_cast<AST::Method*>(WalkDeclaration(S->getCallOperator()));
         _S->dependentCallOperator = static_cast<AST::FunctionTemplate*>(WalkDeclaration(S->getDependentCallOperator()));
-        _S->trailingRequiresClause = static_cast<AST::Expr*>(WalkExpression(S->getTrailingRequiresClause()));
+        _S->trailingRequiresClause = static_cast<AST::Expr*>(WalkExpression(S->getTrailingRequiresClause().ConstraintExpr));
         _S->isGenericLambda = S->isGenericLambda();
         _S->body = static_cast<AST::Stmt*>(WalkStatement(S->getBody()));
         _S->isMutable = S->isMutable();
@@ -2244,7 +2222,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
-        _S->value = S->getValue();
+        _S->value = !S->isValueDependent() && S->isStoredAsBoolean() && S->getBoolValue();
         _S->numArgs = S->getNumArgs();
         _Expr = _S;
         break;
@@ -2560,7 +2538,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->replacement = static_cast<AST::Expr*>(WalkExpression(S->getReplacement()));
         _S->associatedDecl = static_cast<AST::Declaration*>(WalkDeclaration(S->getAssociatedDecl()));
         _S->index = S->getIndex();
-        _S->isReferenceParameter = S->isReferenceParameter();
+        _S->isReferenceParameter = S->getParameterType()->isReferenceType();
         _Expr = _S;
         break;
     }

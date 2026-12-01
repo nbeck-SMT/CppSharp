@@ -4,6 +4,22 @@ require "../Helpers"
 
 local llvm = path.getabsolute(builddir .. "/llvm/llvm-project")
 
+-- GitHub repository the LLVM-commit source archive is downloaded from by clone_llvm.
+local llvm_repo = "https://github.com/nbeck-SMT/llvm-project"
+
+-- Set CPPSHARP_LLVM_DIR to an existing llvm-project checkout to build LLVM from it
+-- instead of from a downloaded source archive. clone_llvm never touches that directory.
+local llvm_external = os.getenv("CPPSHARP_LLVM_DIR")
+if llvm_external ~= nil and llvm_external ~= "" then
+  llvm = path.getabsolute(llvm_external)
+else
+  llvm_external = nil
+end
+
+function get_llvm_source_dir()
+  return llvm
+end
+
 -- Prevent premake from inserting /usr/lib64 search path on linux. GCC does not need this path specified
 -- as compiler automatically knows where to look for system libs. Insertion of this path causes issues
 -- when system has clang/llvm libs installed. Build would link to system libraries instead of custom
@@ -23,6 +39,11 @@ function get_llvm_rev()
 end
 
 function clone_llvm()
+  if llvm_external then
+    print("Using LLVM sources from CPPSHARP_LLVM_DIR: " .. llvm)
+    return
+  end
+
   local llvm_release = get_llvm_rev()
   print("LLVM release: " .. llvm_release)
 
@@ -36,7 +57,7 @@ function clone_llvm()
   if os.isfile(archive) then
     print('Archive '..archive..' already exists.')
   else
-    download('https://github.com/llvm/llvm-project/archive/'..llvm_release..'.tar.gz', archive)
+    download(llvm_repo..'/archive/'..llvm_release..'.tar.gz', archive)
   end
 
   if os.isdir(llvm) then
@@ -191,6 +212,11 @@ local use_7zip = os.istarget("windows")
 local archive_ext = use_7zip and ".7z" or ".tar.xz"
 
 function download_llvm()
+  if llvm_external then
+    print("Using LLVM from CPPSHARP_LLVM_DIR, skipping download: " .. llvm)
+    return
+  end
+
   local toolset = get_toolset_configuration_name()
   if toolset == "vs2012" or toolset == "vs2013" or toolset == "vs2015" then
     error("Pre-compiled LLVM packages for your VS version are not available.\n" ..
@@ -443,6 +469,9 @@ end
 
 function build_llvm(llvm_build)
 	if not os.isdir(llvm) then
+		if llvm_external then
+			error("CPPSHARP_LLVM_DIR does not exist: " .. llvm)
+		end
 		print("LLVM/Clang directory does not exist, cloning...")
 		clone_llvm()
 	end

@@ -7,6 +7,8 @@
 
 #include "ASTNameMangler.h"
 
+#include <clang/AST/ASTContext.h>
+#include <clang/AST/Attr.h>
 #include <clang/AST/GlobalDecl.h>
 #include <clang/AST/Mangle.h>
 #include <clang/AST/VTableBuilder.h>

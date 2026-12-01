@@ -426,7 +426,6 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::AsTypeExprClass:
     case clang::Stmt::PseudoObjectExprClass:
     case clang::Stmt::AtomicExprClass:
-    case clang::Stmt::TypoExprClass:
     case clang::Stmt::RecoveryExprClass:
     case clang::Stmt::CXXOperatorCallExprClass:
     case clang::Stmt::CXXMemberCallExprClass:

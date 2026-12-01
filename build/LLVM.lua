@@ -1,7 +1,5 @@
 -- Setup the LLVM dependency directories
 
-LLVMRootDir = builddir .. "/llvm/llvm-project"
-
 local LLVMDirPerConfiguration = false
 
 local LLVMRootDirDebug = ""
@@ -9,6 +7,8 @@ local LLVMRootDirRelWithDebInfo = ""
 local LLVMRootDirRelease = ""
 
 require "llvm/LLVM"
+
+LLVMRootDir = get_llvm_source_dir()
 
 function SearchLLVM()
   LLVMRootDirDebug = builddir .. "/llvm/" .. get_llvm_package_name(nil, "Debug")
@@ -30,10 +30,10 @@ end
 function get_llvm_build_dir()
   local packageDir = path.join(LLVMRootDir, get_llvm_package_name())
   local buildDir = path.join(LLVMRootDir, "build")
-  if os.isdir(buildDir) then
-    return buildDir
-  else
+  if os.isdir(packageDir) then
     return packageDir
+  else
+    return buildDir
   end
 end
 
@@ -87,6 +87,8 @@ function SetupLLVMIncludes()
       path.join(LLVMRootDir, "clang/lib"),
       path.join(LLVMBuildDir, "include"),
       path.join(LLVMBuildDir, "clang/include"),
+      -- Generated clang headers in a plain CMake build tree (packages copy them to clang/include)
+      path.join(LLVMBuildDir, "tools/clang/include"),
     }
   end
 
@@ -94,7 +96,7 @@ function SetupLLVMIncludes()
 end
 
 function CopyClangIncludes()
-  local clangBuiltinIncludeDir = path.join(LLVMRootDir, "lib")
+  local clangBuiltinIncludeDir = path.join(get_llvm_build_dir(), "lib")
 
   if LLVMDirPerConfiguration then
     local clangBuiltinDebug = path.join(LLVMRootDirDebug, "lib")
@@ -114,14 +116,18 @@ function CopyClangIncludes()
     end
   end
 
-  if os.isdir(clangBuiltinIncludeDir) then
+  -- Only copy lib/clang (the builtin headers): in a plain CMake build tree lib/ also
+  -- holds all the static libraries.
+  local clangBuiltinDir = path.join(clangBuiltinIncludeDir, "clang")
+  if os.isdir(clangBuiltinDir) then
     postbuildcommands
     { 
         -- Remove the previous copy first: when the destination exists, cp copies the folder
         -- into it rather than over it (see https://github.com/premake/premake-core/issues/1232).
         -- {COPYDIR} creates the destination folder itself (xcopy /I, cp -r).
         '{RMDIR} "%{cfg.buildtarget.directory}/lib"',
-        string.format('{COPYDIR} "%s" "%%{cfg.buildtarget.directory}/lib"', clangBuiltinIncludeDir)
+        '{MKDIR} "%{cfg.buildtarget.directory}/lib"',
+        string.format('{COPYDIR} "%s" "%%{cfg.buildtarget.directory}/lib/clang"', clangBuiltinDir)
     }
   end
 end
@@ -163,7 +169,7 @@ function SetupLLVMLibs()
 
   filter {}
 
-    links
+    local llvmLibs =
     {
       "clangAPINotes",
       "clangFrontend",
@@ -247,8 +253,80 @@ function SetupLLVMLibs()
       "lldCOFF",
       "lldELF",
       "lldMachO",
-      "lldMinGW"
+      "lldMinGW",
+      -- Only present in newer LLVM versions
+      "clangOptions",
+      "clangUnifiedSymbolResolution",
+      "clangCodeGenUtils",
+      "clangAnalysisLifetimeSafety",
+      "clangDependencyScanning",
+      "clangScalableStaticAnalysisFrontend",
+      "clangScalableStaticAnalysisAnalyses",
+      "clangScalableStaticAnalysisSourceTransformation",
+      "clangScalableStaticAnalysisCore",
+      "LLVMPlugins",
+      "clangToolingCore",
+      "clangRewrite",
+      "LLVMDTLTO",
+      "LLVMDlltoolDriver",
+      "LLVMFrontendDirective",
+      "LLVMFrontendAtomic",
+      "LLVMCGData",
+      "LLVMSandboxIR",
+      "LLVMABI",
+      "LLVMDebugInfoDWARFLowLevel",
     }
-    
+
+    -- Link only the libraries the LLVM build actually has, so builds without
+    -- lld or without some targets (e.g. AArch64) work too.
+    local libDir = get_llvm_lib_dir()
+    if libDir then
+      local available = {}
+      for _, lib in ipairs(llvmLibs) do
+        if os.isfile(path.join(libDir, lib .. ".lib")) or
+           os.isfile(path.join(libDir, "lib" .. lib .. ".a")) then
+          table.insert(available, lib)
+        end
+      end
+      llvmLibs = available
+    end
+
+    links(llvmLibs)
+
+    -- Newer Clang headers default to dllimport on Windows unless told the libraries are static.
+    defines { "CLANG_BUILD_STATIC" }
+
+    if not table.contains(llvmLibs, "lldCommon") then
+      defines { "CPPSHARP_NO_LLD" }
+    end
+
   filter(c)
+end
+
+-- Returns a directory holding the LLVM static libraries, or nil if none is found.
+function get_llvm_lib_dir()
+  local candidates
+  if LLVMDirPerConfiguration then
+    candidates =
+    {
+      path.join(LLVMRootDirRelease, "build/lib"),
+      path.join(LLVMRootDirRelWithDebInfo, "build/lib"),
+      path.join(LLVMRootDirDebug, "build/lib"),
+    }
+  else
+    local LLVMBuildDir = get_llvm_build_dir()
+    candidates =
+    {
+      path.join(LLVMBuildDir, "lib"),
+      path.join(LLVMBuildDir, "Release/lib"),
+      path.join(LLVMBuildDir, "RelWithDebInfo/lib"),
+      path.join(LLVMBuildDir, "Debug/lib"),
+    }
+  end
+  for _, dir in ipairs(candidates) do
+    if #os.matchfiles(path.join(dir, "*LLVMSupport*")) > 0 then
+      return dir
+    end
+  end
+  return nil
 end

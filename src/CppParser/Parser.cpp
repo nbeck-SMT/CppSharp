@@ -52,7 +52,7 @@
 #include <clang/Driver/Driver.h>
 #include <clang/Driver/ToolChain.h>
 #include <clang/Driver/Util.h>
-#include <clang/Index/USRGeneration.h>
+#include <clang/UnifiedSymbolResolution/USRGeneration.h>
 
 #include <CodeGen/TargetInfo.h>
 #include <CodeGen/CGCall.h>
@@ -154,6 +154,19 @@
 
 using namespace CppSharp::CppParser;
 using namespace CppSharp::CppParser::AST;
+
+// Since Clang 22, TagType::getDecl() returns the declaration as written, which can be any
+// (forward) redeclaration. Restore the previous behavior: the definition if there is one,
+// otherwise the first (canonical) declaration, so all uses map to the same AST class.
+template <typename T>
+static T* GetInterestingTagDecl(T* D)
+{
+    if (!D)
+        return D;
+    if (auto Def = D->getDefinition())
+        return Def;
+    return llvm::cast<T>(D->getCanonicalDecl());
+}
 
 // We use this as a placeholder for pointer values that should be ignored.
 void* IgnorePtr = reinterpret_cast<void*>(0x1);
@@ -382,15 +395,14 @@ void Parser::Setup(bool Compile)
     }
 
     c.reset(new CompilerInstance());
+    c->createVirtualFileSystem();
     c->createDiagnostics();
 
-    CompilerInvocation* Inv = new CompilerInvocation();
+    CompilerInvocation& Inv = c->getInvocation();
     ArrayRef<const char*> arguments(args.data(), args.data() + args.size());
-    CompilerInvocation::CreateFromArgs(*Inv, arguments, c->getDiagnostics());
-    c->setInvocation(std::shared_ptr<CompilerInvocation>(Inv));
-    c->getLangOpts() = *Inv->LangOpts;
+    CompilerInvocation::CreateFromArgs(Inv, arguments, c->getDiagnostics());
 
-    auto& TO = Inv->TargetOpts;
+    auto* TO = &Inv.getTargetOpts();
 
     if (opts->targetTriple.empty())
         opts->targetTriple = llvm::sys::getDefaultTargetTriple();
@@ -399,14 +411,14 @@ void Parser::Setup(bool Compile)
     if (opts->verbose)
         printf("Target triple: %s\n", TO->Triple.c_str());
 
-    TargetInfo* TI = TargetInfo::CreateTargetInfo(c->getDiagnostics(), TO);
+    TargetInfo* TI = TargetInfo::CreateTargetInfo(c->getDiagnostics(), *TO);
     if (!TI)
     {
         // We might have no target info due to an invalid user-provided triple.
         // Try again with the default triple.
         opts->targetTriple = llvm::sys::getDefaultTargetTriple();
         TO->Triple = llvm::Triple::normalize(opts->targetTriple);
-        TI = TargetInfo::CreateTargetInfo(c->getDiagnostics(), TO);
+        TI = TargetInfo::CreateTargetInfo(c->getDiagnostics(), *TO);
     }
 
     assertm(TI, "Expected valid target info!\n");
@@ -414,11 +426,15 @@ void Parser::Setup(bool Compile)
     c->setTarget(TI);
 
     c->createFileManager();
-    c->createSourceManager(c->getFileManager());
+    c->createSourceManager();
 
     auto& HSOpts = c->getHeaderSearchOpts();
     auto& PPOpts = c->getPreprocessorOpts();
     auto& LangOpts = c->getLangOpts();
+
+    // Newer Clang only keeps comments in the AST when asked to (or when documentation
+    // warnings are enabled); we need them to generate documentation.
+    LangOpts.CommentOpts.RetainComments = true;
 
     if (opts->noStandardIncludes)
     {
@@ -656,7 +672,7 @@ std::string Parser::GetTypeName(const clang::Type* Type) const
     if (Type->isEnumeralType() || Type->isRecordType())
     {
         const clang::TagType* Tag = Type->getAs<clang::TagType>();
-        return GetTagDeclName(Tag->getDecl());
+        return GetTagDeclName(GetInterestingTagDecl(Tag->getDecl()));
     }
 
     PrintingPolicy pp(c->getLangOpts());
@@ -886,7 +902,10 @@ Class* Parser::GetRecord(const clang::RecordDecl* Record, bool& Process)
 
     RC = NS->FindClass(opts->unityBuild ? Record : 0, Name,
                        isCompleteDefinition, /*Create=*/true);
-    RC->isInjected = Record->isInjectedClassName();
+    {
+        auto CXXRecord = llvm::dyn_cast<clang::CXXRecordDecl>(Record);
+        RC->isInjected = CXXRecord && CXXRecord->isInjectedClassName();
+    }
     HandleDeclaration(Record, RC);
     EnsureCompleteRecord(Record, NS, RC);
 
@@ -989,11 +1008,11 @@ static clang::CXXRecordDecl* GetCXXRecordDeclFromBaseType(const clang::ASTContex
     using namespace clang;
 
     if (auto RT = Ty->getAs<RecordType>())
-        return dyn_cast<CXXRecordDecl>(RT->getDecl());
+        return dyn_cast<CXXRecordDecl>(GetInterestingTagDecl(RT->getDecl()));
     else if (auto TST = Ty->getAs<clang::TemplateSpecializationType>())
         return GetCXXRecordDeclFromTemplateName(TST->getTemplateName());
     else if (auto Injected = Ty->getAs<clang::InjectedClassNameType>())
-        return Injected->getDecl();
+        return GetInterestingTagDecl(Injected->getDecl());
     else if (auto TTPT = Ty->getAs<TemplateTypeParmType>())
     {
         return nullptr;
@@ -2155,7 +2174,7 @@ Field* Parser::WalkFieldCXX(const clang::FieldDecl* FD, Class* Class)
     F->_class = Class;
     F->isBitField = FD->isBitField();
     if (F->isBitField && !F->isDependent && !FD->getBitWidth()->isInstantiationDependent())
-        F->bitWidth = FD->getBitWidthValue(c->getASTContext());
+        F->bitWidth = FD->getBitWidthValue();
 
     if (auto alignedAttr = FD->getAttr<AlignedAttr>())
         F->alignAs = GetAlignAs(alignedAttr);
@@ -2382,12 +2401,6 @@ clang::TypeLoc ResolveTypeLoc(clang::TypeLoc TL, clang::TypeLoc::TypeLocClass Cl
         auto UTL = TL.getUnqualifiedLoc();
         TL = UTL;
     }
-    else if (TypeLocClass == TypeLoc::Elaborated)
-    {
-        auto ETL = TL.getAs<ElaboratedTypeLoc>();
-        auto ITL = ETL.getNextTypeLoc();
-        TL = ITL;
-    }
     else if (TypeLocClass == TypeLoc::Paren)
     {
         auto PTL = TL.getAs<ParenTypeLoc>();
@@ -2508,6 +2521,7 @@ static const clang::Type* GetFinalType(const clang::Type* Ty)
 
 Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool DesugarType)
 {
+
     using namespace clang;
 
     if (QualType.isNull())
@@ -2576,7 +2590,7 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
         case clang::Type::Enum:
         {
             auto ET = Type->getAs<EnumType>();
-            EnumDecl* ED = ET->getDecl();
+            EnumDecl* ED = GetInterestingTagDecl(ET->getDecl());
 
             auto TT = new AST::TagType();
             TT->declaration = WalkDeclaration(ED);
@@ -2631,21 +2645,10 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
             Ty = Type;
             break;
         }
-        case clang::Type::Elaborated:
-        {
-            auto ET = Type->getAs<ElaboratedType>();
-
-            TypeLoc Next;
-            if (LocValid)
-                Next = TL->getNextTypeLoc();
-
-            Ty = WalkType(ET->getNamedType(), &Next);
-            break;
-        }
         case clang::Type::Record:
         {
             auto RT = Type->getAs<RecordType>();
-            RecordDecl* RD = RT->getDecl();
+            RecordDecl* RD = GetInterestingTagDecl(RT->getDecl());
 
             auto TT = new AST::TagType();
             TT->declaration = WalkDeclaration(RD);
@@ -2845,119 +2848,64 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
         case clang::Type::TemplateSpecialization:
         {
             auto TS = Type->getAs<clang::TemplateSpecializationType>();
-            auto TST = new AST::TemplateSpecializationType();
-
             TemplateName Name = TS->getTemplateName();
-            TST->_template = static_cast<Template*>(WalkDeclaration(Name.getAsTemplateDecl()));
 
-            if (TS->isSugared())
-                TST->desugared = GetQualifiedType(TS->getCanonicalTypeInternal(), TL);
+            // Since Clang 22 dependent template specializations (e.g. T::template X<U>)
+            // are TemplateSpecializationTypes with a dependent template name.
+            const bool IsDependent = Name.getKind() == TemplateName::DependentTemplate;
+
+            std::vector<AST::TemplateArgument>* Arguments;
+            AST::Type* Result;
+            if (IsDependent)
+            {
+                auto DTST = new AST::DependentTemplateSpecializationType();
+                if (TS->isSugared())
+                    DTST->desugared = GetQualifiedType(TS->getCanonicalTypeInternal(), TL);
+                Arguments = &DTST->Arguments;
+                Result = DTST;
+            }
+            else
+            {
+                auto TST = new AST::TemplateSpecializationType();
+                TST->_template = static_cast<Template*>(WalkDeclaration(Name.getAsTemplateDecl()));
+                if (TS->isSugared())
+                    TST->desugared = GetQualifiedType(TS->getCanonicalTypeInternal(), TL);
+                Arguments = &TST->Arguments;
+                Result = TST;
+            }
+
+            Ty = Result;
 
             if (!LocValid)
             {
-                TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), (TemplateSpecializationTypeLoc*)nullptr);
-                Ty = TST;
+                *Arguments = WalkTemplateArgumentList(TS->template_arguments(), (TemplateSpecializationTypeLoc*)nullptr);
                 break;
             }
 
-            TypeLoc UTL, ETL, ITL;
+            TypeLoc UTL;
             if (TL->getTypeLocClass() == TypeLoc::Qualified)
             {
                 UTL = TL->getUnqualifiedLoc();
                 TL = &UTL;
             }
 
-            if (TL->getTypeLocClass() == TypeLoc::Elaborated)
-            {
-                ETL = TL->getAs<ElaboratedTypeLoc>();
-                ITL = ETL.getNextTypeLoc();
-                TL = &ITL;
-            }
-
             switch (TL->getTypeLocClass())
             {
-                case TypeLoc::DependentTemplateSpecialization:
-                {
-                    DependentTemplateSpecializationTypeLoc TSpecTL = TL->getAs<DependentTemplateSpecializationTypeLoc>();
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), &TSpecTL);
-                    Ty = TST;
-                    break;
-                }
                 case TypeLoc::TemplateSpecialization:
                 {
                     TemplateSpecializationTypeLoc TSpecTL = TL->getAs<TemplateSpecializationTypeLoc>();
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), &TSpecTL);
-                    Ty = TST;
+                    *Arguments = WalkTemplateArgumentList(TS->template_arguments(), &TSpecTL);
                     break;
                 }
                 case TypeLoc::TemplateTypeParm:
                 {
-                    TemplateTypeParmTypeLoc TTPTL = TL->getAs<TemplateTypeParmTypeLoc>();
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), (TemplateSpecializationTypeLoc*)nullptr);
+                    *Arguments = WalkTemplateArgumentList(TS->template_arguments(), (TemplateSpecializationTypeLoc*)nullptr);
                     break;
                 }
                 default:
                     assertml(0, "Unhandled TemplateSpecializationTypeLoc!\n", c->getSourceManager(), TL->getBeginLoc());
                     break;
             }
-
-            Ty = TST;
-            break;
-        }
-        case clang::Type::DependentTemplateSpecialization:
-        {
-            auto TS = Type->getAs<clang::DependentTemplateSpecializationType>();
-            auto TST = new AST::DependentTemplateSpecializationType();
-
-            if (TS->isSugared())
-                TST->desugared = GetQualifiedType(TS->getCanonicalTypeInternal(), TL);
-
-            if (!LocValid)
-            {
-                TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), (DependentTemplateSpecializationTypeLoc*)nullptr);
-                Ty = TST;
-                break;
-            }
-
-            TypeLoc UTL, ETL, ITL;
-            if (TL->getTypeLocClass() == TypeLoc::Qualified)
-            {
-                UTL = TL->getUnqualifiedLoc();
-                TL = &UTL;
-            }
-
-            if (TL->getTypeLocClass() == TypeLoc::Elaborated)
-            {
-                ETL = TL->getAs<ElaboratedTypeLoc>();
-                ITL = ETL.getNextTypeLoc();
-                TL = &ITL;
-            }
-
-            switch (TL->getTypeLocClass())
-            {
-                case TypeLoc::DependentTemplateSpecialization:
-                {
-                    DependentTemplateSpecializationTypeLoc TSpecTL = TL->getAs<DependentTemplateSpecializationTypeLoc>();
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), &TSpecTL);
-                    break;
-                }
-                case TypeLoc::TemplateSpecialization:
-                {
-                    TemplateSpecializationTypeLoc TSpecTL = TL->getAs<TemplateSpecializationTypeLoc>();
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), &TSpecTL);
-                    break;
-                }
-                case TypeLoc::TemplateTypeParm:
-                {
-                    TST->Arguments = WalkTemplateArgumentList(TS->template_arguments(), (DependentTemplateSpecializationTypeLoc*)nullptr);
-                    break;
-                }
-                default:
-                    assertml(0, "Unhandled DependentTemplateSpecializationTypeLoc!\n", c->getSourceManager(), TL->getBeginLoc());
-                    break;
-            }
-
-            Ty = TST;
             break;
         }
         case clang::Type::TemplateTypeParm:
@@ -2966,10 +2914,11 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
 
             auto TPT = new TemplateParameterType();
 
-            if (auto Ident = TP->getIdentifier())
+            // parameter is only set further below; its name comes from WalkTypeTemplateParameter.
+            if (auto Ident = TP->getIdentifier(); Ident && TPT->parameter)
                 TPT->parameter->name = Ident->getName().str();
 
-            TypeLoc UTL, ETL, ITL, Next;
+            TypeLoc UTL, Next;
 
             if (LocValid)
             {
@@ -2978,12 +2927,6 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
                 {
                     UTL = TL->getUnqualifiedLoc();
                     TL = &UTL;
-                }
-                else if (TypeLocClass == TypeLoc::Elaborated)
-                {
-                    ETL = TL->getAs<ElaboratedTypeLoc>();
-                    ITL = ETL.getNextTypeLoc();
-                    TL = &ITL;
                 }
 
                 while (TL->getTypeLocClass() != TypeLoc::TemplateTypeParm)
@@ -3034,9 +2977,10 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
             auto ICN = Type->getAs<clang::InjectedClassNameType>();
             auto ICNT = new AST::InjectedClassNameType();
             ICNT->_class = static_cast<Class*>(WalkDeclaration(
-                ICN->getDecl()));
-            ICNT->injectedSpecializationType = GetQualifiedType(
-                ICN->getInjectedSpecializationType());
+                GetInterestingTagDecl(ICN->getDecl())));
+            auto InjectedSpecialization = ICN->getDecl()->getCanonicalTemplateSpecializationType(c->getASTContext());
+            if (!InjectedSpecialization.isNull())
+                ICNT->injectedSpecializationType = GetQualifiedType(InjectedSpecialization);
 
             Ty = ICNT;
             break;
@@ -3045,19 +2989,18 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
         {
             auto DN = Type->getAs<clang::DependentNameType>();
             auto DNT = new AST::DependentNameType();
-            switch (DN->getQualifier()->getKind())
+            switch (DN->getQualifier().getKind())
             {
-                case NestedNameSpecifier::SpecifierKind::TypeSpec:
-                case NestedNameSpecifier::SpecifierKind::TypeSpecWithTemplate:
+                case NestedNameSpecifier::Kind::Type:
                 {
-                    const auto& Qualifier = clang::QualType(DN->getQualifier()->getAsType(), 0);
+                    const auto& Qualifier = clang::QualType(DN->getQualifier().getAsType(), 0);
                     if (LocValid)
                     {
                         const auto& DNTL = TL->getAs<DependentNameTypeLoc>();
                         if (!DNTL.isNull())
                         {
                             const auto& QL = DNTL.getQualifierLoc();
-                            const auto& NNSL = QL.getTypeLoc();
+                            const auto& NNSL = QL.getAsTypeLoc();
                             DNT->qualifier = GetQualifiedType(Qualifier, &NNSL);
                         }
                         else
@@ -3133,7 +3076,7 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
         case clang::Type::TypeClass::Using:
         {
             auto U = Type->getAs<UsingType>();
-            Ty = WalkType(U->getUnderlyingType(), TL);
+            Ty = WalkType(U->desugar(), TL);
             break;
         }
         case clang::Type::Vector:
@@ -3314,7 +3257,7 @@ bool Parser::CanCheckCodeGenInfo(const clang::Type* Ty)
     }
 
     if (auto RT = FinalType->getAs<clang::RecordType>())
-        if (!HasLayout(RT->getDecl()))
+        if (!HasLayout(GetInterestingTagDecl(RT->getDecl())))
             return false;
 
     // Lock in the MS inheritance model if we have a member pointer to a class,
@@ -3376,7 +3319,7 @@ void Parser::CompleteIfSpecializationType(const clang::QualType& QualType)
 
     if (!CTS->isCompleteDefinition())
         c->getSema().InstantiateClassTemplateSpecialization(CTS->getBeginLoc(),
-                                                            CTS, TSK_ImplicitInstantiation, false);
+                                                            CTS, TSK_ImplicitInstantiation, /*Complain=*/false, /*PrimaryStrictPackMatch=*/false);
 
     c->getSema().getDiagnostics().setClient(existingClient, false);
     c->getSema().TUScope = nullptr;
@@ -4639,10 +4582,10 @@ void Parser::SetupLLVMCodegen()
     // Initialize enough Clang codegen machinery so we can get at ABI details.
     LLVMModule.reset(new llvm::Module("", LLVMCtx));
 
-    LLVMModule->setTargetTriple(c->getTarget().getTriple().getTriple());
+    LLVMModule->setTargetTriple(c->getTarget().getTriple());
     LLVMModule->setDataLayout(c->getTarget().getDataLayoutString());
 
-    CGM.reset(new clang::CodeGen::CodeGenModule(c->getASTContext(), nullptr,
+    CGM.reset(new clang::CodeGen::CodeGenModule(c->getASTContext(), c->getVirtualFileSystemPtr(),
                                                 c->getHeaderSearchOpts(), c->getPreprocessorOpts(),
                                                 c->getCodeGenOpts(), *LLVMModule, c->getDiagnostics()));
 
