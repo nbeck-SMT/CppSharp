@@ -3118,7 +3118,12 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
         case clang::Type::Decltype:
         {
             auto DT = Type->getAs<DecltypeType>();
-            Ty = WalkType(DT->getUnderlyingType(), TL);
+            // The canonical type of a dependent decltype (e.g. in the template arguments of
+            // a partial specialization, which Clang stores canonically) has no underlying type.
+            auto UnderlyingType = DT->getUnderlyingType();
+            if (UnderlyingType.isNull())
+                UnderlyingType = AST.DependentTy;
+            Ty = WalkType(UnderlyingType, TL);
             break;
         }
         case clang::Type::MacroQualified:
@@ -3133,6 +3138,10 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
             return nullptr;
         }
     }
+
+    // Cases that forward to another type (decltype, using, ...) can get no type back.
+    if (!Ty)
+        return nullptr;
 
     Ty->isDependent = Type->isDependentType();
     return Ty;
@@ -4478,6 +4487,9 @@ Declaration* Parser::WalkDeclaration(const clang::Decl* D)
         case Decl::IndirectField:
         case Decl::StaticAssert:
         case Decl::NamespaceAlias:
+        // Only records the syntax of an explicit instantiation (Clang 22+); the
+        // instantiated specialization is walked as its own declaration.
+        case Decl::ExplicitInstantiation:
             break;
         default:
         {

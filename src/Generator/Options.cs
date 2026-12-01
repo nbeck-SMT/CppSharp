@@ -212,8 +212,10 @@ namespace CppSharp
 
         /// <summary>
         /// Adds the Doxygen group of a declaration (the group's name or title and
-        /// the description from the comment that opens the group) to the remarks
-        /// of the declaration's documentation, like Doxygen's DISTRIBUTE_GROUP_DOC.
+        /// the description from the comment that opens the group) to the
+        /// declaration's documentation, like Doxygen's DISTRIBUTE_GROUP_DOC: a
+        /// declaration without a comment of its own gets the group's description as
+        /// summary (shown in IDE tooltips), otherwise the group goes to the remarks.
         /// </summary>
         public bool GenerateCommentGroupRemarks { get; set; } = true;
 

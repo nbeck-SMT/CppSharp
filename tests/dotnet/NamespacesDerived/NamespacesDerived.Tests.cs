@@ -74,9 +74,11 @@ public class NamespaceDerivedTests
         Assert.That(width.Element("summary").Value, Is.EqualTo("Returns the width."));
         Assert.That(width.Element("remarks").Elements("para").Select(p => p.Value), Is.EqualTo(accessors));
 
+        // Without documentation of its own, a member gets the group's description as
+        // summary, so that tooltips show it.
         XElement height = FindMember("P", "Height");
-        Assert.That(height.Element("summary"), Is.Null);
-        Assert.That(height.Element("remarks").Elements("para").Select(p => p.Value), Is.EqualTo(accessors));
+        Assert.That(height.Element("summary").Value, Is.EqualTo("Functions to read the stored values."));
+        Assert.That(height.Element("remarks").Value, Is.EqualTo("Group: Accessors"));
 
         // The comment opening the group documents the group, not the method after it.
         XElement reset = FindMember("M", "Reset");

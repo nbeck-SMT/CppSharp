@@ -260,4 +260,24 @@ public:
     /** @} */
 
     void ungrouped();
+
+    /// \name Mutators
+    /// Functions changing the shape.
+    //@{
+    void resize();
+    //@}
+};
+
+// A dependent decltype in the arguments of a partial specialization (as in vtkMath.h)
+class TestDependentDecltypeInPartialSpecialization
+{
+    template <class T, class = void>
+    struct HasSize
+    {
+    };
+
+    template <class T>
+    struct HasSize<T, decltype((void)T().size(), void())>
+    {
+    };
 };

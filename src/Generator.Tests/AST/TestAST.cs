@@ -638,6 +638,26 @@ namespace CppSharp.Generator.Tests.AST
             Assert.That(perimeter.Comment, Is.Null);
             Assert.That(scale.Comment, Is.Null);
             Assert.That(ungrouped.Comment, Is.Null);
+
+            // Doxygen markers in ordinary comments, named by the preceding documentation comment.
+            var resize = @class.Methods.First(m => m.Name == "resize");
+            var mutators = resize.CommentGroup;
+            Assert.That(mutators, Is.Not.Null);
+            Assert.That(mutators.Kind, Is.EqualTo(DocCommentGroupKind.Member));
+            Assert.That(mutators.Name, Is.EqualTo("Mutators"));
+            Assert.That(mutators.Description, Is.EqualTo("Functions changing the shape."));
+            Assert.That(mutators.Parent, Is.Null);
+            Assert.That(resize.Comment, Is.Null);
+        }
+
+        [Test]
+        public void TestDependentDecltypeInPartialSpecialization()
+        {
+            // Used to crash the parser: the canonical dependent decltype has no underlying type.
+            var @class = AstContext.FindClass("TestDependentDecltypeInPartialSpecialization").First();
+            var template = @class.Templates.OfType<ClassTemplate>().First(t => t.Name == "HasSize");
+            var partial = template.Specializations.OfType<ClassTemplatePartialSpecialization>().Single();
+            Assert.That(partial.Arguments.Count, Is.EqualTo(2));
         }
     }
 }

@@ -88,15 +88,40 @@ namespace CppSharp.Generators
 
         public virtual void GenerateDeclarationCommon(Declaration decl)
         {
-            var groupRemarks = GetCommentGroupRemarks(decl);
-
             if (decl.Comment != null)
-                GenerateComment(decl.Comment, groupRemarks);
+                GenerateComment(decl.Comment, GetCommentGroupRemarks(decl));
             else
-                GenerateRemarks(groupRemarks);
+                GenerateCommentGroupDocumentation(decl);
 
             GenerateDebug(decl);
         }
+
+        /// <summary>
+        /// Documents a declaration that has no comment of its own with its Doxygen
+        /// group, like Doxygen's DISTRIBUTE_GROUP_DOC: the group's description becomes
+        /// the summary (which IDEs show in tooltips) and the group's name the remarks.
+        /// </summary>
+        public virtual void GenerateCommentGroupDocumentation(Declaration decl)
+        {
+            var group = decl.CommentGroup;
+            if (!Options.GenerateCommentGroupRemarks || group == null)
+                return;
+
+            var lines = FormatElement("summary", SplitCommentGroupDescription(group));
+            if (!string.IsNullOrWhiteSpace(group.DisplayName))
+                lines.AddRange(FormatElement("remarks", new[] { $"Group: {group.DisplayName.Trim()}" }));
+
+            if (lines.Count != 0)
+                GenerateMultiLineComment(lines, DocumentationCommentKind);
+        }
+
+        private static List<string> SplitCommentGroupDescription(DocCommentGroup group) =>
+            string.IsNullOrWhiteSpace(group.Description)
+                ? new List<string>()
+                : group.Description.Split('\n')
+                    .Select(line => line.Trim())
+                    .Where(line => line.Length > 0)
+                    .ToList();
 
         /// <summary>
         /// Returns the lines describing the Doxygen group of the declaration,
@@ -113,10 +138,7 @@ namespace CppSharp.Generators
             if (!string.IsNullOrWhiteSpace(group.DisplayName))
                 lines.Add($"Group: {group.DisplayName.Trim()}");
 
-            if (!string.IsNullOrWhiteSpace(group.Description))
-                lines.AddRange(group.Description.Split('\n')
-                    .Select(line => line.Trim())
-                    .Where(line => line.Length > 0));
+            lines.AddRange(SplitCommentGroupDescription(group));
 
             return lines;
         }
@@ -214,21 +236,24 @@ namespace CppSharp.Generators
                 GenerateMultiLineComment(lines, DocumentationCommentKind);
         }
 
-        private static List<string> FormatRemarks(IReadOnlyList<string> remarks)
+        private static List<string> FormatRemarks(IReadOnlyList<string> remarks) =>
+            FormatElement("remarks", remarks);
+
+        private static List<string> FormatElement(string tag, IReadOnlyList<string> content)
         {
             var lines = new List<string>();
-            if (remarks == null || remarks.Count == 0)
+            if (content == null || content.Count == 0)
                 return lines;
 
-            if (remarks.Count == 1)
+            if (content.Count == 1)
             {
-                lines.Add($"<remarks>{HtmlEncoder.HtmlEncode(remarks[0])}</remarks>");
+                lines.Add($"<{tag}>{HtmlEncoder.HtmlEncode(content[0])}</{tag}>");
                 return lines;
             }
 
-            lines.Add("<remarks>");
-            lines.AddRange(remarks.Select(line => $"<para>{HtmlEncoder.HtmlEncode(line)}</para>"));
-            lines.Add("</remarks>");
+            lines.Add($"<{tag}>");
+            lines.AddRange(content.Select(line => $"<para>{HtmlEncoder.HtmlEncode(line)}</para>"));
+            lines.Add($"</{tag}>");
             return lines;
         }
 

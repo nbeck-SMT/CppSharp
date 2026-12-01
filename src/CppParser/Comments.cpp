@@ -333,6 +333,30 @@ static std::string GetDocCommentGroupDescription(clang::ASTContext& Context,
     if (Context.Comments.getCommentEndOffset(RC) <= Open.second)
         return {};
 
+    // A marker in an ordinary comment (//@{) has no text of its own; the group is
+    // described by the documentation comment directly before it, as in
+    // "/// \name Accessors" followed by "//@{".
+    if (RC->isOrdinaryDocGroupMarker(SM))
+    {
+        if (It == Comments->begin())
+            return {};
+        auto MarkerBegin = It->first;
+        --It;
+
+        RC = It->second;
+        if (!RC->isDocumentation())
+            return {};
+
+        bool Invalid = false;
+        auto Buffer = SM.getBufferData(Open.first, &Invalid);
+        if (Invalid)
+            return {};
+
+        auto End = Context.Comments.getCommentEndOffset(RC);
+        if (End > MarkerBegin || !Buffer.substr(End, MarkerBegin - End).trim().empty())
+            return {};
+    }
+
     auto FC = RC->parse(Context, &PP, D);
     if (!FC)
         return {};
