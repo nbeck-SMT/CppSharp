@@ -180,6 +180,8 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     {
         auto S = const_cast<clang::ContinueStmt*>(llvm::cast<clang::ContinueStmt>(Stmt));
         auto _S = new AST::ContinueStmt();
+        _S->isNamed = S->isNamed();
+        _S->namedLoopOrSwitch = static_cast<AST::Stmt*>(WalkStatement(S->getNamedLoopOrSwitch()));
         _Stmt = _S;
         break;
     }
@@ -187,6 +189,8 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     {
         auto S = const_cast<clang::BreakStmt*>(llvm::cast<clang::BreakStmt>(Stmt));
         auto _S = new AST::BreakStmt();
+        _S->isNamed = S->isNamed();
+        _S->namedLoopOrSwitch = static_cast<AST::Stmt*>(WalkStatement(S->getNamedLoopOrSwitch()));
         _Stmt = _S;
         break;
     }
@@ -195,6 +199,14 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
         auto S = const_cast<clang::ReturnStmt*>(llvm::cast<clang::ReturnStmt>(Stmt));
         auto _S = new AST::ReturnStmt();
         _S->retValue = static_cast<AST::Expr*>(WalkExpression(S->getRetValue()));
+        _Stmt = _S;
+        break;
+    }
+    case clang::Stmt::DeferStmtClass:
+    {
+        auto S = const_cast<clang::DeferStmt*>(llvm::cast<clang::DeferStmt>(Stmt));
+        auto _S = new AST::DeferStmt();
+        _S->body = static_cast<AST::Stmt*>(WalkStatement(S->getBody()));
         _Stmt = _S;
         break;
     }
@@ -218,6 +230,8 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
             auto _ES = WalkExpression(_E);
             _S->addoutputs(_ES);
         }
+        _S->asmStringExpr = static_cast<AST::Expr*>(WalkExpression(S->getAsmStringExpr()));
+        _S->asmString = S->getAsmString();
         _S->isAsmGoto = S->isAsmGoto();
         _S->numLabels = S->getNumLabels();
         for (auto _E : S->labels())
@@ -378,6 +392,35 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
         _Stmt = _S;
         break;
     }
+    case clang::Stmt::CXXExpansionStmtPatternClass:
+    {
+        auto S = const_cast<clang::CXXExpansionStmtPattern*>(llvm::cast<clang::CXXExpansionStmtPattern>(Stmt));
+        auto _S = new AST::CXXExpansionStmtPattern();
+        _S->kind = (AST::CXXExpansionStmtPattern::ExpansionStmtKind)S->getKind();
+        _S->isDependent = S->isDependent();
+        _S->isEnumerating = S->isEnumerating();
+        _S->isIterating = S->isIterating();
+        _S->isDestructuring = S->isDestructuring();
+        _S->numSubStmts = S->getNumSubStmts();
+        _S->init = static_cast<AST::Stmt*>(WalkStatement(S->getInit()));
+        _S->body = static_cast<AST::Stmt*>(WalkStatement(S->getBody()));
+        _S->rangeVarStmt = static_cast<AST::DeclStmt*>(WalkStatement(S->getRangeVarStmt()));
+        _S->beginVarStmt = static_cast<AST::DeclStmt*>(WalkStatement(S->getBeginVarStmt()));
+        _S->iterVarStmt = static_cast<AST::DeclStmt*>(WalkStatement(S->getIterVarStmt()));
+        _S->decompositionDeclStmt = static_cast<AST::Stmt*>(WalkStatement(S->getDecompositionDeclStmt()));
+        _S->expansionInitializer = static_cast<AST::Expr*>(WalkExpression(S->getExpansionInitializer()));
+        _Stmt = _S;
+        break;
+    }
+    case clang::Stmt::CXXExpansionStmtInstantiationClass:
+    {
+        auto S = const_cast<clang::CXXExpansionStmtInstantiation*>(llvm::cast<clang::CXXExpansionStmtInstantiation>(Stmt));
+        auto _S = new AST::CXXExpansionStmtInstantiation();
+        _S->numSubStmts = S->getNumSubStmts();
+        _S->shouldApplyLifetimeExtensionToPreamble = S->shouldApplyLifetimeExtensionToPreamble();
+        _Stmt = _S;
+        break;
+    }
     case clang::Stmt::ConstantExprClass:
     case clang::Stmt::OpaqueValueExprClass:
     case clang::Stmt::DeclRefExprClass:
@@ -388,12 +431,14 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::ImaginaryLiteralClass:
     case clang::Stmt::StringLiteralClass:
     case clang::Stmt::PredefinedExprClass:
+    case clang::Stmt::OpenACCAsteriskSizeExprClass:
     case clang::Stmt::SYCLUniqueStableNameExprClass:
     case clang::Stmt::ParenExprClass:
     case clang::Stmt::UnaryOperatorClass:
     case clang::Stmt::OffsetOfExprClass:
     case clang::Stmt::UnaryExprOrTypeTraitExprClass:
     case clang::Stmt::ArraySubscriptExprClass:
+    case clang::Stmt::MatrixSingleSubscriptExprClass:
     case clang::Stmt::MatrixSubscriptExprClass:
     case clang::Stmt::CallExprClass:
     case clang::Stmt::MemberExprClass:
@@ -412,6 +457,7 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::GNUNullExprClass:
     case clang::Stmt::VAArgExprClass:
     case clang::Stmt::SourceLocExprClass:
+    case clang::Stmt::EmbedExprClass:
     case clang::Stmt::InitListExprClass:
     case clang::Stmt::DesignatedInitExprClass:
     case clang::Stmt::NoInitExprClass:
@@ -422,10 +468,13 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::ParenListExprClass:
     case clang::Stmt::GenericSelectionExprClass:
     case clang::Stmt::ExtVectorElementExprClass:
+    case clang::Stmt::MatrixElementExprClass:
     case clang::Stmt::BlockExprClass:
     case clang::Stmt::AsTypeExprClass:
     case clang::Stmt::PseudoObjectExprClass:
     case clang::Stmt::AtomicExprClass:
+    case clang::Stmt::ArraySectionExprClass:
+    case clang::Stmt::HLSLOutArgExprClass:
     case clang::Stmt::RecoveryExprClass:
     case clang::Stmt::CXXOperatorCallExprClass:
     case clang::Stmt::CXXMemberCallExprClass:
@@ -462,6 +511,7 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::ArrayTypeTraitExprClass:
     case clang::Stmt::ExpressionTraitExprClass:
     case clang::Stmt::UnresolvedLookupExprClass:
+    case clang::Stmt::DependentTemplateIdExprClass:
     case clang::Stmt::DependentScopeDeclRefExprClass:
     case clang::Stmt::ExprWithCleanupsClass:
     case clang::Stmt::CXXUnresolvedConstructExprClass:
@@ -470,6 +520,7 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::CXXNoexceptExprClass:
     case clang::Stmt::PackExpansionExprClass:
     case clang::Stmt::SizeOfPackExprClass:
+    case clang::Stmt::PackIndexingExprClass:
     case clang::Stmt::SubstNonTypeTemplateParmExprClass:
     case clang::Stmt::SubstNonTypeTemplateParmPackExprClass:
     case clang::Stmt::FunctionParmPackExprClass:
@@ -480,6 +531,8 @@ AST::Stmt* Parser::WalkStatement(const clang::Stmt* Stmt)
     case clang::Stmt::DependentCoawaitExprClass:
     case clang::Stmt::CoyieldExprClass:
     case clang::Stmt::BuiltinBitCastExprClass:
+    case clang::Stmt::CXXReflectExprClass:
+    case clang::Stmt::CXXExpansionSelectExprClass:
     {
         return WalkExpression(llvm::cast<clang::Expr>(Stmt));
     }

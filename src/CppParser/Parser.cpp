@@ -3123,13 +3123,22 @@ Type* Parser::WalkType(clang::QualType QualType, const clang::TypeLoc* TL, bool 
             auto UnderlyingType = DT->getUnderlyingType();
             if (UnderlyingType.isNull())
                 UnderlyingType = AST.DependentTy;
-            Ty = WalkType(UnderlyingType, TL);
+            // The decltype's location covers the expression, not the underlying type.
+            Ty = WalkType(UnderlyingType);
             break;
         }
         case clang::Type::MacroQualified:
         {
             auto MT = Type->getAs<MacroQualifiedType>();
             Ty = WalkType(MT->getUnderlyingType(), TL);
+            break;
+        }
+        case clang::Type::PredefinedSugar:
+        {
+            // Since Clang 22, the types of sizeof and pointer differences (__size_t,
+            // __ptrdiff_t, ...) are sugar for the underlying builtin type.
+            auto PST = Type->getAs<PredefinedSugarType>();
+            Ty = WalkType(PST->desugar());
             break;
         }
         default:

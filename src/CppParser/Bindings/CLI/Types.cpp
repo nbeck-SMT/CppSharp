@@ -232,7 +232,7 @@ CppSharp::Parser::AST::Type^ CppSharp::Parser::AST::QualifiedType::Type::get()
 
 void CppSharp::Parser::AST::QualifiedType::Type::set(CppSharp::Parser::AST::Type^ value)
 {
-    ((struct ::CppSharp::CppParser::AST::QualifiedType*)NativePtr)->type = (class ::CppSharp::CppParser::AST::Type*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::AST::QualifiedType*)NativePtr)->type = value != nullptr ? (class ::CppSharp::CppParser::AST::Type*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::TypeQualifiers^ CppSharp::Parser::AST::QualifiedType::Qualifiers::get()
@@ -295,7 +295,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::TagType::Declaration:
 
 void CppSharp::Parser::AST::TagType::Declaration::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TagType*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TagType*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ArrayType::ArrayType(class ::CppSharp::CppParser::AST::ArrayType* native)
@@ -429,7 +429,7 @@ void CppSharp::Parser::AST::FunctionType::AddParameters(CppSharp::Parser::AST::P
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Parameter*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Parameter*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::FunctionType*)NativePtr)->addParameters(__arg0);
 }
 
@@ -494,10 +494,12 @@ void CppSharp::Parser::AST::FunctionType::ExceptionSpecType::set(CppSharp::Parse
 
 void CppSharp::Parser::AST::FunctionType::Parameters::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Parameter^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Parameter*>();
     for each(CppSharp::Parser::AST::Parameter^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Parameter*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Parameter*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::FunctionType*)NativePtr)->Parameters = _tmpvalue;
@@ -673,7 +675,7 @@ CppSharp::Parser::AST::TypedefNameDecl^ CppSharp::Parser::AST::TypedefType::Decl
 
 void CppSharp::Parser::AST::TypedefType::Declaration::set(CppSharp::Parser::AST::TypedefNameDecl^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TypedefType*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::TypedefNameDecl*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TypedefType*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::TypedefNameDecl*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::AttributedType::AttributedType(class ::CppSharp::CppParser::AST::AttributedType* native)
@@ -899,7 +901,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::TemplateArgument::Dec
 
 void CppSharp::Parser::AST::TemplateArgument::Declaration::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((struct ::CppSharp::CppParser::AST::TemplateArgument*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::AST::TemplateArgument*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 long CppSharp::Parser::AST::TemplateArgument::Integral::get()
@@ -994,6 +996,8 @@ void CppSharp::Parser::AST::TemplateSpecializationType::ClearArguments()
 
 void CppSharp::Parser::AST::TemplateSpecializationType::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TemplateArgument>();
     for each(CppSharp::Parser::AST::TemplateArgument^ _element in value)
     {
@@ -1012,7 +1016,7 @@ CppSharp::Parser::AST::Template^ CppSharp::Parser::AST::TemplateSpecializationTy
 
 void CppSharp::Parser::AST::TemplateSpecializationType::Template::set(CppSharp::Parser::AST::Template^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TemplateSpecializationType*)NativePtr)->_template = (class ::CppSharp::CppParser::AST::Template*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TemplateSpecializationType*)NativePtr)->_template = value != nullptr ? (class ::CppSharp::CppParser::AST::Template*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::TemplateSpecializationType::Desugared::get()
@@ -1115,6 +1119,8 @@ void CppSharp::Parser::AST::DependentTemplateSpecializationType::ClearArguments(
 
 void CppSharp::Parser::AST::DependentTemplateSpecializationType::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TemplateArgument>();
     for each(CppSharp::Parser::AST::TemplateArgument^ _element in value)
     {
@@ -1198,7 +1204,7 @@ CppSharp::Parser::AST::TypeTemplateParameter^ CppSharp::Parser::AST::TemplatePar
 
 void CppSharp::Parser::AST::TemplateParameterType::Parameter::set(CppSharp::Parser::AST::TypeTemplateParameter^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TemplateParameterType*)NativePtr)->parameter = (class ::CppSharp::CppParser::AST::TypeTemplateParameter*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TemplateParameterType*)NativePtr)->parameter = value != nullptr ? (class ::CppSharp::CppParser::AST::TypeTemplateParameter*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::TemplateParameterType::Depth::get()
@@ -1291,7 +1297,7 @@ CppSharp::Parser::AST::TemplateParameterType^ CppSharp::Parser::AST::TemplatePar
 
 void CppSharp::Parser::AST::TemplateParameterSubstitutionType::ReplacedParameter::set(CppSharp::Parser::AST::TemplateParameterType^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TemplateParameterSubstitutionType*)NativePtr)->replacedParameter = (class ::CppSharp::CppParser::AST::TemplateParameterType*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TemplateParameterSubstitutionType*)NativePtr)->replacedParameter = value != nullptr ? (class ::CppSharp::CppParser::AST::TemplateParameterType*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::InjectedClassNameType::InjectedClassNameType(class ::CppSharp::CppParser::AST::InjectedClassNameType* native)
@@ -1354,7 +1360,7 @@ CppSharp::Parser::AST::Class^ CppSharp::Parser::AST::InjectedClassNameType::Clas
 
 void CppSharp::Parser::AST::InjectedClassNameType::Class::set(CppSharp::Parser::AST::Class^ value)
 {
-    ((class ::CppSharp::CppParser::AST::InjectedClassNameType*)NativePtr)->_class = (class ::CppSharp::CppParser::AST::Class*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::InjectedClassNameType*)NativePtr)->_class = value != nullptr ? (class ::CppSharp::CppParser::AST::Class*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::DependentNameType::DependentNameType(class ::CppSharp::CppParser::AST::DependentNameType* native)
@@ -1580,7 +1586,7 @@ CppSharp::Parser::AST::UnresolvedUsingTypename^ CppSharp::Parser::AST::Unresolve
 
 void CppSharp::Parser::AST::UnresolvedUsingType::Declaration::set(CppSharp::Parser::AST::UnresolvedUsingTypename^ value)
 {
-    ((class ::CppSharp::CppParser::AST::UnresolvedUsingType*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::UnresolvedUsingTypename*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::UnresolvedUsingType*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::UnresolvedUsingTypename*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::VectorType::VectorType(class ::CppSharp::CppParser::AST::VectorType* native)

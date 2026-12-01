@@ -166,6 +166,11 @@ namespace CppSharp.Passes
                     name : string.Concat(char.ToLowerInvariant(name[0]), name.Substring(1));
             }
 
+            // The parser leaves the type out when it can't resolve it, for example an
+            // undeduced auto return type of a member of a class template specialization.
+            if (type.Type == null)
+                return;
+
             var normalizedName = NormalizeName(name);
 
             Type underlyingType = GetUnderlyingType(type);

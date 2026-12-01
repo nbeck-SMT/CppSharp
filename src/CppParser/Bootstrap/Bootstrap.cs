@@ -65,9 +65,13 @@ namespace CppSharp
             module.Defines.Add("__STDC_LIMIT_MACROS");
             module.Defines.Add("__STDC_CONSTANT_MACROS");
 
-            var llvmPath = GetLLVMBuildDirectory();
+            // An llvm-project checkout with a CMake build in its "build" folder, as used
+            // by the build scripts (see build/llvm/LLVM.lua).
+            var externalLLVMPath = Environment.GetEnvironmentVariable("CPPSHARP_LLVM_DIR");
+            var llvmPath = string.IsNullOrEmpty(externalLLVMPath) ?
+                GetLLVMBuildDirectory() : Path.GetFullPath(externalLLVMPath);
 
-            if (llvmPath == null)
+            if (llvmPath == null || !Directory.Exists(llvmPath))
                 throw new Exception("Could not find LLVM build directory");
 
             module.IncludeDirs.AddRange(new[]
@@ -75,8 +79,9 @@ namespace CppSharp
                 Path.Combine(llvmPath, "llvm", "include"),
                 Path.Combine(llvmPath, "build", "include"),
                 Path.Combine(llvmPath, "build", "clang", "include"),
+                Path.Combine(llvmPath, "build", "tools", "clang", "include"),
                 Path.Combine(llvmPath, "clang", "include")
-            });
+            }.Where(Directory.Exists));
 
             module.Headers.AddRange(new[]
             {
@@ -129,6 +134,33 @@ namespace CppSharp
         }
 
         private IEnumerable<Class> ExprClasses;
+        private List<Declaration> StmtEnums;
+
+        /// <summary>
+        /// Gets the namespace-level enumerations used by the properties of the given
+        /// classes. Clang moved many nested enumerations to the clang namespace (for
+        /// example CXXNewExpr::InitializationStyle to CXXNewInitializationStyle).
+        /// </summary>
+        private static List<Declaration> GetReferencedEnums(IEnumerable<Class> classes,
+            IEnumerable<Declaration> knownDecls)
+        {
+            var enums = new List<Declaration>();
+            foreach (var property in classes.SelectMany(c => c.Properties))
+            {
+                if (SkipProperty(property, skipBaseCheck: true) ||
+                    !property.Type.Desugar().TryGetEnum(out var @enum) ||
+                    @enum.Namespace is Class || enums.Contains(@enum))
+                    continue;
+
+                if (knownDecls.Any(d => d == @enum ||
+                        (d is TranslationUnit unit && @enum.TranslationUnit == unit)))
+                    continue;
+
+                enums.Add(@enum);
+            }
+            Console.WriteLine("DBGENUMS " + string.Join(", ", enums.Select(e => $"{e.QualifiedOriginalName}({e.TranslationUnit?.FileName},{e.IsGenerated},{e.IsIncomplete})")));
+            return enums;
+        }
 
         private void GenerateExpr(BindingContext ctx)
         {
@@ -146,10 +178,11 @@ namespace CppSharp
             // Move to outer namespace
             exprDependence.Namespace = exprDependence.Namespace.Namespace.Namespace;
 
-            var typeTraitsUnit = ctx.ASTContext.TranslationUnits.Find(unit =>
-                unit.FileName == "TypeTraits.h");
-            var unaryExprOrTypeTrait = typeTraitsUnit
-                .FindEnum("clang::UnaryExprOrTypeTrait");
+            // Declared in TypeTraits.h before Clang 23 and in BuiltinTraits.inc (included by
+            // BuiltinTraits.h) since.
+            var unaryExprOrTypeTrait = ctx.ASTContext.TranslationUnits
+                .Select(unit => unit.FindEnum("clang::UnaryExprOrTypeTrait"))
+                .First(@enum => @enum != null && !@enum.IsIncomplete);
 
             var specifiersUnit = ctx.ASTContext.TranslationUnits.Find(unit =>
                 unit.FileName == "Specifiers.h");
@@ -165,11 +198,14 @@ namespace CppSharp
             // Move to outer namespace
             floatSemantics.Namespace = floatSemantics.Namespace.Namespace.Namespace;
 
-            var decls = new Declaration[] {
+            var knownDecls = new Declaration[] {
                     operationKindsUnit, operatorKindsUnit,
                     unaryExprOrTypeTrait, nonOdrUseReason,
                     exprDependence, floatSemantics
-                }.Union(ExprClasses);
+                };
+            var decls = knownDecls
+                .Union(GetReferencedEnums(ExprClasses, knownDecls.Union(StmtEnums)))
+                .Union(ExprClasses);
 
             // Write the native declarations headers
             var declsCodeGen = new ExprDeclarationsCodeGenerator(ctx, decls);
@@ -216,11 +252,10 @@ namespace CppSharp
                 unit.FileName == "Specifiers.h");
             var ifStatementKind = specifiersUnit.FindNamespace("clang").FindEnum("IfStatementKind");
 
-            var decls = new Declaration[]
-                {
-                    stmtClassEnum, ifStatementKind
-                }
-                .Union(stmtSubclassVisitor.Classes);
+            var knownDecls = new Declaration[] { stmtClassEnum, ifStatementKind };
+            StmtEnums = knownDecls.Union(
+                GetReferencedEnums(stmtSubclassVisitor.Classes, knownDecls)).ToList();
+            var decls = StmtEnums.Union(stmtSubclassVisitor.Classes);
 
             // Write the native declarations headers
             var declsCodeGen = new StmtDeclarationsCodeGenerator(ctx, decls);
@@ -246,7 +281,7 @@ namespace CppSharp
             managedCodeGen.Process();
             WriteFile(managedCodeGen, Path.Combine(OutputPath, "AST", "StmtVisitor.cs"));
 
-            managedCodeGen = new StmtASTConverterCodeGenerator(ctx, decls, stmtClassEnum);
+            managedCodeGen = new StmtASTConverterCodeGenerator(ctx, decls, stmtClassEnum, ExprClasses);
             managedCodeGen.Process();
             WriteFile(managedCodeGen, Path.Combine(OutputPath, "Parser", "ASTConverter.Stmt.cs"));
         }
@@ -356,6 +391,12 @@ namespace CppSharp
 
             Check(@class);
 
+            // Templated classes, such as EmbedExpr::ChildElementIter<Const>.
+            if (@class.IsDependent)
+                @class.ExplicitlyIgnore();
+
+            FlattenTemplateBases(@class);
+
             foreach (var @base in @class.Bases)
             {
                 if (@base.Class == null)
@@ -429,9 +470,34 @@ namespace CppSharp
             return base.VisitClassDecl(@class);
         }
 
+        /// <summary>
+        /// The generated AST has no templates, so a class deriving from a class template
+        /// specialization (the CRTP base ElementAccessExprBase&lt;Derived&gt; since Clang 24)
+        /// derives from the template's base instead and gets its properties.
+        /// </summary>
+        private static void FlattenTemplateBases(Class @class)
+        {
+            foreach (var @base in @class.Bases)
+            {
+                if (@base.Class is not ClassTemplateSpecialization specialization ||
+                    !specialization.HasBaseClass)
+                    continue;
+
+                @base.Type = specialization.Bases[0].Type;
+
+                var properties = specialization.Properties
+                    .Where(p => @class.Properties.All(cp => cp.Name != p.Name))
+                    .Select(p => new Property(p) { Namespace = @class });
+                @class.Properties.InsertRange(0, properties.ToList());
+            }
+        }
+
         public override bool VisitClassTemplateDecl(ClassTemplate template)
         {
             Check(template);
+            // The generated AST has no member templates.
+            if (template.Namespace is Class)
+                template.ExplicitlyIgnore();
             return base.VisitClassTemplateDecl(template);
         }
 
@@ -439,6 +505,14 @@ namespace CppSharp
         {
             Check(template);
             return base.VisitTypeAliasTemplateDecl(template);
+        }
+
+        public override bool VisitFunctionTemplateDecl(FunctionTemplate template)
+        {
+            // The generated AST has no member templates (Clang 24 added some to Expr classes).
+            if (template.Namespace is Class)
+                template.ExplicitlyIgnore();
+            return base.VisitFunctionTemplateDecl(template);
         }
 
         public override bool VisitProperty(Property property)
@@ -531,7 +605,11 @@ namespace CppSharp
             if (!VisitDeclaration(@class))
                 return false;
 
-            if (!@class.IsIncomplete && IsDerivedFrom(@class, this.@class))
+            // Templates and their specializations are flattened into the derived classes
+            // (see PreprocessDeclarations.FlattenTemplateBases).
+            if (!@class.IsIncomplete && !@class.IsDependent &&
+                @class is not ClassTemplateSpecialization &&
+                IsDerivedFrom(@class, this.@class))
                 Classes.Add(@class);
 
             return base.VisitClassDecl(@class);

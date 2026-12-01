@@ -467,7 +467,11 @@ namespace CppSharp.Passes
 
         private bool HasInvalidType(Type type, Declaration decl, out string msg)
         {
-            if (type == null)
+            // The parser leaves out types it can't resolve, for example undeduced auto (auto*).
+            var pointee = type;
+            while (pointee is PointerType pointer)
+                pointee = pointer.Pointee;
+            if (type == null || pointee == null)
             {
                 msg = "null";
                 return true;

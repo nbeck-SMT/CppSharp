@@ -67,7 +67,7 @@ void CppSharp::Parser::AST::Declaration::AddPreprocessedEntities(CppSharp::Parse
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::PreprocessedEntity*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::PreprocessedEntity*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->addPreprocessedEntities(__arg0);
 }
 
@@ -87,7 +87,7 @@ void CppSharp::Parser::AST::Declaration::AddRedeclarations(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->addRedeclarations(__arg0);
 }
 
@@ -161,7 +161,7 @@ CppSharp::Parser::AST::DeclarationContext^ CppSharp::Parser::AST::Declaration::N
 
 void CppSharp::Parser::AST::Declaration::Namespace::set(CppSharp::Parser::AST::DeclarationContext^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->_namespace = (class ::CppSharp::CppParser::AST::DeclarationContext*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->_namespace = value != nullptr ? (class ::CppSharp::CppParser::AST::DeclarationContext*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::Declaration::Location::get()
@@ -283,7 +283,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::Declaration::Complete
 
 void CppSharp::Parser::AST::Declaration::CompleteDeclaration::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->completeDeclaration = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->completeDeclaration = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::Declaration::DefinitionOrder::get()
@@ -310,10 +310,12 @@ void CppSharp::Parser::AST::Declaration::DefinitionOrder::set(unsigned int value
 
 void CppSharp::Parser::AST::Declaration::PreprocessedEntities::set(::System::Collections::Generic::List<CppSharp::Parser::AST::PreprocessedEntity^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::PreprocessedEntity*>();
     for each(CppSharp::Parser::AST::PreprocessedEntity^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::PreprocessedEntity*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::PreprocessedEntity*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->PreprocessedEntities = _tmpvalue;
@@ -333,10 +335,12 @@ void CppSharp::Parser::AST::Declaration::PreprocessedEntities::set(::System::Col
 
 void CppSharp::Parser::AST::Declaration::Redeclarations::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Declaration^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Declaration*>();
     for each(CppSharp::Parser::AST::Declaration^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->Redeclarations = _tmpvalue;
@@ -359,7 +363,7 @@ CppSharp::Parser::AST::RawComment^ CppSharp::Parser::AST::Declaration::Comment::
 
 void CppSharp::Parser::AST::Declaration::Comment::set(CppSharp::Parser::AST::RawComment^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->comment = (class ::CppSharp::CppParser::AST::RawComment*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Declaration*)NativePtr)->comment = value != nullptr ? (class ::CppSharp::CppParser::AST::RawComment*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::DocCommentGroup^ CppSharp::Parser::AST::Declaration::CommentGroup::get()
@@ -433,7 +437,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddNamespaces(CppSharp::Parser::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Namespace*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Namespace*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addNamespaces(__arg0);
 }
 
@@ -453,7 +457,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddEnums(CppSharp::Parser::AST::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Enumeration*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Enumeration*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addEnums(__arg0);
 }
 
@@ -473,7 +477,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddFunctions(CppSharp::Parser::A
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Function*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Function*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addFunctions(__arg0);
 }
 
@@ -493,7 +497,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddClasses(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Class*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Class*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addClasses(__arg0);
 }
 
@@ -513,7 +517,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddTemplates(CppSharp::Parser::A
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Template*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Template*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addTemplates(__arg0);
 }
 
@@ -533,7 +537,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddTypedefs(CppSharp::Parser::AS
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::TypedefDecl*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::TypedefDecl*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addTypedefs(__arg0);
 }
 
@@ -553,7 +557,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddTypeAliases(CppSharp::Parser:
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::TypeAlias*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::TypeAlias*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addTypeAliases(__arg0);
 }
 
@@ -573,7 +577,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddVariables(CppSharp::Parser::A
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Variable*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Variable*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addVariables(__arg0);
 }
 
@@ -593,7 +597,7 @@ void CppSharp::Parser::AST::DeclarationContext::AddFriends(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Friend*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Friend*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->addFriends(__arg0);
 }
 
@@ -634,10 +638,12 @@ CppSharp::Parser::AST::DeclarationContext::operator CppSharp::Parser::AST::Decla
 
 void CppSharp::Parser::AST::DeclarationContext::Namespaces::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Namespace^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Namespace*>();
     for each(CppSharp::Parser::AST::Namespace^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Namespace*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Namespace*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Namespaces = _tmpvalue;
@@ -657,10 +663,12 @@ void CppSharp::Parser::AST::DeclarationContext::Namespaces::set(::System::Collec
 
 void CppSharp::Parser::AST::DeclarationContext::Enums::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Enumeration^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Enumeration*>();
     for each(CppSharp::Parser::AST::Enumeration^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Enumeration*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Enumeration*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Enums = _tmpvalue;
@@ -680,10 +688,12 @@ void CppSharp::Parser::AST::DeclarationContext::Enums::set(::System::Collections
 
 void CppSharp::Parser::AST::DeclarationContext::Functions::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Function^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Function*>();
     for each(CppSharp::Parser::AST::Function^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Function*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Function*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Functions = _tmpvalue;
@@ -703,10 +713,12 @@ void CppSharp::Parser::AST::DeclarationContext::Functions::set(::System::Collect
 
 void CppSharp::Parser::AST::DeclarationContext::Classes::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Class^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Class*>();
     for each(CppSharp::Parser::AST::Class^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Class*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Class*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Classes = _tmpvalue;
@@ -726,10 +738,12 @@ void CppSharp::Parser::AST::DeclarationContext::Classes::set(::System::Collectio
 
 void CppSharp::Parser::AST::DeclarationContext::Templates::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Template^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Template*>();
     for each(CppSharp::Parser::AST::Template^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Template*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Template*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Templates = _tmpvalue;
@@ -749,10 +763,12 @@ void CppSharp::Parser::AST::DeclarationContext::Templates::set(::System::Collect
 
 void CppSharp::Parser::AST::DeclarationContext::Typedefs::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TypedefDecl^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TypedefDecl*>();
     for each(CppSharp::Parser::AST::TypedefDecl^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::TypedefDecl*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::TypedefDecl*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Typedefs = _tmpvalue;
@@ -772,10 +788,12 @@ void CppSharp::Parser::AST::DeclarationContext::Typedefs::set(::System::Collecti
 
 void CppSharp::Parser::AST::DeclarationContext::TypeAliases::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TypeAlias^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TypeAlias*>();
     for each(CppSharp::Parser::AST::TypeAlias^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::TypeAlias*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::TypeAlias*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->TypeAliases = _tmpvalue;
@@ -795,10 +813,12 @@ void CppSharp::Parser::AST::DeclarationContext::TypeAliases::set(::System::Colle
 
 void CppSharp::Parser::AST::DeclarationContext::Variables::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Variable^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Variable*>();
     for each(CppSharp::Parser::AST::Variable^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Variable*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Variable*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Variables = _tmpvalue;
@@ -818,10 +838,12 @@ void CppSharp::Parser::AST::DeclarationContext::Variables::set(::System::Collect
 
 void CppSharp::Parser::AST::DeclarationContext::Friends::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Friend^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Friend*>();
     for each(CppSharp::Parser::AST::Friend^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Friend*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Friend*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::DeclarationContext*)NativePtr)->Friends = _tmpvalue;
@@ -1060,7 +1082,7 @@ CppSharp::Parser::AST::TypeAliasTemplate^ CppSharp::Parser::AST::TypeAlias::Desc
 
 void CppSharp::Parser::AST::TypeAlias::DescribedAliasTemplate::set(CppSharp::Parser::AST::TypeAliasTemplate^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TypeAlias*)NativePtr)->describedAliasTemplate = (class ::CppSharp::CppParser::AST::TypeAliasTemplate*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TypeAlias*)NativePtr)->describedAliasTemplate = value != nullptr ? (class ::CppSharp::CppParser::AST::TypeAliasTemplate*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Friend::Friend(class ::CppSharp::CppParser::AST::Friend* native)
@@ -1117,7 +1139,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::Friend::Declaration::
 
 void CppSharp::Parser::AST::Friend::Declaration::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Friend*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Friend*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::StatementObsolete::StatementObsolete(class ::CppSharp::CppParser::AST::StatementObsolete* native)
@@ -1152,7 +1174,7 @@ CppSharp::Parser::AST::StatementObsolete::StatementObsolete(::System::String^ st
     __ownsNativeInstance = true;
     auto __arg0 = clix::marshalString<clix::E_UTF8>(str);
     auto __arg1 = (enum ::CppSharp::CppParser::AST::StatementClassObsolete)Class;
-    auto __arg2 = (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr;
+    auto __arg2 = decl != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr : nullptr;
     NativePtr = new class ::CppSharp::CppParser::AST::StatementObsolete(__arg0, __arg1, __arg2);
 }
 
@@ -1192,7 +1214,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::StatementObsolete::De
 
 void CppSharp::Parser::AST::StatementObsolete::Decl::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::StatementObsolete*)NativePtr)->decl = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::StatementObsolete*)NativePtr)->decl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 ::System::String^ CppSharp::Parser::AST::StatementObsolete::String::get()
@@ -1241,7 +1263,7 @@ CppSharp::Parser::AST::ExpressionObsolete::ExpressionObsolete(::System::String^ 
     __ownsNativeInstance = true;
     auto __arg0 = clix::marshalString<clix::E_UTF8>(str);
     auto __arg1 = (enum ::CppSharp::CppParser::AST::StatementClassObsolete)Class;
-    auto __arg2 = (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr;
+    auto __arg2 = decl != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr : nullptr;
     NativePtr = new class ::CppSharp::CppParser::AST::ExpressionObsolete(__arg0, __arg1, __arg2);
 }
 
@@ -1290,8 +1312,8 @@ CppSharp::Parser::AST::BinaryOperatorObsolete::BinaryOperatorObsolete(::System::
 {
     __ownsNativeInstance = true;
     auto __arg0 = clix::marshalString<clix::E_UTF8>(str);
-    auto __arg1 = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)lhs->NativePtr;
-    auto __arg2 = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)rhs->NativePtr;
+    auto __arg1 = lhs != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)lhs->NativePtr : nullptr;
+    auto __arg2 = rhs != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)rhs->NativePtr : nullptr;
     auto __arg3 = clix::marshalString<clix::E_UTF8>(opcodeStr);
     NativePtr = new class ::CppSharp::CppParser::AST::BinaryOperatorObsolete(__arg0, __arg1, __arg2, __arg3);
 }
@@ -1313,7 +1335,7 @@ CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::BinaryOperator
 
 void CppSharp::Parser::AST::BinaryOperatorObsolete::LHS::set(CppSharp::Parser::AST::ExpressionObsolete^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryOperatorObsolete*)NativePtr)->LHS = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryOperatorObsolete*)NativePtr)->LHS = value != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::BinaryOperatorObsolete::RHS::get()
@@ -1323,7 +1345,7 @@ CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::BinaryOperator
 
 void CppSharp::Parser::AST::BinaryOperatorObsolete::RHS::set(CppSharp::Parser::AST::ExpressionObsolete^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryOperatorObsolete*)NativePtr)->RHS = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryOperatorObsolete*)NativePtr)->RHS = value != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr : nullptr;
 }
 
 ::System::String^ CppSharp::Parser::AST::BinaryOperatorObsolete::OpcodeStr::get()
@@ -1371,7 +1393,7 @@ CppSharp::Parser::AST::CallExprObsolete::CallExprObsolete(::System::String^ str,
 {
     __ownsNativeInstance = true;
     auto __arg0 = clix::marshalString<clix::E_UTF8>(str);
-    auto __arg1 = (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr;
+    auto __arg1 = decl != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr : nullptr;
     NativePtr = new class ::CppSharp::CppParser::AST::CallExprObsolete(__arg0, __arg1);
 }
 
@@ -1386,7 +1408,7 @@ void CppSharp::Parser::AST::CallExprObsolete::AddArguments(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CallExprObsolete*)NativePtr)->addArguments(__arg0);
 }
 
@@ -1419,10 +1441,12 @@ CppSharp::Parser::AST::CallExprObsolete::CallExprObsolete(CppSharp::Parser::AST:
 
 void CppSharp::Parser::AST::CallExprObsolete::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::ExpressionObsolete^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::ExpressionObsolete*>();
     for each(CppSharp::Parser::AST::ExpressionObsolete^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CallExprObsolete*)NativePtr)->Arguments = _tmpvalue;
@@ -1469,7 +1493,7 @@ CppSharp::Parser::AST::CXXConstructExprObsolete::CXXConstructExprObsolete(::Syst
 {
     __ownsNativeInstance = true;
     auto __arg0 = clix::marshalString<clix::E_UTF8>(str);
-    auto __arg1 = (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr;
+    auto __arg1 = decl != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)decl->NativePtr : nullptr;
     NativePtr = new class ::CppSharp::CppParser::AST::CXXConstructExprObsolete(__arg0, __arg1);
 }
 
@@ -1484,7 +1508,7 @@ void CppSharp::Parser::AST::CXXConstructExprObsolete::AddArguments(CppSharp::Par
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CXXConstructExprObsolete*)NativePtr)->addArguments(__arg0);
 }
 
@@ -1517,10 +1541,12 @@ CppSharp::Parser::AST::CXXConstructExprObsolete::CXXConstructExprObsolete(CppSha
 
 void CppSharp::Parser::AST::CXXConstructExprObsolete::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::ExpressionObsolete^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::ExpressionObsolete*>();
     for each(CppSharp::Parser::AST::ExpressionObsolete^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CXXConstructExprObsolete*)NativePtr)->Arguments = _tmpvalue;
@@ -1628,7 +1654,7 @@ CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::Parameter::Def
 
 void CppSharp::Parser::AST::Parameter::DefaultArgument::set(CppSharp::Parser::AST::ExpressionObsolete^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Parameter*)NativePtr)->defaultArgument = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Parameter*)NativePtr)->defaultArgument = value != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::Parameter::DefaultValue::get()
@@ -1638,7 +1664,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::Parameter::DefaultValue::get
 
 void CppSharp::Parser::AST::Parameter::DefaultValue::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Parameter*)NativePtr)->defaultValue = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Parameter*)NativePtr)->defaultValue = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Function::Function(class ::CppSharp::CppParser::AST::Function* native)
@@ -1689,7 +1715,7 @@ void CppSharp::Parser::AST::Function::AddParameters(CppSharp::Parser::AST::Param
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Parameter*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Parameter*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->addParameters(__arg0);
 }
 
@@ -1857,7 +1883,7 @@ CppSharp::Parser::AST::Stmt^ CppSharp::Parser::AST::Function::BodyStmt::get()
 
 void CppSharp::Parser::AST::Function::BodyStmt::set(CppSharp::Parser::AST::Stmt^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->bodyStmt = (class ::CppSharp::CppParser::AST::Stmt*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->bodyStmt = value != nullptr ? (class ::CppSharp::CppParser::AST::Stmt*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::CallingConvention CppSharp::Parser::AST::Function::CallingConvention::get()
@@ -1884,10 +1910,12 @@ void CppSharp::Parser::AST::Function::CallingConvention::set(CppSharp::Parser::A
 
 void CppSharp::Parser::AST::Function::Parameters::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Parameter^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Parameter*>();
     for each(CppSharp::Parser::AST::Parameter^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Parameter*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Parameter*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->Parameters = _tmpvalue;
@@ -1900,7 +1928,7 @@ CppSharp::Parser::AST::FunctionTemplateSpecialization^ CppSharp::Parser::AST::Fu
 
 void CppSharp::Parser::AST::Function::SpecializationInfo::set(CppSharp::Parser::AST::FunctionTemplateSpecialization^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->specializationInfo = (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->specializationInfo = value != nullptr ? (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::Function::InstantiatedFrom::get()
@@ -1910,7 +1938,7 @@ CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::Function::InstantiatedFr
 
 void CppSharp::Parser::AST::Function::InstantiatedFrom::set(CppSharp::Parser::AST::Function^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->instantiatedFrom = (class ::CppSharp::CppParser::AST::Function*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Function*)NativePtr)->instantiatedFrom = value != nullptr ? (class ::CppSharp::CppParser::AST::Function*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::Function::QualifiedType::get()
@@ -1979,7 +2007,7 @@ void CppSharp::Parser::AST::Method::AddOverriddenMethods(CppSharp::Parser::AST::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Method*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Method*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Method*)NativePtr)->addOverriddenMethods(__arg0);
 }
 
@@ -2124,10 +2152,12 @@ void CppSharp::Parser::AST::Method::RefQualifier::set(CppSharp::Parser::AST::Ref
 
 void CppSharp::Parser::AST::Method::OverriddenMethods::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Method^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Method*>();
     for each(CppSharp::Parser::AST::Method^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Method*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Method*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Method*)NativePtr)->OverriddenMethods = _tmpvalue;
@@ -2254,7 +2284,7 @@ void CppSharp::Parser::AST::Enumeration::AddItems(CppSharp::Parser::AST::Enumera
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Enumeration::Item*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Enumeration::Item*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->addItems(__arg0);
 }
 
@@ -2298,7 +2328,7 @@ CppSharp::Parser::AST::Type^ CppSharp::Parser::AST::Enumeration::Type::get()
 
 void CppSharp::Parser::AST::Enumeration::Type::set(CppSharp::Parser::AST::Type^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->type = (class ::CppSharp::CppParser::AST::Type*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->type = value != nullptr ? (class ::CppSharp::CppParser::AST::Type*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::BuiltinType^ CppSharp::Parser::AST::Enumeration::BuiltinType::get()
@@ -2308,7 +2338,7 @@ CppSharp::Parser::AST::BuiltinType^ CppSharp::Parser::AST::Enumeration::BuiltinT
 
 void CppSharp::Parser::AST::Enumeration::BuiltinType::set(CppSharp::Parser::AST::BuiltinType^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->builtinType = (class ::CppSharp::CppParser::AST::BuiltinType*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->builtinType = value != nullptr ? (class ::CppSharp::CppParser::AST::BuiltinType*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::Enumeration::Item^>^ CppSharp::Parser::AST::Enumeration::Items::get()
@@ -2325,10 +2355,12 @@ void CppSharp::Parser::AST::Enumeration::BuiltinType::set(CppSharp::Parser::AST:
 
 void CppSharp::Parser::AST::Enumeration::Items::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Enumeration::Item^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Enumeration::Item*>();
     for each(CppSharp::Parser::AST::Enumeration::Item^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Enumeration::Item*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Enumeration::Item*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Enumeration*)NativePtr)->Items = _tmpvalue;
@@ -2426,7 +2458,7 @@ CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::Variable::Init
 
 void CppSharp::Parser::AST::Variable::Initializer::set(CppSharp::Parser::AST::ExpressionObsolete^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Variable*)NativePtr)->initializer = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Variable*)NativePtr)->initializer = value != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::BaseClassSpecifier::BaseClassSpecifier(struct ::CppSharp::CppParser::AST::BaseClassSpecifier* native)
@@ -2508,7 +2540,7 @@ CppSharp::Parser::AST::Type^ CppSharp::Parser::AST::BaseClassSpecifier::Type::ge
 
 void CppSharp::Parser::AST::BaseClassSpecifier::Type::set(CppSharp::Parser::AST::Type^ value)
 {
-    ((struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)NativePtr)->type = (class ::CppSharp::CppParser::AST::Type*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)NativePtr)->type = value != nullptr ? (class ::CppSharp::CppParser::AST::Type*)value->NativePtr : nullptr;
 }
 
 int CppSharp::Parser::AST::BaseClassSpecifier::Offset::get()
@@ -2587,7 +2619,7 @@ CppSharp::Parser::AST::Class^ CppSharp::Parser::AST::Field::Class::get()
 
 void CppSharp::Parser::AST::Field::Class::set(CppSharp::Parser::AST::Class^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Field*)NativePtr)->_class = (class ::CppSharp::CppParser::AST::Class*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Field*)NativePtr)->_class = value != nullptr ? (class ::CppSharp::CppParser::AST::Class*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::Field::IsBitField::get()
@@ -2736,7 +2768,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::VTableComponent::Decl
 
 void CppSharp::Parser::AST::VTableComponent::Declaration::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((struct ::CppSharp::CppParser::AST::VTableComponent*)NativePtr)->declaration = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::AST::VTableComponent*)NativePtr)->declaration = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::VTableLayout::VTableLayout(struct ::CppSharp::CppParser::AST::VTableLayout* native)
@@ -2826,6 +2858,8 @@ void CppSharp::Parser::AST::VTableLayout::__Instance::set(::System::IntPtr objec
 
 void CppSharp::Parser::AST::VTableLayout::Components::set(::System::Collections::Generic::List<CppSharp::Parser::AST::VTableComponent^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::VTableComponent>();
     for each(CppSharp::Parser::AST::VTableComponent^ _element in value)
     {
@@ -3100,7 +3134,7 @@ CppSharp::Parser::AST::Class^ CppSharp::Parser::AST::LayoutBase::Class::get()
 
 void CppSharp::Parser::AST::LayoutBase::Class::set(CppSharp::Parser::AST::Class^ value)
 {
-    ((class ::CppSharp::CppParser::AST::LayoutBase*)NativePtr)->_class = (class ::CppSharp::CppParser::AST::Class*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::LayoutBase*)NativePtr)->_class = value != nullptr ? (class ::CppSharp::CppParser::AST::Class*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ClassLayout::ClassLayout(struct ::CppSharp::CppParser::AST::ClassLayout* native)
@@ -3250,6 +3284,8 @@ void CppSharp::Parser::AST::ClassLayout::ArgABI::set(CppSharp::Parser::AST::Reco
 
 void CppSharp::Parser::AST::ClassLayout::VFTables::set(::System::Collections::Generic::List<CppSharp::Parser::AST::VFTableInfo^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::VFTableInfo>();
     for each(CppSharp::Parser::AST::VFTableInfo^ _element in value)
     {
@@ -3338,6 +3374,8 @@ void CppSharp::Parser::AST::ClassLayout::DataSize::set(int value)
 
 void CppSharp::Parser::AST::ClassLayout::Fields::set(::System::Collections::Generic::List<CppSharp::Parser::AST::LayoutField^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::LayoutField>();
     for each(CppSharp::Parser::AST::LayoutField^ _element in value)
     {
@@ -3364,6 +3402,8 @@ void CppSharp::Parser::AST::ClassLayout::Fields::set(::System::Collections::Gene
 
 void CppSharp::Parser::AST::ClassLayout::Bases::set(::System::Collections::Generic::List<CppSharp::Parser::AST::LayoutBase^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::LayoutBase>();
     for each(CppSharp::Parser::AST::LayoutBase^ _element in value)
     {
@@ -3441,7 +3481,7 @@ void CppSharp::Parser::AST::Class::AddBases(CppSharp::Parser::AST::BaseClassSpec
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->addBases(__arg0);
 }
 
@@ -3461,7 +3501,7 @@ void CppSharp::Parser::AST::Class::AddFields(CppSharp::Parser::AST::Field^ s)
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Field*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Field*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->addFields(__arg0);
 }
 
@@ -3481,7 +3521,7 @@ void CppSharp::Parser::AST::Class::AddMethods(CppSharp::Parser::AST::Method^ s)
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Method*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Method*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->addMethods(__arg0);
 }
 
@@ -3501,7 +3541,7 @@ void CppSharp::Parser::AST::Class::AddSpecifiers(CppSharp::Parser::AST::AccessSp
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::AccessSpecifierDecl*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::AccessSpecifierDecl*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->addSpecifiers(__arg0);
 }
 
@@ -3534,10 +3574,12 @@ CppSharp::Parser::AST::Class::Class(CppSharp::Parser::AST::Class^ _0)
 
 void CppSharp::Parser::AST::Class::Bases::set(::System::Collections::Generic::List<CppSharp::Parser::AST::BaseClassSpecifier^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::BaseClassSpecifier*>();
     for each(CppSharp::Parser::AST::BaseClassSpecifier^ _element in value)
     {
-        auto _marshalElement = (struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (struct ::CppSharp::CppParser::AST::BaseClassSpecifier*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->Bases = _tmpvalue;
@@ -3557,10 +3599,12 @@ void CppSharp::Parser::AST::Class::Bases::set(::System::Collections::Generic::Li
 
 void CppSharp::Parser::AST::Class::Fields::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Field^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Field*>();
     for each(CppSharp::Parser::AST::Field^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Field*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Field*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->Fields = _tmpvalue;
@@ -3580,10 +3624,12 @@ void CppSharp::Parser::AST::Class::Fields::set(::System::Collections::Generic::L
 
 void CppSharp::Parser::AST::Class::Methods::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Method^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Method*>();
     for each(CppSharp::Parser::AST::Method^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Method*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Method*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->Methods = _tmpvalue;
@@ -3603,10 +3649,12 @@ void CppSharp::Parser::AST::Class::Methods::set(::System::Collections::Generic::
 
 void CppSharp::Parser::AST::Class::Specifiers::set(::System::Collections::Generic::List<CppSharp::Parser::AST::AccessSpecifierDecl^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::AccessSpecifierDecl*>();
     for each(CppSharp::Parser::AST::AccessSpecifierDecl^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::AccessSpecifierDecl*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::AccessSpecifierDecl*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->Specifiers = _tmpvalue;
@@ -3729,7 +3777,7 @@ CppSharp::Parser::AST::ClassLayout^ CppSharp::Parser::AST::Class::Layout::get()
 
 void CppSharp::Parser::AST::Class::Layout::set(CppSharp::Parser::AST::ClassLayout^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->layout = (struct ::CppSharp::CppParser::AST::ClassLayout*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Class*)NativePtr)->layout = value != nullptr ? (struct ::CppSharp::CppParser::AST::ClassLayout*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::Class::BasesCount::get()
@@ -3812,7 +3860,7 @@ void CppSharp::Parser::AST::Template::AddParameters(CppSharp::Parser::AST::Decla
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::Template*)NativePtr)->addParameters(__arg0);
 }
 
@@ -3846,7 +3894,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::Template::TemplatedDe
 
 void CppSharp::Parser::AST::Template::TemplatedDecl::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::Template*)NativePtr)->TemplatedDecl = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::Template*)NativePtr)->TemplatedDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::Declaration^>^ CppSharp::Parser::AST::Template::Parameters::get()
@@ -3863,10 +3911,12 @@ void CppSharp::Parser::AST::Template::TemplatedDecl::set(CppSharp::Parser::AST::
 
 void CppSharp::Parser::AST::Template::Parameters::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Declaration^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Declaration*>();
     for each(CppSharp::Parser::AST::Declaration^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::Template*)NativePtr)->Parameters = _tmpvalue;
@@ -3932,7 +3982,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::TypeAliasTemplate::Ca
 
 void CppSharp::Parser::AST::TypeAliasTemplate::CanonicalDecl::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::TypeAliasTemplate*)NativePtr)->CanonicalDecl = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::TypeAliasTemplate*)NativePtr)->CanonicalDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::TemplateParameter::TemplateParameter(class ::CppSharp::CppParser::AST::TemplateParameter* native)
@@ -4211,7 +4261,7 @@ CppSharp::Parser::AST::ExpressionObsolete^ CppSharp::Parser::AST::NonTypeTemplat
 
 void CppSharp::Parser::AST::NonTypeTemplateParameter::DefaultArgument::set(CppSharp::Parser::AST::ExpressionObsolete^ value)
 {
-    ((class ::CppSharp::CppParser::AST::NonTypeTemplateParameter*)NativePtr)->defaultArgument = (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::NonTypeTemplateParameter*)NativePtr)->defaultArgument = value != nullptr ? (class ::CppSharp::CppParser::AST::ExpressionObsolete*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::NonTypeTemplateParameter::DefaultArgumentNew::get()
@@ -4221,7 +4271,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::NonTypeTemplateParameter::De
 
 void CppSharp::Parser::AST::NonTypeTemplateParameter::DefaultArgumentNew::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::NonTypeTemplateParameter*)NativePtr)->defaultArgumentNew = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::NonTypeTemplateParameter*)NativePtr)->defaultArgumentNew = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::NonTypeTemplateParameter::Position::get()
@@ -4314,7 +4364,7 @@ void CppSharp::Parser::AST::ClassTemplate::AddSpecializations(CppSharp::Parser::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::ClassTemplate*)NativePtr)->addSpecializations(__arg0);
 }
 
@@ -4363,10 +4413,12 @@ CppSharp::Parser::AST::ClassTemplate::ClassTemplate(CppSharp::Parser::AST::Class
 
 void CppSharp::Parser::AST::ClassTemplate::Specializations::set(::System::Collections::Generic::List<CppSharp::Parser::AST::ClassTemplateSpecialization^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::ClassTemplateSpecialization*>();
     for each(CppSharp::Parser::AST::ClassTemplateSpecialization^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::ClassTemplate*)NativePtr)->Specializations = _tmpvalue;
@@ -4452,7 +4504,7 @@ CppSharp::Parser::AST::ClassTemplate^ CppSharp::Parser::AST::ClassTemplateSpecia
 
 void CppSharp::Parser::AST::ClassTemplateSpecialization::TemplatedDecl::set(CppSharp::Parser::AST::ClassTemplate^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)NativePtr)->templatedDecl = (class ::CppSharp::CppParser::AST::ClassTemplate*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ClassTemplateSpecialization*)NativePtr)->templatedDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::ClassTemplate*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ CppSharp::Parser::AST::ClassTemplateSpecialization::Arguments::get()
@@ -4470,6 +4522,8 @@ void CppSharp::Parser::AST::ClassTemplateSpecialization::TemplatedDecl::set(CppS
 
 void CppSharp::Parser::AST::ClassTemplateSpecialization::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TemplateArgument>();
     for each(CppSharp::Parser::AST::TemplateArgument^ _element in value)
     {
@@ -4545,7 +4599,7 @@ void CppSharp::Parser::AST::ClassTemplatePartialSpecialization::AddParameters(Cp
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::ClassTemplatePartialSpecialization*)NativePtr)->addParameters(__arg0);
 }
 
@@ -4578,10 +4632,12 @@ CppSharp::Parser::AST::ClassTemplatePartialSpecialization::ClassTemplatePartialS
 
 void CppSharp::Parser::AST::ClassTemplatePartialSpecialization::Parameters::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Declaration^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Declaration*>();
     for each(CppSharp::Parser::AST::Declaration^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::ClassTemplatePartialSpecialization*)NativePtr)->Parameters = _tmpvalue;
@@ -4641,7 +4697,7 @@ void CppSharp::Parser::AST::FunctionTemplate::AddSpecializations(CppSharp::Parse
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::FunctionTemplate*)NativePtr)->addSpecializations(__arg0);
 }
 
@@ -4682,10 +4738,12 @@ CppSharp::Parser::AST::FunctionTemplate::FunctionTemplate(CppSharp::Parser::AST:
 
 void CppSharp::Parser::AST::FunctionTemplate::Specializations::set(::System::Collections::Generic::List<CppSharp::Parser::AST::FunctionTemplateSpecialization^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::FunctionTemplateSpecialization*>();
     for each(CppSharp::Parser::AST::FunctionTemplateSpecialization^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::FunctionTemplate*)NativePtr)->Specializations = _tmpvalue;
@@ -4776,7 +4834,7 @@ CppSharp::Parser::AST::FunctionTemplate^ CppSharp::Parser::AST::FunctionTemplate
 
 void CppSharp::Parser::AST::FunctionTemplateSpecialization::Template::set(CppSharp::Parser::AST::FunctionTemplate^ value)
 {
-    ((class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)NativePtr)->_template = (class ::CppSharp::CppParser::AST::FunctionTemplate*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)NativePtr)->_template = value != nullptr ? (class ::CppSharp::CppParser::AST::FunctionTemplate*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ CppSharp::Parser::AST::FunctionTemplateSpecialization::Arguments::get()
@@ -4794,6 +4852,8 @@ void CppSharp::Parser::AST::FunctionTemplateSpecialization::Template::set(CppSha
 
 void CppSharp::Parser::AST::FunctionTemplateSpecialization::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TemplateArgument>();
     for each(CppSharp::Parser::AST::TemplateArgument^ _element in value)
     {
@@ -4812,7 +4872,7 @@ CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::FunctionTemplateSpeciali
 
 void CppSharp::Parser::AST::FunctionTemplateSpecialization::SpecializedFunction::set(CppSharp::Parser::AST::Function^ value)
 {
-    ((class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)NativePtr)->specializedFunction = (class ::CppSharp::CppParser::AST::Function*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::FunctionTemplateSpecialization*)NativePtr)->specializedFunction = value != nullptr ? (class ::CppSharp::CppParser::AST::Function*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::TemplateSpecializationKind CppSharp::Parser::AST::FunctionTemplateSpecialization::SpecializationKind::get()
@@ -4879,7 +4939,7 @@ void CppSharp::Parser::AST::VarTemplate::AddSpecializations(CppSharp::Parser::AS
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::VarTemplate*)NativePtr)->addSpecializations(__arg0);
 }
 
@@ -4928,10 +4988,12 @@ CppSharp::Parser::AST::VarTemplate::VarTemplate(CppSharp::Parser::AST::VarTempla
 
 void CppSharp::Parser::AST::VarTemplate::Specializations::set(::System::Collections::Generic::List<CppSharp::Parser::AST::VarTemplateSpecialization^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::VarTemplateSpecialization*>();
     for each(CppSharp::Parser::AST::VarTemplateSpecialization^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::VarTemplate*)NativePtr)->Specializations = _tmpvalue;
@@ -5017,7 +5079,7 @@ CppSharp::Parser::AST::VarTemplate^ CppSharp::Parser::AST::VarTemplateSpecializa
 
 void CppSharp::Parser::AST::VarTemplateSpecialization::TemplatedDecl::set(CppSharp::Parser::AST::VarTemplate^ value)
 {
-    ((class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)NativePtr)->templatedDecl = (class ::CppSharp::CppParser::AST::VarTemplate*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::VarTemplateSpecialization*)NativePtr)->templatedDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::VarTemplate*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ CppSharp::Parser::AST::VarTemplateSpecialization::Arguments::get()
@@ -5035,6 +5097,8 @@ void CppSharp::Parser::AST::VarTemplateSpecialization::TemplatedDecl::set(CppSha
 
 void CppSharp::Parser::AST::VarTemplateSpecialization::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TemplateArgument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TemplateArgument>();
     for each(CppSharp::Parser::AST::TemplateArgument^ _element in value)
     {
@@ -5456,7 +5520,7 @@ CppSharp::Parser::AST::MacroDefinition^ CppSharp::Parser::AST::MacroExpansion::D
 
 void CppSharp::Parser::AST::MacroExpansion::Definition::set(CppSharp::Parser::AST::MacroDefinition^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MacroExpansion*)NativePtr)->definition = (class ::CppSharp::CppParser::AST::MacroDefinition*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MacroExpansion*)NativePtr)->definition = value != nullptr ? (class ::CppSharp::CppParser::AST::MacroDefinition*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::TranslationUnit::TranslationUnit(class ::CppSharp::CppParser::AST::TranslationUnit* native)
@@ -5507,7 +5571,7 @@ void CppSharp::Parser::AST::TranslationUnit::AddMacros(CppSharp::Parser::AST::Ma
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::MacroDefinition*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::MacroDefinition*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::TranslationUnit*)NativePtr)->addMacros(__arg0);
 }
 
@@ -5560,10 +5624,12 @@ void CppSharp::Parser::AST::TranslationUnit::IsSystemHeader::set(bool value)
 
 void CppSharp::Parser::AST::TranslationUnit::Macros::set(::System::Collections::Generic::List<CppSharp::Parser::AST::MacroDefinition^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::MacroDefinition*>();
     for each(CppSharp::Parser::AST::MacroDefinition^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::MacroDefinition*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::MacroDefinition*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::TranslationUnit*)NativePtr)->Macros = _tmpvalue;
@@ -5627,7 +5693,7 @@ void CppSharp::Parser::AST::ASTContext::AddTranslationUnits(CppSharp::Parser::AS
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::TranslationUnit*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::TranslationUnit*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::ASTContext*)NativePtr)->addTranslationUnits(__arg0);
 }
 
@@ -5669,10 +5735,12 @@ void CppSharp::Parser::AST::ASTContext::__Instance::set(::System::IntPtr object)
 
 void CppSharp::Parser::AST::ASTContext::TranslationUnits::set(::System::Collections::Generic::List<CppSharp::Parser::AST::TranslationUnit^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::TranslationUnit*>();
     for each(CppSharp::Parser::AST::TranslationUnit^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::TranslationUnit*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::TranslationUnit*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::ASTContext*)NativePtr)->TranslationUnits = _tmpvalue;

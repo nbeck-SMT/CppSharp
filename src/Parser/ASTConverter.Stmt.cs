@@ -34,6 +34,7 @@ namespace CppSharp
         public abstract TRet VisitContinueStmt(ContinueStmt stmt);
         public abstract TRet VisitBreakStmt(BreakStmt stmt);
         public abstract TRet VisitReturnStmt(ReturnStmt stmt);
+        public abstract TRet VisitDeferStmt(DeferStmt stmt);
         public abstract TRet VisitGCCAsmStmt(GCCAsmStmt stmt);
         public abstract TRet VisitMSAsmStmt(MSAsmStmt stmt);
         public abstract TRet VisitSEHExceptStmt(SEHExceptStmt stmt);
@@ -47,6 +48,8 @@ namespace CppSharp
         public abstract TRet VisitMSDependentExistsStmt(MSDependentExistsStmt stmt);
         public abstract TRet VisitCoroutineBodyStmt(CoroutineBodyStmt stmt);
         public abstract TRet VisitCoreturnStmt(CoreturnStmt stmt);
+        public abstract TRet VisitCXXExpansionStmtPattern(CXXExpansionStmtPattern stmt);
+        public abstract TRet VisitCXXExpansionStmtInstantiation(CXXExpansionStmtInstantiation stmt);
 
         public virtual TRet Visit(Parser.AST.Stmt stmt)
         {
@@ -55,214 +58,489 @@ namespace CppSharp
 
             switch(stmt.StmtClass)
             {
-                case StmtClass.GCCAsmStmt:
+                case StmtClass.WhileStmt:
                 {
-                    var _stmt = GCCAsmStmt.__CreateInstance(stmt.__Instance);
-                    return VisitGCCAsmStmt(_stmt);
+                    var _stmt = WhileStmt.__CreateInstance(stmt.__Instance);
+                    return VisitWhileStmt(_stmt);
                 }
-                case StmtClass.MSAsmStmt:
+                case StmtClass.LabelStmt:
                 {
-                    var _stmt = MSAsmStmt.__CreateInstance(stmt.__Instance);
-                    return VisitMSAsmStmt(_stmt);
+                    var _stmt = LabelStmt.__CreateInstance(stmt.__Instance);
+                    return VisitLabelStmt(_stmt);
                 }
-                case StmtClass.BreakStmt:
+                case StmtClass.VAArgExpr:
                 {
-                    var _stmt = BreakStmt.__CreateInstance(stmt.__Instance);
-                    return VisitBreakStmt(_stmt);
-                }
-                case StmtClass.CXXCatchStmt:
-                {
-                    var _stmt = CXXCatchStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCXXCatchStmt(_stmt);
-                }
-                case StmtClass.CXXForRangeStmt:
-                {
-                    var _stmt = CXXForRangeStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCXXForRangeStmt(_stmt);
-                }
-                case StmtClass.CXXTryStmt:
-                {
-                    var _stmt = CXXTryStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCXXTryStmt(_stmt);
-                }
-                case StmtClass.CapturedStmt:
-                {
-                    var _stmt = CapturedStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCapturedStmt(_stmt);
-                }
-                case StmtClass.CompoundStmt:
-                {
-                    var _stmt = CompoundStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCompoundStmt(_stmt);
-                }
-                case StmtClass.ContinueStmt:
-                {
-                    var _stmt = ContinueStmt.__CreateInstance(stmt.__Instance);
-                    return VisitContinueStmt(_stmt);
-                }
-                case StmtClass.CoreturnStmt:
-                {
-                    var _stmt = CoreturnStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCoreturnStmt(_stmt);
-                }
-                case StmtClass.CoroutineBodyStmt:
-                {
-                    var _stmt = CoroutineBodyStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCoroutineBodyStmt(_stmt);
-                }
-                case StmtClass.DeclStmt:
-                {
-                    var _stmt = DeclStmt.__CreateInstance(stmt.__Instance);
-                    return VisitDeclStmt(_stmt);
-                }
-                case StmtClass.DoStmt:
-                {
-                    var _stmt = DoStmt.__CreateInstance(stmt.__Instance);
-                    return VisitDoStmt(_stmt);
-                }
-                case StmtClass.ForStmt:
-                {
-                    var _stmt = ForStmt.__CreateInstance(stmt.__Instance);
-                    return VisitForStmt(_stmt);
-                }
-                case StmtClass.GotoStmt:
-                {
-                    var _stmt = GotoStmt.__CreateInstance(stmt.__Instance);
-                    return VisitGotoStmt(_stmt);
-                }
-                case StmtClass.IfStmt:
-                {
-                    var _stmt = IfStmt.__CreateInstance(stmt.__Instance);
-                    return VisitIfStmt(_stmt);
-                }
-                case StmtClass.IndirectGotoStmt:
-                {
-                    var _stmt = IndirectGotoStmt.__CreateInstance(stmt.__Instance);
-                    return VisitIndirectGotoStmt(_stmt);
-                }
-                case StmtClass.MSDependentExistsStmt:
-                {
-                    var _stmt = MSDependentExistsStmt.__CreateInstance(stmt.__Instance);
-                    return VisitMSDependentExistsStmt(_stmt);
-                }
-                case StmtClass.NullStmt:
-                {
-                    var _stmt = NullStmt.__CreateInstance(stmt.__Instance);
-                    return VisitNullStmt(_stmt);
-                }
-                case StmtClass.ReturnStmt:
-                {
-                    var _stmt = ReturnStmt.__CreateInstance(stmt.__Instance);
-                    return VisitReturnStmt(_stmt);
-                }
-                case StmtClass.SEHExceptStmt:
-                {
-                    var _stmt = SEHExceptStmt.__CreateInstance(stmt.__Instance);
-                    return VisitSEHExceptStmt(_stmt);
-                }
-                case StmtClass.SEHFinallyStmt:
-                {
-                    var _stmt = SEHFinallyStmt.__CreateInstance(stmt.__Instance);
-                    return VisitSEHFinallyStmt(_stmt);
-                }
-                case StmtClass.SEHLeaveStmt:
-                {
-                    var _stmt = SEHLeaveStmt.__CreateInstance(stmt.__Instance);
-                    return VisitSEHLeaveStmt(_stmt);
-                }
-                case StmtClass.SEHTryStmt:
-                {
-                    var _stmt = SEHTryStmt.__CreateInstance(stmt.__Instance);
-                    return VisitSEHTryStmt(_stmt);
-                }
-                case StmtClass.CaseStmt:
-                {
-                    var _stmt = CaseStmt.__CreateInstance(stmt.__Instance);
-                    return VisitCaseStmt(_stmt);
-                }
-                case StmtClass.DefaultStmt:
-                {
-                    var _stmt = DefaultStmt.__CreateInstance(stmt.__Instance);
-                    return VisitDefaultStmt(_stmt);
-                }
-                case StmtClass.SwitchStmt:
-                {
-                    var _stmt = SwitchStmt.__CreateInstance(stmt.__Instance);
-                    return VisitSwitchStmt(_stmt);
-                }
-                case StmtClass.AttributedStmt:
-                {
-                    var _stmt = AttributedStmt.__CreateInstance(stmt.__Instance);
-                    return VisitAttributedStmt(_stmt);
-                }
-                case StmtClass.BinaryConditionalOperator:
-                {
-                    var _stmt = BinaryConditionalOperator.__CreateInstance(stmt.__Instance);
+                    var _stmt = VAArgExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.ConditionalOperator:
+                case StmtClass.UnaryOperator:
                 {
-                    var _stmt = ConditionalOperator.__CreateInstance(stmt.__Instance);
+                    var _stmt = UnaryOperator.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.AddrLabelExpr:
+                case StmtClass.UnaryExprOrTypeTraitExpr:
                 {
-                    var _stmt = AddrLabelExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = UnaryExprOrTypeTraitExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.ArrayInitIndexExpr:
+                case StmtClass.TypeTraitExpr:
                 {
-                    var _stmt = ArrayInitIndexExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = TypeTraitExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.ArrayInitLoopExpr:
+                case StmtClass.SubstNonTypeTemplateParmPackExpr:
                 {
-                    var _stmt = ArrayInitLoopExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = SubstNonTypeTemplateParmPackExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.ArraySubscriptExpr:
+                case StmtClass.SubstNonTypeTemplateParmExpr:
                 {
-                    var _stmt = ArraySubscriptExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = SubstNonTypeTemplateParmExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.ArrayTypeTraitExpr:
+                case StmtClass.StringLiteral:
                 {
-                    var _stmt = ArrayTypeTraitExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = StringLiteral.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.AsTypeExpr:
+                case StmtClass.StmtExpr:
                 {
-                    var _stmt = AsTypeExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = StmtExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.AtomicExpr:
+                case StmtClass.SourceLocExpr:
                 {
-                    var _stmt = AtomicExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = SourceLocExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.BinaryOperator:
+                case StmtClass.SizeOfPackExpr:
                 {
-                    var _stmt = BinaryOperator.__CreateInstance(stmt.__Instance);
+                    var _stmt = SizeOfPackExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CompoundAssignOperator:
+                case StmtClass.ShuffleVectorExpr:
                 {
-                    var _stmt = CompoundAssignOperator.__CreateInstance(stmt.__Instance);
+                    var _stmt = ShuffleVectorExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.BlockExpr:
+                case StmtClass.SYCLUniqueStableNameExpr:
                 {
-                    var _stmt = BlockExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = SYCLUniqueStableNameExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXBindTemporaryExpr:
+                case StmtClass.RecoveryExpr:
                 {
-                    var _stmt = CXXBindTemporaryExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = RecoveryExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXBoolLiteralExpr:
+                case StmtClass.PseudoObjectExpr:
                 {
-                    var _stmt = CXXBoolLiteralExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = PseudoObjectExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.PredefinedExpr:
+                {
+                    var _stmt = PredefinedExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ParenListExpr:
+                {
+                    var _stmt = ParenListExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ParenExpr:
+                {
+                    var _stmt = ParenExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.PackIndexingExpr:
+                {
+                    var _stmt = PackIndexingExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.PackExpansionExpr:
+                {
+                    var _stmt = PackExpansionExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.UnresolvedMemberExpr:
+                {
+                    var _stmt = UnresolvedMemberExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.UnresolvedLookupExpr:
+                {
+                    var _stmt = UnresolvedLookupExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.OpenACCAsteriskSizeExpr:
+                {
+                    var _stmt = OpenACCAsteriskSizeExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.OpaqueValueExpr:
+                {
+                    var _stmt = OpaqueValueExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.OffsetOfExpr:
+                {
+                    var _stmt = OffsetOfExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.NoInitExpr:
+                {
+                    var _stmt = NoInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MemberExpr:
+                {
+                    var _stmt = MemberExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MatrixSubscriptExpr:
+                {
+                    var _stmt = MatrixSubscriptExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MatrixSingleSubscriptExpr:
+                {
+                    var _stmt = MatrixSingleSubscriptExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MatrixElementExpr:
+                {
+                    var _stmt = MatrixElementExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MaterializeTemporaryExpr:
+                {
+                    var _stmt = MaterializeTemporaryExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MSPropertySubscriptExpr:
+                {
+                    var _stmt = MSPropertySubscriptExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.MSPropertyRefExpr:
+                {
+                    var _stmt = MSPropertyRefExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.LambdaExpr:
+                {
+                    var _stmt = LambdaExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.IntegerLiteral:
+                {
+                    var _stmt = IntegerLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.InitListExpr:
+                {
+                    var _stmt = InitListExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ImplicitValueInitExpr:
+                {
+                    var _stmt = ImplicitValueInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ImaginaryLiteral:
+                {
+                    var _stmt = ImaginaryLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.HLSLOutArgExpr:
+                {
+                    var _stmt = HLSLOutArgExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.GenericSelectionExpr:
+                {
+                    var _stmt = GenericSelectionExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.GNUNullExpr:
+                {
+                    var _stmt = GNUNullExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.FunctionParmPackExpr:
+                {
+                    var _stmt = FunctionParmPackExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ExprWithCleanups:
+                {
+                    var _stmt = ExprWithCleanups.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ConstantExpr:
+                {
+                    var _stmt = ConstantExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.FloatingLiteral:
+                {
+                    var _stmt = FloatingLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.FixedPointLiteral:
+                {
+                    var _stmt = FixedPointLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ExtVectorElementExpr:
+                {
+                    var _stmt = ExtVectorElementExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ExpressionTraitExpr:
+                {
+                    var _stmt = ExpressionTraitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.EmbedExpr:
+                {
+                    var _stmt = EmbedExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DesignatedInitUpdateExpr:
+                {
+                    var _stmt = DesignatedInitUpdateExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DesignatedInitExpr:
+                {
+                    var _stmt = DesignatedInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DependentTemplateIdExpr:
+                {
+                    var _stmt = DependentTemplateIdExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DependentScopeDeclRefExpr:
+                {
+                    var _stmt = DependentScopeDeclRefExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DependentCoawaitExpr:
+                {
+                    var _stmt = DependentCoawaitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.DeclRefExpr:
+                {
+                    var _stmt = DeclRefExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CoyieldExpr:
+                {
+                    var _stmt = CoyieldExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CoawaitExpr:
+                {
+                    var _stmt = CoawaitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ConvertVectorExpr:
+                {
+                    var _stmt = ConvertVectorExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CompoundLiteralExpr:
+                {
+                    var _stmt = CompoundLiteralExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ChooseExpr:
+                {
+                    var _stmt = ChooseExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CharacterLiteral:
+                {
+                    var _stmt = CharacterLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.ImplicitCastExpr:
+                {
+                    var _stmt = ImplicitCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXStaticCastExpr:
+                {
+                    var _stmt = CXXStaticCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXReinterpretCastExpr:
+                {
+                    var _stmt = CXXReinterpretCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXDynamicCastExpr:
+                {
+                    var _stmt = CXXDynamicCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXConstCastExpr:
+                {
+                    var _stmt = CXXConstCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXAddrspaceCastExpr:
+                {
+                    var _stmt = CXXAddrspaceCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXFunctionalCastExpr:
+                {
+                    var _stmt = CXXFunctionalCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CStyleCastExpr:
+                {
+                    var _stmt = CStyleCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.BuiltinBitCastExpr:
+                {
+                    var _stmt = BuiltinBitCastExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CallExpr:
+                {
+                    var _stmt = CallExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.UserDefinedLiteral:
+                {
+                    var _stmt = UserDefinedLiteral.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXOperatorCallExpr:
+                {
+                    var _stmt = CXXOperatorCallExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXMemberCallExpr:
+                {
+                    var _stmt = CXXMemberCallExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CUDAKernelCallExpr:
+                {
+                    var _stmt = CUDAKernelCallExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXUuidofExpr:
+                {
+                    var _stmt = CXXUuidofExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXUnresolvedConstructExpr:
+                {
+                    var _stmt = CXXUnresolvedConstructExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXTypeidExpr:
+                {
+                    var _stmt = CXXTypeidExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXThrowExpr:
+                {
+                    var _stmt = CXXThrowExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXThisExpr:
+                {
+                    var _stmt = CXXThisExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXStdInitializerListExpr:
+                {
+                    var _stmt = CXXStdInitializerListExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXScalarValueInitExpr:
+                {
+                    var _stmt = CXXScalarValueInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXRewrittenBinaryOperator:
+                {
+                    var _stmt = CXXRewrittenBinaryOperator.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXReflectExpr:
+                {
+                    var _stmt = CXXReflectExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXPseudoDestructorExpr:
+                {
+                    var _stmt = CXXPseudoDestructorExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXParenListInitExpr:
+                {
+                    var _stmt = CXXParenListInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXNullPtrLiteralExpr:
+                {
+                    var _stmt = CXXNullPtrLiteralExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXNoexceptExpr:
+                {
+                    var _stmt = CXXNoexceptExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXNewExpr:
+                {
+                    var _stmt = CXXNewExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXInheritedCtorInitExpr:
+                {
+                    var _stmt = CXXInheritedCtorInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXFoldExpr:
+                {
+                    var _stmt = CXXFoldExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXExpansionSelectExpr:
+                {
+                    var _stmt = CXXExpansionSelectExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXDependentScopeMemberExpr:
+                {
+                    var _stmt = CXXDependentScopeMemberExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXDeleteExpr:
+                {
+                    var _stmt = CXXDeleteExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXDefaultInitExpr:
+                {
+                    var _stmt = CXXDefaultInitExpr.__CreateInstance(stmt.__Instance);
+                    return VisitExpression(_stmt as Expr) as TRet;
+                }
+                case StmtClass.CXXDefaultArgExpr:
+                {
+                    var _stmt = CXXDefaultArgExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
                 case StmtClass.CXXConstructExpr:
@@ -275,450 +553,235 @@ namespace CppSharp
                     var _stmt = CXXTemporaryObjectExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXDefaultArgExpr:
+                case StmtClass.CXXBoolLiteralExpr:
                 {
-                    var _stmt = CXXDefaultArgExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = CXXBoolLiteralExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXDefaultInitExpr:
+                case StmtClass.CXXBindTemporaryExpr:
                 {
-                    var _stmt = CXXDefaultInitExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = CXXBindTemporaryExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXDeleteExpr:
+                case StmtClass.BlockExpr:
                 {
-                    var _stmt = CXXDeleteExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = BlockExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXDependentScopeMemberExpr:
+                case StmtClass.BinaryOperator:
                 {
-                    var _stmt = CXXDependentScopeMemberExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = BinaryOperator.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXFoldExpr:
+                case StmtClass.CompoundAssignOperator:
                 {
-                    var _stmt = CXXFoldExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = CompoundAssignOperator.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXInheritedCtorInitExpr:
+                case StmtClass.AtomicExpr:
                 {
-                    var _stmt = CXXInheritedCtorInitExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = AtomicExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXNewExpr:
+                case StmtClass.AsTypeExpr:
                 {
-                    var _stmt = CXXNewExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = AsTypeExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXNoexceptExpr:
+                case StmtClass.ArrayTypeTraitExpr:
                 {
-                    var _stmt = CXXNoexceptExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = ArrayTypeTraitExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXNullPtrLiteralExpr:
+                case StmtClass.ArraySubscriptExpr:
                 {
-                    var _stmt = CXXNullPtrLiteralExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = ArraySubscriptExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXParenListInitExpr:
+                case StmtClass.ArraySectionExpr:
                 {
-                    var _stmt = CXXParenListInitExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = ArraySectionExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXPseudoDestructorExpr:
+                case StmtClass.ArrayInitLoopExpr:
                 {
-                    var _stmt = CXXPseudoDestructorExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = ArrayInitLoopExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXRewrittenBinaryOperator:
+                case StmtClass.ArrayInitIndexExpr:
                 {
-                    var _stmt = CXXRewrittenBinaryOperator.__CreateInstance(stmt.__Instance);
+                    var _stmt = ArrayInitIndexExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXScalarValueInitExpr:
+                case StmtClass.AddrLabelExpr:
                 {
-                    var _stmt = CXXScalarValueInitExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = AddrLabelExpr.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXStdInitializerListExpr:
+                case StmtClass.ConditionalOperator:
                 {
-                    var _stmt = CXXStdInitializerListExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = ConditionalOperator.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXThisExpr:
+                case StmtClass.BinaryConditionalOperator:
                 {
-                    var _stmt = CXXThisExpr.__CreateInstance(stmt.__Instance);
+                    var _stmt = BinaryConditionalOperator.__CreateInstance(stmt.__Instance);
                     return VisitExpression(_stmt as Expr) as TRet;
                 }
-                case StmtClass.CXXThrowExpr:
+                case StmtClass.AttributedStmt:
                 {
-                    var _stmt = CXXThrowExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXTypeidExpr:
-                {
-                    var _stmt = CXXTypeidExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXUnresolvedConstructExpr:
-                {
-                    var _stmt = CXXUnresolvedConstructExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXUuidofExpr:
-                {
-                    var _stmt = CXXUuidofExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CallExpr:
-                {
-                    var _stmt = CallExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CUDAKernelCallExpr:
-                {
-                    var _stmt = CUDAKernelCallExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXMemberCallExpr:
-                {
-                    var _stmt = CXXMemberCallExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXOperatorCallExpr:
-                {
-                    var _stmt = CXXOperatorCallExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.UserDefinedLiteral:
-                {
-                    var _stmt = UserDefinedLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.BuiltinBitCastExpr:
-                {
-                    var _stmt = BuiltinBitCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CStyleCastExpr:
-                {
-                    var _stmt = CStyleCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXFunctionalCastExpr:
-                {
-                    var _stmt = CXXFunctionalCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXAddrspaceCastExpr:
-                {
-                    var _stmt = CXXAddrspaceCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXConstCastExpr:
-                {
-                    var _stmt = CXXConstCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXDynamicCastExpr:
-                {
-                    var _stmt = CXXDynamicCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXReinterpretCastExpr:
-                {
-                    var _stmt = CXXReinterpretCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CXXStaticCastExpr:
-                {
-                    var _stmt = CXXStaticCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ImplicitCastExpr:
-                {
-                    var _stmt = ImplicitCastExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CharacterLiteral:
-                {
-                    var _stmt = CharacterLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ChooseExpr:
-                {
-                    var _stmt = ChooseExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CompoundLiteralExpr:
-                {
-                    var _stmt = CompoundLiteralExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ConvertVectorExpr:
-                {
-                    var _stmt = ConvertVectorExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CoawaitExpr:
-                {
-                    var _stmt = CoawaitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.CoyieldExpr:
-                {
-                    var _stmt = CoyieldExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.DeclRefExpr:
-                {
-                    var _stmt = DeclRefExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.DependentCoawaitExpr:
-                {
-                    var _stmt = DependentCoawaitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.DependentScopeDeclRefExpr:
-                {
-                    var _stmt = DependentScopeDeclRefExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = AttributedStmt.__CreateInstance(stmt.__Instance);
+                    return VisitAttributedStmt(_stmt);
                 }
-                case StmtClass.DesignatedInitExpr:
+                case StmtClass.SwitchStmt:
                 {
-                    var _stmt = DesignatedInitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.DesignatedInitUpdateExpr:
-                {
-                    var _stmt = DesignatedInitUpdateExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ExpressionTraitExpr:
-                {
-                    var _stmt = ExpressionTraitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ExtVectorElementExpr:
-                {
-                    var _stmt = ExtVectorElementExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.FixedPointLiteral:
-                {
-                    var _stmt = FixedPointLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.FloatingLiteral:
-                {
-                    var _stmt = FloatingLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ConstantExpr:
-                {
-                    var _stmt = ConstantExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ExprWithCleanups:
-                {
-                    var _stmt = ExprWithCleanups.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.FunctionParmPackExpr:
-                {
-                    var _stmt = FunctionParmPackExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.GNUNullExpr:
-                {
-                    var _stmt = GNUNullExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.GenericSelectionExpr:
-                {
-                    var _stmt = GenericSelectionExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ImaginaryLiteral:
-                {
-                    var _stmt = ImaginaryLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.ImplicitValueInitExpr:
-                {
-                    var _stmt = ImplicitValueInitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.InitListExpr:
-                {
-                    var _stmt = InitListExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.IntegerLiteral:
-                {
-                    var _stmt = IntegerLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.LambdaExpr:
-                {
-                    var _stmt = LambdaExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.MSPropertyRefExpr:
-                {
-                    var _stmt = MSPropertyRefExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = SwitchStmt.__CreateInstance(stmt.__Instance);
+                    return VisitSwitchStmt(_stmt);
                 }
-                case StmtClass.MSPropertySubscriptExpr:
+                case StmtClass.DefaultStmt:
                 {
-                    var _stmt = MSPropertySubscriptExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
-                }
-                case StmtClass.MaterializeTemporaryExpr:
-                {
-                    var _stmt = MaterializeTemporaryExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = DefaultStmt.__CreateInstance(stmt.__Instance);
+                    return VisitDefaultStmt(_stmt);
                 }
-                case StmtClass.MatrixSubscriptExpr:
+                case StmtClass.CaseStmt:
                 {
-                    var _stmt = MatrixSubscriptExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CaseStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCaseStmt(_stmt);
                 }
-                case StmtClass.MemberExpr:
+                case StmtClass.SEHTryStmt:
                 {
-                    var _stmt = MemberExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = SEHTryStmt.__CreateInstance(stmt.__Instance);
+                    return VisitSEHTryStmt(_stmt);
                 }
-                case StmtClass.NoInitExpr:
+                case StmtClass.SEHLeaveStmt:
                 {
-                    var _stmt = NoInitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = SEHLeaveStmt.__CreateInstance(stmt.__Instance);
+                    return VisitSEHLeaveStmt(_stmt);
                 }
-                case StmtClass.OffsetOfExpr:
+                case StmtClass.SEHFinallyStmt:
                 {
-                    var _stmt = OffsetOfExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = SEHFinallyStmt.__CreateInstance(stmt.__Instance);
+                    return VisitSEHFinallyStmt(_stmt);
                 }
-                case StmtClass.OpaqueValueExpr:
+                case StmtClass.SEHExceptStmt:
                 {
-                    var _stmt = OpaqueValueExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = SEHExceptStmt.__CreateInstance(stmt.__Instance);
+                    return VisitSEHExceptStmt(_stmt);
                 }
-                case StmtClass.UnresolvedLookupExpr:
+                case StmtClass.ReturnStmt:
                 {
-                    var _stmt = UnresolvedLookupExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = ReturnStmt.__CreateInstance(stmt.__Instance);
+                    return VisitReturnStmt(_stmt);
                 }
-                case StmtClass.UnresolvedMemberExpr:
+                case StmtClass.NullStmt:
                 {
-                    var _stmt = UnresolvedMemberExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = NullStmt.__CreateInstance(stmt.__Instance);
+                    return VisitNullStmt(_stmt);
                 }
-                case StmtClass.PackExpansionExpr:
+                case StmtClass.MSDependentExistsStmt:
                 {
-                    var _stmt = PackExpansionExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = MSDependentExistsStmt.__CreateInstance(stmt.__Instance);
+                    return VisitMSDependentExistsStmt(_stmt);
                 }
-                case StmtClass.ParenExpr:
+                case StmtClass.ContinueStmt:
                 {
-                    var _stmt = ParenExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = ContinueStmt.__CreateInstance(stmt.__Instance);
+                    return VisitContinueStmt(_stmt);
                 }
-                case StmtClass.ParenListExpr:
+                case StmtClass.BreakStmt:
                 {
-                    var _stmt = ParenListExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = BreakStmt.__CreateInstance(stmt.__Instance);
+                    return VisitBreakStmt(_stmt);
                 }
-                case StmtClass.PredefinedExpr:
+                case StmtClass.IndirectGotoStmt:
                 {
-                    var _stmt = PredefinedExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = IndirectGotoStmt.__CreateInstance(stmt.__Instance);
+                    return VisitIndirectGotoStmt(_stmt);
                 }
-                case StmtClass.PseudoObjectExpr:
+                case StmtClass.IfStmt:
                 {
-                    var _stmt = PseudoObjectExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = IfStmt.__CreateInstance(stmt.__Instance);
+                    return VisitIfStmt(_stmt);
                 }
-                case StmtClass.RecoveryExpr:
+                case StmtClass.GotoStmt:
                 {
-                    var _stmt = RecoveryExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = GotoStmt.__CreateInstance(stmt.__Instance);
+                    return VisitGotoStmt(_stmt);
                 }
-                case StmtClass.SYCLUniqueStableNameExpr:
+                case StmtClass.ForStmt:
                 {
-                    var _stmt = SYCLUniqueStableNameExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = ForStmt.__CreateInstance(stmt.__Instance);
+                    return VisitForStmt(_stmt);
                 }
-                case StmtClass.ShuffleVectorExpr:
+                case StmtClass.DoStmt:
                 {
-                    var _stmt = ShuffleVectorExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = DoStmt.__CreateInstance(stmt.__Instance);
+                    return VisitDoStmt(_stmt);
                 }
-                case StmtClass.SizeOfPackExpr:
+                case StmtClass.DeferStmt:
                 {
-                    var _stmt = SizeOfPackExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = DeferStmt.__CreateInstance(stmt.__Instance);
+                    return VisitDeferStmt(_stmt);
                 }
-                case StmtClass.SourceLocExpr:
+                case StmtClass.DeclStmt:
                 {
-                    var _stmt = SourceLocExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = DeclStmt.__CreateInstance(stmt.__Instance);
+                    return VisitDeclStmt(_stmt);
                 }
-                case StmtClass.StmtExpr:
+                case StmtClass.CoroutineBodyStmt:
                 {
-                    var _stmt = StmtExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CoroutineBodyStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCoroutineBodyStmt(_stmt);
                 }
-                case StmtClass.StringLiteral:
+                case StmtClass.CoreturnStmt:
                 {
-                    var _stmt = StringLiteral.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CoreturnStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCoreturnStmt(_stmt);
                 }
-                case StmtClass.SubstNonTypeTemplateParmExpr:
+                case StmtClass.CompoundStmt:
                 {
-                    var _stmt = SubstNonTypeTemplateParmExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CompoundStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCompoundStmt(_stmt);
                 }
-                case StmtClass.SubstNonTypeTemplateParmPackExpr:
+                case StmtClass.CapturedStmt:
                 {
-                    var _stmt = SubstNonTypeTemplateParmPackExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CapturedStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCapturedStmt(_stmt);
                 }
-                case StmtClass.TypeTraitExpr:
+                case StmtClass.CXXTryStmt:
                 {
-                    var _stmt = TypeTraitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CXXTryStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCXXTryStmt(_stmt);
                 }
-                case StmtClass.TypoExpr:
+                case StmtClass.CXXForRangeStmt:
                 {
-                    var _stmt = TypoExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CXXForRangeStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCXXForRangeStmt(_stmt);
                 }
-                case StmtClass.UnaryExprOrTypeTraitExpr:
+                case StmtClass.CXXExpansionStmtPattern:
                 {
-                    var _stmt = UnaryExprOrTypeTraitExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CXXExpansionStmtPattern.__CreateInstance(stmt.__Instance);
+                    return VisitCXXExpansionStmtPattern(_stmt);
                 }
-                case StmtClass.UnaryOperator:
+                case StmtClass.CXXExpansionStmtInstantiation:
                 {
-                    var _stmt = UnaryOperator.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CXXExpansionStmtInstantiation.__CreateInstance(stmt.__Instance);
+                    return VisitCXXExpansionStmtInstantiation(_stmt);
                 }
-                case StmtClass.VAArgExpr:
+                case StmtClass.CXXCatchStmt:
                 {
-                    var _stmt = VAArgExpr.__CreateInstance(stmt.__Instance);
-                    return VisitExpression(_stmt as Expr) as TRet;
+                    var _stmt = CXXCatchStmt.__CreateInstance(stmt.__Instance);
+                    return VisitCXXCatchStmt(_stmt);
                 }
-                case StmtClass.LabelStmt:
+                case StmtClass.MSAsmStmt:
                 {
-                    var _stmt = LabelStmt.__CreateInstance(stmt.__Instance);
-                    return VisitLabelStmt(_stmt);
+                    var _stmt = MSAsmStmt.__CreateInstance(stmt.__Instance);
+                    return VisitMSAsmStmt(_stmt);
                 }
-                case StmtClass.WhileStmt:
+                case StmtClass.GCCAsmStmt:
                 {
-                    var _stmt = WhileStmt.__CreateInstance(stmt.__Instance);
-                    return VisitWhileStmt(_stmt);
+                    var _stmt = GCCAsmStmt.__CreateInstance(stmt.__Instance);
+                    return VisitGCCAsmStmt(_stmt);
                 }
                 default:
                     throw new System.NotImplementedException(stmt.StmtClass.ToString());
@@ -948,7 +1011,10 @@ namespace CppSharp
             _stmt.SourceRange = VisitSourceRange(stmt.SourceRange);
             _stmt.BeginLoc = VisitSourceLocation(stmt.BeginLoc);
             _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
-            _stmt.ContinueLoc = VisitSourceLocation(stmt.ContinueLoc);
+            _stmt.KwLoc = VisitSourceLocation(stmt.KwLoc);
+            _stmt.IsNamed = stmt.IsNamed;
+            _stmt.LabelLoc = VisitSourceLocation(stmt.LabelLoc);
+            _stmt.NamedLoopOrSwitch = VisitStatement(stmt.NamedLoopOrSwitch) as AST.Stmt;
             return _stmt;
         }
 
@@ -958,7 +1024,10 @@ namespace CppSharp
             _stmt.SourceRange = VisitSourceRange(stmt.SourceRange);
             _stmt.BeginLoc = VisitSourceLocation(stmt.BeginLoc);
             _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
-            _stmt.BreakLoc = VisitSourceLocation(stmt.BreakLoc);
+            _stmt.KwLoc = VisitSourceLocation(stmt.KwLoc);
+            _stmt.IsNamed = stmt.IsNamed;
+            _stmt.LabelLoc = VisitSourceLocation(stmt.LabelLoc);
+            _stmt.NamedLoopOrSwitch = VisitStatement(stmt.NamedLoopOrSwitch) as AST.Stmt;
             return _stmt;
         }
 
@@ -970,6 +1039,17 @@ namespace CppSharp
             _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
             _stmt.RetValue = VisitExpression(stmt.RetValue) as AST.Expr;
             _stmt.ReturnLoc = VisitSourceLocation(stmt.ReturnLoc);
+            return _stmt;
+        }
+
+        public override AST.Stmt VisitDeferStmt(DeferStmt stmt)
+        {
+            var _stmt = new AST.DeferStmt();
+            _stmt.SourceRange = VisitSourceRange(stmt.SourceRange);
+            _stmt.BeginLoc = VisitSourceLocation(stmt.BeginLoc);
+            _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
+            _stmt.DeferLoc = VisitSourceLocation(stmt.DeferLoc);
+            _stmt.Body = VisitStatement(stmt.Body) as AST.Stmt;
             return _stmt;
         }
 
@@ -997,6 +1077,8 @@ namespace CppSharp
                 _stmt.Outputs.Add(VisitExpression(_E) as AST.Expr);
             }
             _stmt.RParenLoc = VisitSourceLocation(stmt.RParenLoc);
+            _stmt.AsmStringExpr = VisitExpression(stmt.AsmStringExpr) as AST.Expr;
+            _stmt.AsmString = stmt.AsmString;
             _stmt.IsAsmGoto = stmt.IsAsmGoto;
             _stmt.NumLabels = stmt.NumLabels;
             for (uint i = 0; i < stmt.GetlabelsCount; i++)
@@ -1193,6 +1275,42 @@ namespace CppSharp
             _stmt.Operand = VisitExpression(stmt.Operand) as AST.Expr;
             _stmt.PromiseCall = VisitExpression(stmt.PromiseCall) as AST.Expr;
             _stmt.IsImplicit = stmt.IsImplicit;
+            return _stmt;
+        }
+
+        public override AST.Stmt VisitCXXExpansionStmtPattern(CXXExpansionStmtPattern stmt)
+        {
+            var _stmt = new AST.CXXExpansionStmtPattern();
+            _stmt.SourceRange = VisitSourceRange(stmt.SourceRange);
+            _stmt.BeginLoc = VisitSourceLocation(stmt.BeginLoc);
+            _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
+            _stmt.LParenLoc = VisitSourceLocation(stmt.LParenLoc);
+            _stmt.ColonLoc = VisitSourceLocation(stmt.ColonLoc);
+            _stmt.RParenLoc = VisitSourceLocation(stmt.RParenLoc);
+            _stmt.Kind = (AST.CXXExpansionStmtPattern.ExpansionStmtKind) stmt.Kind;
+            _stmt.IsDependent = stmt.IsDependent;
+            _stmt.IsEnumerating = stmt.IsEnumerating;
+            _stmt.IsIterating = stmt.IsIterating;
+            _stmt.IsDestructuring = stmt.IsDestructuring;
+            _stmt.NumSubStmts = stmt.NumSubStmts;
+            _stmt.Init = VisitStatement(stmt.Init) as AST.Stmt;
+            _stmt.Body = VisitStatement(stmt.Body) as AST.Stmt;
+            _stmt.RangeVarStmt = VisitStatement(stmt.RangeVarStmt) as AST.DeclStmt;
+            _stmt.BeginVarStmt = VisitStatement(stmt.BeginVarStmt) as AST.DeclStmt;
+            _stmt.IterVarStmt = VisitStatement(stmt.IterVarStmt) as AST.DeclStmt;
+            _stmt.DecompositionDeclStmt = VisitStatement(stmt.DecompositionDeclStmt) as AST.Stmt;
+            _stmt.ExpansionInitializer = VisitExpression(stmt.ExpansionInitializer) as AST.Expr;
+            return _stmt;
+        }
+
+        public override AST.Stmt VisitCXXExpansionStmtInstantiation(CXXExpansionStmtInstantiation stmt)
+        {
+            var _stmt = new AST.CXXExpansionStmtInstantiation();
+            _stmt.SourceRange = VisitSourceRange(stmt.SourceRange);
+            _stmt.BeginLoc = VisitSourceLocation(stmt.BeginLoc);
+            _stmt.EndLoc = VisitSourceLocation(stmt.EndLoc);
+            _stmt.NumSubStmts = stmt.NumSubStmts;
+            _stmt.ShouldApplyLifetimeExtensionToPreamble = stmt.ShouldApplyLifetimeExtensionToPreamble;
             return _stmt;
         }
     }

@@ -9,78 +9,72 @@
 #include "CppSharp.h"
 #include <Sources.h>
 
-namespace CppSharp
+namespace CppSharp::Parser
 {
-    namespace Parser
-    {
-        ref class SourceRange;
-        value struct SourceLocation;
-    }
+    ref class SourceRange;
+    value struct SourceLocation;
 }
 
-namespace CppSharp
+namespace CppSharp::Parser
 {
-    namespace Parser
+    public value struct SourceLocation
     {
-        public value struct SourceLocation
+    public:
+
+        SourceLocation(struct ::CppSharp::CppParser::SourceLocation* native);
+        SourceLocation(struct ::CppSharp::CppParser::SourceLocation* native, bool ownNativeInstance);
+        static SourceLocation^ __CreateInstance(::System::IntPtr native);
+        static SourceLocation^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SourceLocation(unsigned int ID);
+
+        property unsigned int ID
         {
-        public:
+            unsigned int get();
+            void set(unsigned int);
+        }
 
-            SourceLocation(struct ::CppSharp::CppParser::SourceLocation* native);
-            SourceLocation(struct ::CppSharp::CppParser::SourceLocation* native, bool ownNativeInstance);
-            static SourceLocation^ __CreateInstance(::System::IntPtr native);
-            static SourceLocation^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-            SourceLocation(unsigned int ID);
+        static operator CppSharp::Parser::SourceLocation(unsigned int ID);
 
-            property unsigned int ID
-            {
-                unsigned int get();
-                void set(unsigned int);
-            }
+    private:
 
-            static operator CppSharp::Parser::SourceLocation(unsigned int ID);
+        unsigned int __ID;
+    };
 
-        private:
+    public ref class SourceRange : ICppInstance
+    {
+    public:
 
-            unsigned int __ID;
-        };
-
-        public ref class SourceRange : ICppInstance
+        property struct ::CppSharp::CppParser::SourceRange* NativePtr;
+        property ::System::IntPtr __Instance
         {
-        public:
+            virtual ::System::IntPtr get();
+            virtual void set(::System::IntPtr instance);
+        }
 
-            property struct ::CppSharp::CppParser::SourceRange* NativePtr;
-            property ::System::IntPtr __Instance
-            {
-                virtual ::System::IntPtr get();
-                virtual void set(::System::IntPtr instance);
-            }
+        SourceRange(struct ::CppSharp::CppParser::SourceRange* native);
+        SourceRange(struct ::CppSharp::CppParser::SourceRange* native, bool ownNativeInstance);
+        static SourceRange^ __CreateInstance(::System::IntPtr native);
+        static SourceRange^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SourceRange(CppSharp::Parser::SourceRange^ _0);
 
-            SourceRange(struct ::CppSharp::CppParser::SourceRange* native);
-            SourceRange(struct ::CppSharp::CppParser::SourceRange* native, bool ownNativeInstance);
-            static SourceRange^ __CreateInstance(::System::IntPtr native);
-            static SourceRange^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-            SourceRange(CppSharp::Parser::SourceRange^ _0);
+        SourceRange();
 
-            SourceRange();
+        ~SourceRange();
 
-            ~SourceRange();
+        property CppSharp::Parser::SourceLocation BeginLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
 
-            property CppSharp::Parser::SourceLocation BeginLoc
-            {
-                CppSharp::Parser::SourceLocation get();
-                void set(CppSharp::Parser::SourceLocation);
-            }
+        property CppSharp::Parser::SourceLocation EndLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
 
-            property CppSharp::Parser::SourceLocation EndLoc
-            {
-                CppSharp::Parser::SourceLocation get();
-                void set(CppSharp::Parser::SourceLocation);
-            }
+    protected:
 
-        protected:
-
-            bool __ownsNativeInstance;
-        };
-    }
+        bool __ownsNativeInstance;
+    };
 }

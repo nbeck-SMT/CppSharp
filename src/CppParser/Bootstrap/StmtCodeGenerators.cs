@@ -385,11 +385,18 @@ namespace CppSharp
     internal class StmtASTConverterCodeGenerator : ASTConverterCodeGenerator
     {
         private readonly Enumeration StmtClassEnum;
+        private readonly HashSet<string> GeneratedClasses;
 
-        public StmtASTConverterCodeGenerator(BindingContext context, IEnumerable<Declaration> declarations, Enumeration stmtClassEnum)
+        public StmtASTConverterCodeGenerator(BindingContext context, IEnumerable<Declaration> declarations,
+            Enumeration stmtClassEnum, IEnumerable<Class> exprClasses = null)
             : base(context, declarations)
         {
             StmtClassEnum = stmtClassEnum;
+            GeneratedClasses = declarations.OfType<Class>()
+                .Concat(exprClasses ?? Enumerable.Empty<Class>())
+                .Where(c => c.IsGenerated)
+                .Select(c => c.Name)
+                .ToHashSet();
         }
 
         public override string BaseTypeName => "Stmt";
@@ -408,6 +415,8 @@ namespace CppSharp
                 StmtClassEnum.Items.Where(item => item.IsGenerated)
                     .Select(item => RemoveFromEnd(item.Name, "Class"))
                     .Where(@class => !IsAbstractStmt(@class))
+                    // Nodes from headers that are not generated (RequiresExpr, OpenACC, ...).
+                    .Where(GeneratedClasses.Contains)
                 : classes;
 
             GenerateSwitchCases(enumItems);

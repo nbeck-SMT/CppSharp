@@ -249,6 +249,8 @@ void CppSharp::Parser::CppParserOptions::__Instance::set(::System::IntPtr object
 
 void CppSharp::Parser::CppParserOptions::Arguments::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -272,6 +274,8 @@ void CppSharp::Parser::CppParserOptions::Arguments::set(::System::Collections::G
 
 void CppSharp::Parser::CppParserOptions::CompilationOptions::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -295,6 +299,8 @@ void CppSharp::Parser::CppParserOptions::CompilationOptions::set(::System::Colle
 
 void CppSharp::Parser::CppParserOptions::SourceFiles::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -318,6 +324,8 @@ void CppSharp::Parser::CppParserOptions::SourceFiles::set(::System::Collections:
 
 void CppSharp::Parser::CppParserOptions::IncludeDirs::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -341,6 +349,8 @@ void CppSharp::Parser::CppParserOptions::IncludeDirs::set(::System::Collections:
 
 void CppSharp::Parser::CppParserOptions::SystemIncludeDirs::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -364,6 +374,8 @@ void CppSharp::Parser::CppParserOptions::SystemIncludeDirs::set(::System::Collec
 
 void CppSharp::Parser::CppParserOptions::Defines::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -387,6 +399,8 @@ void CppSharp::Parser::CppParserOptions::Defines::set(::System::Collections::Gen
 
 void CppSharp::Parser::CppParserOptions::Undefines::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -410,6 +424,8 @@ void CppSharp::Parser::CppParserOptions::Undefines::set(::System::Collections::G
 
 void CppSharp::Parser::CppParserOptions::SupportedStdTypes::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -433,6 +449,8 @@ void CppSharp::Parser::CppParserOptions::SupportedStdTypes::set(::System::Collec
 
 void CppSharp::Parser::CppParserOptions::SupportedFunctionTemplates::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -449,7 +467,7 @@ CppSharp::Parser::AST::ASTContext^ CppSharp::Parser::CppParserOptions::ASTContex
 
 void CppSharp::Parser::CppParserOptions::ASTContext::set(CppSharp::Parser::AST::ASTContext^ value)
 {
-    ((struct ::CppSharp::CppParser::CppParserOptions*)NativePtr)->ASTContext = (class ::CppSharp::CppParser::AST::ASTContext*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::CppParserOptions*)NativePtr)->ASTContext = value != nullptr ? (class ::CppSharp::CppParser::AST::ASTContext*)value->NativePtr : nullptr;
 }
 
 int CppSharp::Parser::CppParserOptions::ToolSetToUse::get()
@@ -735,6 +753,8 @@ void CppSharp::Parser::CppLinkerOptions::__Instance::set(::System::IntPtr object
 
 void CppSharp::Parser::CppLinkerOptions::Arguments::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -758,6 +778,8 @@ void CppSharp::Parser::CppLinkerOptions::Arguments::set(::System::Collections::G
 
 void CppSharp::Parser::CppLinkerOptions::LibraryDirs::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -781,6 +803,8 @@ void CppSharp::Parser::CppLinkerOptions::LibraryDirs::set(::System::Collections:
 
 void CppSharp::Parser::CppLinkerOptions::Libraries::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -983,7 +1007,7 @@ void CppSharp::Parser::ParserResult::AddLibraries(CppSharp::Parser::AST::NativeL
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::NativeLibrary*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::NativeLibrary*)s->NativePtr : nullptr;
     ((struct ::CppSharp::CppParser::ParserResult*)NativePtr)->addLibraries(__arg0);
 }
 
@@ -1027,6 +1051,8 @@ void CppSharp::Parser::ParserResult::Kind::set(CppSharp::Parser::ParserResultKin
 
 void CppSharp::Parser::ParserResult::Diagnostics::set(::System::Collections::Generic::List<CppSharp::Parser::ParserDiagnostic^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::ParserDiagnostic>();
     for each(CppSharp::Parser::ParserDiagnostic^ _element in value)
     {
@@ -1052,10 +1078,12 @@ void CppSharp::Parser::ParserResult::Diagnostics::set(::System::Collections::Gen
 
 void CppSharp::Parser::ParserResult::Libraries::set(::System::Collections::Generic::List<CppSharp::Parser::AST::NativeLibrary^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::NativeLibrary*>();
     for each(CppSharp::Parser::AST::NativeLibrary^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::NativeLibrary*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::NativeLibrary*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((struct ::CppSharp::CppParser::ParserResult*)NativePtr)->Libraries = _tmpvalue;
@@ -1068,7 +1096,7 @@ CppSharp::Parser::ParserTargetInfo^ CppSharp::Parser::ParserResult::TargetInfo::
 
 void CppSharp::Parser::ParserResult::TargetInfo::set(CppSharp::Parser::ParserTargetInfo^ value)
 {
-    ((struct ::CppSharp::CppParser::ParserResult*)NativePtr)->targetInfo = (struct ::CppSharp::CppParser::ParserTargetInfo*)value->NativePtr;
+    ((struct ::CppSharp::CppParser::ParserResult*)NativePtr)->targetInfo = value != nullptr ? (struct ::CppSharp::CppParser::ParserTargetInfo*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::ParserResult::DiagnosticsCount::get()
@@ -1083,36 +1111,9 @@ unsigned int CppSharp::Parser::ParserResult::LibrariesCount::get()
     return ___ret;
 }
 
-CppSharp::Parser::ClangParser::ClangParser(class ::CppSharp::CppParser::ClangParser* native)
-    : __ownsNativeInstance(false)
-{
-    NativePtr = native;
-}
-
-CppSharp::Parser::ClangParser^ CppSharp::Parser::ClangParser::__CreateInstance(::System::IntPtr native)
-{
-    return gcnew ::CppSharp::Parser::ClangParser((class ::CppSharp::CppParser::ClangParser*) native.ToPointer());
-}
-
-CppSharp::Parser::ClangParser::ClangParser(class ::CppSharp::CppParser::ClangParser* native, bool ownNativeInstance)
-    : __ownsNativeInstance(ownNativeInstance)
-{
-    NativePtr = native;
-}
-
-CppSharp::Parser::ClangParser^ CppSharp::Parser::ClangParser::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
-{
-    return gcnew ::CppSharp::Parser::ClangParser((class ::CppSharp::CppParser::ClangParser*) native.ToPointer(), __ownsNativeInstance);
-}
-
-CppSharp::Parser::ClangParser::~ClangParser()
-{
-    delete NativePtr;
-}
-
 CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::ParseHeader(CppSharp::Parser::CppParserOptions^ Opts)
 {
-    auto __arg0 = (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr;
+    auto __arg0 = Opts != nullptr ? (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr : nullptr;
     auto ___ret = ::CppSharp::CppParser::ClangParser::ParseHeader(__arg0);
     if (___ret == nullptr) return nullptr;
     return (___ret == nullptr) ? nullptr : gcnew ::CppSharp::Parser::ParserResult((struct ::CppSharp::CppParser::ParserResult*)___ret);
@@ -1120,7 +1121,7 @@ CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::ParseHeader(CppSh
 
 CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::ParseLibrary(CppSharp::Parser::CppLinkerOptions^ Opts)
 {
-    auto __arg0 = (struct ::CppSharp::CppParser::CppLinkerOptions*)Opts->NativePtr;
+    auto __arg0 = Opts != nullptr ? (struct ::CppSharp::CppParser::CppLinkerOptions*)Opts->NativePtr : nullptr;
     auto ___ret = ::CppSharp::CppParser::ClangParser::ParseLibrary(__arg0);
     if (___ret == nullptr) return nullptr;
     return (___ret == nullptr) ? nullptr : gcnew ::CppSharp::Parser::ParserResult((struct ::CppSharp::CppParser::ParserResult*)___ret);
@@ -1128,8 +1129,8 @@ CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::ParseLibrary(CppS
 
 CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::Build(CppSharp::Parser::CppParserOptions^ Opts, CppSharp::Parser::CppLinkerOptions^ LinkerOptions, ::System::String^ File, bool Last)
 {
-    auto __arg0 = (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr;
-    auto __arg1 = (struct ::CppSharp::CppParser::CppLinkerOptions*)LinkerOptions->NativePtr;
+    auto __arg0 = Opts != nullptr ? (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr : nullptr;
+    auto __arg1 = LinkerOptions != nullptr ? (struct ::CppSharp::CppParser::CppLinkerOptions*)LinkerOptions->NativePtr : nullptr;
     auto __arg2 = clix::marshalString<clix::E_UTF8>(File);
     auto ___ret = ::CppSharp::CppParser::ClangParser::Build(__arg0, __arg1, __arg2, Last);
     if (___ret == nullptr) return nullptr;
@@ -1138,7 +1139,7 @@ CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::Build(CppSharp::P
 
 CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::Compile(CppSharp::Parser::CppParserOptions^ Opts, ::System::String^ File)
 {
-    auto __arg0 = (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr;
+    auto __arg0 = Opts != nullptr ? (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr : nullptr;
     auto __arg1 = clix::marshalString<clix::E_UTF8>(File);
     auto ___ret = ::CppSharp::CppParser::ClangParser::Compile(__arg0, __arg1);
     if (___ret == nullptr) return nullptr;
@@ -1147,35 +1148,11 @@ CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::Compile(CppSharp:
 
 CppSharp::Parser::ParserResult^ CppSharp::Parser::ClangParser::Link(CppSharp::Parser::CppParserOptions^ Opts, CppSharp::Parser::CppLinkerOptions^ LinkerOptions, ::System::String^ File, bool Last)
 {
-    auto __arg0 = (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr;
-    auto __arg1 = (struct ::CppSharp::CppParser::CppLinkerOptions*)LinkerOptions->NativePtr;
+    auto __arg0 = Opts != nullptr ? (struct ::CppSharp::CppParser::CppParserOptions*)Opts->NativePtr : nullptr;
+    auto __arg1 = LinkerOptions != nullptr ? (struct ::CppSharp::CppParser::CppLinkerOptions*)LinkerOptions->NativePtr : nullptr;
     auto __arg2 = clix::marshalString<clix::E_UTF8>(File);
     auto ___ret = ::CppSharp::CppParser::ClangParser::Link(__arg0, __arg1, __arg2, Last);
     if (___ret == nullptr) return nullptr;
     return (___ret == nullptr) ? nullptr : gcnew ::CppSharp::Parser::ParserResult((struct ::CppSharp::CppParser::ParserResult*)___ret);
 }
 
-CppSharp::Parser::ClangParser::ClangParser()
-{
-    __ownsNativeInstance = true;
-    NativePtr = new class ::CppSharp::CppParser::ClangParser();
-}
-
-CppSharp::Parser::ClangParser::ClangParser(CppSharp::Parser::ClangParser^ _0)
-{
-    __ownsNativeInstance = true;
-    if (ReferenceEquals(_0, nullptr))
-        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
-    auto &__arg0 = *(class ::CppSharp::CppParser::ClangParser*)_0->NativePtr;
-    NativePtr = new class ::CppSharp::CppParser::ClangParser(__arg0);
-}
-
-::System::IntPtr CppSharp::Parser::ClangParser::__Instance::get()
-{
-    return ::System::IntPtr(NativePtr);
-}
-
-void CppSharp::Parser::ClangParser::__Instance::set(::System::IntPtr object)
-{
-    NativePtr = (class ::CppSharp::CppParser::ClangParser*)object.ToPointer();
-}

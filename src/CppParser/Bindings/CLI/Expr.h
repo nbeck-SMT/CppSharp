@@ -11,5785 +11,6702 @@
 #include "Sources.h"
 #include "Stmt.h"
 
-namespace CppSharp
+namespace CppSharp::Parser
 {
-    namespace Parser
+    ref class SourceRange;
+
+    namespace AST
     {
-        ref class SourceRange;
-        namespace AST
-        {
-            enum class BinaryOperatorKind;
-            enum class CastKind;
-            enum class ExprDependence : unsigned char;
-            enum class FloatSemantics;
-            enum class NonOdrUseReason;
-            enum class ObjCBridgeCastKind;
-            enum class OverloadedOperatorKind;
-            enum class UnaryExprOrTypeTrait;
-            enum class UnaryOperatorKind;
-            ref class AbstractConditionalOperator;
-            ref class AddrLabelExpr;
-            ref class ArrayInitIndexExpr;
-            ref class ArrayInitLoopExpr;
-            ref class ArraySubscriptExpr;
-            ref class ArrayTypeTraitExpr;
-            ref class AsTypeExpr;
-            ref class AtomicExpr;
-            ref class BinaryConditionalOperator;
-            ref class BinaryOperator;
-            ref class BlockExpr;
-            ref class BuiltinBitCastExpr;
-            ref class CStyleCastExpr;
-            ref class CUDAKernelCallExpr;
-            ref class CXXAddrspaceCastExpr;
-            ref class CXXBindTemporaryExpr;
-            ref class CXXBoolLiteralExpr;
-            ref class CXXConstCastExpr;
-            ref class CXXConstructExpr;
-            ref class CXXDefaultArgExpr;
-            ref class CXXDefaultInitExpr;
-            ref class CXXDeleteExpr;
-            ref class CXXDependentScopeMemberExpr;
-            ref class CXXDynamicCastExpr;
-            ref class CXXFoldExpr;
-            ref class CXXFunctionalCastExpr;
-            ref class CXXInheritedCtorInitExpr;
-            ref class CXXMemberCallExpr;
-            ref class CXXNamedCastExpr;
-            ref class CXXNewExpr;
-            ref class CXXNoexceptExpr;
-            ref class CXXNullPtrLiteralExpr;
-            ref class CXXOperatorCallExpr;
-            ref class CXXParenListInitExpr;
-            ref class CXXPseudoDestructorExpr;
-            ref class CXXReinterpretCastExpr;
-            ref class CXXRewrittenBinaryOperator;
-            ref class CXXScalarValueInitExpr;
-            ref class CXXStaticCastExpr;
-            ref class CXXStdInitializerListExpr;
-            ref class CXXTemporaryObjectExpr;
-            ref class CXXThisExpr;
-            ref class CXXThrowExpr;
-            ref class CXXTypeidExpr;
-            ref class CXXUnresolvedConstructExpr;
-            ref class CXXUuidofExpr;
-            ref class CallExpr;
-            ref class CastExpr;
-            ref class CharacterLiteral;
-            ref class ChooseExpr;
-            ref class CoawaitExpr;
-            ref class CompoundAssignOperator;
-            ref class CompoundLiteralExpr;
-            ref class CompoundStmt;
-            ref class ConditionalOperator;
-            ref class ConstantExpr;
-            ref class ConvertVectorExpr;
-            ref class CoroutineSuspendExpr;
-            ref class CoyieldExpr;
-            ref class DeclRefExpr;
-            ref class Declaration;
-            ref class DependentCoawaitExpr;
-            ref class DependentScopeDeclRefExpr;
-            ref class DesignatedInitExpr;
-            ref class DesignatedInitUpdateExpr;
-            ref class ExplicitCastExpr;
-            ref class Expr;
-            ref class ExprWithCleanups;
-            ref class ExpressionTraitExpr;
-            ref class ExtVectorElementExpr;
-            ref class Field;
-            ref class FixedPointLiteral;
-            ref class FloatingLiteral;
-            ref class FullExpr;
-            ref class Function;
-            ref class FunctionParmPackExpr;
-            ref class FunctionTemplate;
-            ref class GNUNullExpr;
-            ref class GenericSelectionExpr;
-            ref class ImaginaryLiteral;
-            ref class ImplicitCastExpr;
-            ref class ImplicitValueInitExpr;
-            ref class InitListExpr;
-            ref class IntegerLiteral;
-            ref class LambdaExpr;
-            ref class MSPropertyRefExpr;
-            ref class MSPropertySubscriptExpr;
-            ref class MaterializeTemporaryExpr;
-            ref class MatrixSubscriptExpr;
-            ref class MemberExpr;
-            ref class Method;
-            ref class NoInitExpr;
-            ref class OffsetOfExpr;
-            ref class OpaqueValueExpr;
-            ref class OverloadExpr;
-            ref class PackExpansionExpr;
-            ref class ParenExpr;
-            ref class ParenListExpr;
-            ref class PredefinedExpr;
-            ref class PseudoObjectExpr;
-            ref class QualifiedType;
-            ref class RecoveryExpr;
-            ref class SYCLUniqueStableNameExpr;
-            ref class ShuffleVectorExpr;
-            ref class SizeOfPackExpr;
-            ref class SourceLocExpr;
-            ref class Stmt;
-            ref class StmtExpr;
-            ref class StringLiteral;
-            ref class SubstNonTypeTemplateParmExpr;
-            ref class SubstNonTypeTemplateParmPackExpr;
-            ref class TemplateArgument;
-            ref class TypeTraitExpr;
-            ref class TypoExpr;
-            ref class UnaryExprOrTypeTraitExpr;
-            ref class UnaryOperator;
-            ref class UnresolvedLookupExpr;
-            ref class UnresolvedMemberExpr;
-            ref class UserDefinedLiteral;
-            ref class VAArgExpr;
-        }
+        enum class BinaryOperatorKind;
+        enum class CXXNewInitializationStyle;
+        enum class CastKind;
+        enum class CharacterLiteralKind;
+        enum class ConstantResultStorageKind;
+        enum class ExprDependence : unsigned char;
+        enum class FloatSemantics;
+        enum class NonOdrUseReason;
+        enum class ObjCBridgeCastKind;
+        enum class OverloadedOperatorKind;
+        enum class PredefinedIdentKind;
+        enum class ReflectionKind;
+        enum class SourceLocIdentKind;
+        enum class UnaryExprOrTypeTrait;
+        enum class UnaryOperatorKind;
+        ref class AbstractConditionalOperator;
+        ref class AddrLabelExpr;
+        ref class ArrayInitIndexExpr;
+        ref class ArrayInitLoopExpr;
+        ref class ArraySectionExpr;
+        ref class ArraySubscriptExpr;
+        ref class ArrayTypeTraitExpr;
+        ref class AsTypeExpr;
+        ref class AtomicExpr;
+        ref class BinaryConditionalOperator;
+        ref class BinaryOperator;
+        ref class BlockExpr;
+        ref class BuiltinBitCastExpr;
+        ref class CStyleCastExpr;
+        ref class CUDAKernelCallExpr;
+        ref class CXXAddrspaceCastExpr;
+        ref class CXXBindTemporaryExpr;
+        ref class CXXBoolLiteralExpr;
+        ref class CXXConstCastExpr;
+        ref class CXXConstructExpr;
+        ref class CXXDefaultArgExpr;
+        ref class CXXDefaultInitExpr;
+        ref class CXXDeleteExpr;
+        ref class CXXDependentScopeMemberExpr;
+        ref class CXXDynamicCastExpr;
+        ref class CXXExpansionSelectExpr;
+        ref class CXXFoldExpr;
+        ref class CXXFunctionalCastExpr;
+        ref class CXXInheritedCtorInitExpr;
+        ref class CXXMemberCallExpr;
+        ref class CXXNamedCastExpr;
+        ref class CXXNewExpr;
+        ref class CXXNoexceptExpr;
+        ref class CXXNullPtrLiteralExpr;
+        ref class CXXOperatorCallExpr;
+        ref class CXXParenListInitExpr;
+        ref class CXXPseudoDestructorExpr;
+        ref class CXXReflectExpr;
+        ref class CXXReinterpretCastExpr;
+        ref class CXXRewrittenBinaryOperator;
+        ref class CXXScalarValueInitExpr;
+        ref class CXXStaticCastExpr;
+        ref class CXXStdInitializerListExpr;
+        ref class CXXTemporaryObjectExpr;
+        ref class CXXThisExpr;
+        ref class CXXThrowExpr;
+        ref class CXXTypeidExpr;
+        ref class CXXUnresolvedConstructExpr;
+        ref class CXXUuidofExpr;
+        ref class CallExpr;
+        ref class CastExpr;
+        ref class CharacterLiteral;
+        ref class ChooseExpr;
+        ref class CoawaitExpr;
+        ref class CompoundAssignOperator;
+        ref class CompoundLiteralExpr;
+        ref class CompoundStmt;
+        ref class ConditionalOperator;
+        ref class ConstantExpr;
+        ref class ConvertVectorExpr;
+        ref class CoroutineSuspendExpr;
+        ref class CoyieldExpr;
+        ref class DeclRefExpr;
+        ref class Declaration;
+        ref class DependentCoawaitExpr;
+        ref class DependentScopeDeclRefExpr;
+        ref class DependentTemplateIdExpr;
+        ref class DesignatedInitExpr;
+        ref class DesignatedInitUpdateExpr;
+        ref class EmbedExpr;
+        ref class ExplicitCastExpr;
+        ref class Expr;
+        ref class ExprWithCleanups;
+        ref class ExpressionTraitExpr;
+        ref class ExtVectorElementExpr;
+        ref class Field;
+        ref class FixedPointLiteral;
+        ref class FloatingLiteral;
+        ref class FullExpr;
+        ref class Function;
+        ref class FunctionParmPackExpr;
+        ref class GNUNullExpr;
+        ref class GenericSelectionExpr;
+        ref class HLSLOutArgExpr;
+        ref class ImaginaryLiteral;
+        ref class ImplicitCastExpr;
+        ref class ImplicitValueInitExpr;
+        ref class InitListExpr;
+        ref class IntegerLiteral;
+        ref class LambdaExpr;
+        ref class MSPropertyRefExpr;
+        ref class MSPropertySubscriptExpr;
+        ref class MaterializeTemporaryExpr;
+        ref class MatrixElementExpr;
+        ref class MatrixSingleSubscriptExpr;
+        ref class MatrixSubscriptExpr;
+        ref class MemberExpr;
+        ref class Method;
+        ref class NoInitExpr;
+        ref class OffsetOfExpr;
+        ref class OpaqueValueExpr;
+        ref class OpenACCAsteriskSizeExpr;
+        ref class OverloadExpr;
+        ref class PackExpansionExpr;
+        ref class PackIndexingExpr;
+        ref class ParenExpr;
+        ref class ParenListExpr;
+        ref class PredefinedExpr;
+        ref class PseudoObjectExpr;
+        ref class QualifiedType;
+        ref class RecoveryExpr;
+        ref class SYCLUniqueStableNameExpr;
+        ref class ShuffleVectorExpr;
+        ref class SizeOfPackExpr;
+        ref class SourceLocExpr;
+        ref class Stmt;
+        ref class StmtExpr;
+        ref class StringLiteral;
+        ref class SubstNonTypeTemplateParmExpr;
+        ref class SubstNonTypeTemplateParmPackExpr;
+        ref class TemplateArgument;
+        ref class TypeTraitExpr;
+        ref class UnaryExprOrTypeTraitExpr;
+        ref class UnaryOperator;
+        ref class UnresolvedLookupExpr;
+        ref class UnresolvedMemberExpr;
+        ref class UserDefinedLiteral;
+        ref class VAArgExpr;
     }
 }
 
-namespace CppSharp
+namespace CppSharp::Parser::AST
 {
-    namespace Parser
+    public enum class ExprDependence : unsigned char
     {
-        namespace AST
+        UnexpandedPack = 1,
+        Instantiation = 2,
+        Type = 4,
+        Value = 8,
+        Error = 16,
+        None = 0,
+        All = 31,
+        TypeValue = 12,
+        TypeInstantiation = 6,
+        ValueInstantiation = 10,
+        TypeValueInstantiation = 14,
+        ErrorDependent = 26,
+        LLVM_BITMASK_LARGEST_ENUMERATOR = 16
+    };
+
+    public enum class BinaryOperatorKind
+    {
+        PtrMemD = 0,
+        PtrMemI = 1,
+        Mul = 2,
+        Div = 3,
+        Rem = 4,
+        Add = 5,
+        Sub = 6,
+        Shl = 7,
+        Shr = 8,
+        Cmp = 9,
+        LT = 10,
+        GT = 11,
+        LE = 12,
+        GE = 13,
+        EQ = 14,
+        NE = 15,
+        And = 16,
+        Xor = 17,
+        Or = 18,
+        LAnd = 19,
+        LOr = 20,
+        Assign = 21,
+        MulAssign = 22,
+        DivAssign = 23,
+        RemAssign = 24,
+        AddAssign = 25,
+        SubAssign = 26,
+        ShlAssign = 27,
+        ShrAssign = 28,
+        AndAssign = 29,
+        XorAssign = 30,
+        OrAssign = 31,
+        Comma = 32
+    };
+
+    /// <summary>CastKind - The kind of operation required for a conversion.</summary>
+    public enum class CastKind
+    {
+        /// <summary>
+        /// <para><para>CK_Dependent - A conversion which cannot yet be analyzed because</para></para>
+        /// <para><para>either the expression or target type is dependent.  These are</para></para>
+        /// <para><para>created only for explicit casts; dependent ASTs aren't required</para></para>
+        /// <para><para>to even approximately type-check.</para></para>
+        /// <para><para>(T*) malloc(sizeof(T))</para></para>
+        /// <para><para>reinterpret_cast_t&gt;(A&gt;::alloc());</para></para>
+        /// </summary>
+        Dependent = 0,
+        /// <summary>
+        /// <para><para>CK_BitCast - A conversion which causes a bit pattern of one type</para></para>
+        /// <para><para>to be reinterpreted as a bit pattern of another type.  Generally</para></para>
+        /// <para><para>the operands must have equivalent size and unrelated types.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>The pointer conversion char* -&gt;int* is a bitcast.  A conversion</para></para>
+        /// <para><para>from any pointer type to a C pointer type is a bitcast unless</para></para>
+        /// <para><para>it's actually BaseToDerived or DerivedToBase.  A conversion to a</para></para>
+        /// <para><para>block pointer or ObjC pointer type is a bitcast only if the</para></para>
+        /// <para><para>operand has the same type kind; otherwise, it's one of the</para></para>
+        /// <para><para>specialized casts below.</para></para>
+        /// <para><para>Vector coercions are bitcasts.</para></para>
+        /// </remarks>
+        BitCast = 1,
+        /// <summary>
+        /// <para><para>CK_LValueBitCast - A conversion which reinterprets the address of</para></para>
+        /// <para><para>an l-value as an l-value of a different kind.  Used for</para></para>
+        /// <para><para>reinterpret_casts of l-value expressions to reference types.</para></para>
+        /// <para><para>bool b; reinterpret_cast&amp;&gt;(b) = 'a';</para></para>
+        /// </summary>
+        LValueBitCast = 2,
+        /// <summary>
+        /// <para><para>CK_LValueToRValueBitCast - A conversion that causes us to reinterpret the</para></para>
+        /// <para><para>object representation of an lvalue as an rvalue. Created by</para></para>
+        /// <para><para>__builtin_bit_cast.</para></para>
+        /// </summary>
+        LValueToRValueBitCast = 3,
+        /// <summary>
+        /// <para><para>CK_LValueToRValue - A conversion which causes the extraction of</para></para>
+        /// <para><para>an r-value from the operand gl-value.  The result of an r-value</para></para>
+        /// <para><para>conversion is always unqualified.</para></para>
+        /// </summary>
+        LValueToRValue = 4,
+        /// <summary>
+        /// <para><para>CK_NoOp - A conversion which does not affect the type other than</para></para>
+        /// <para><para>(possibly) adding qualifiers or removing noexcept.</para></para>
+        /// <para><para>int    -&gt;int</para></para>
+        /// <para><para>char** -&gt;const char * const *</para></para>
+        /// <para><para>int[1] -&gt;int[]</para></para>
+        /// <para><para>void () noexcept -&gt;void ()</para></para>
+        /// </summary>
+        NoOp = 5,
+        /// <summary>
+        /// <para><para>CK_BaseToDerived - A conversion from a C++ class pointer/reference</para></para>
+        /// <para><para>to a derived class pointer/reference.</para></para>
+        /// <para><para>B *b = static_cast*&gt;(a);</para></para>
+        /// </summary>
+        BaseToDerived = 6,
+        /// <summary>
+        /// <para><para>CK_DerivedToBase - A conversion from a C++ class pointer</para></para>
+        /// <para><para>to a base class pointer.</para></para>
+        /// <para><para>A *a = new B();</para></para>
+        /// </summary>
+        DerivedToBase = 7,
+        /// <summary>
+        /// <para><para>CK_UncheckedDerivedToBase - A conversion from a C++ class</para></para>
+        /// <para><para>pointer/reference to a base class that can assume that the</para></para>
+        /// <para><para>derived pointer is not null.</para></para>
+        /// <para><para>const A &amp;a= B();</para></para>
+        /// <para><para>b-&gt;method_from_a();</para></para>
+        /// </summary>
+        UncheckedDerivedToBase = 8,
+        /// <summary>CK_Dynamic - A C++ dynamic_cast.</summary>
+        Dynamic = 9,
+        /// <summary>
+        /// <para><para>CK_ToUnion - The GCC cast-to-union extension.</para></para>
+        /// <para><para>int   -&gt;union { int x; float y; }</para></para>
+        /// <para><para>float -&gt;union { int x; float y; }</para></para>
+        /// </summary>
+        ToUnion = 10,
+        /// <summary>
+        /// <para><para>CK_ArrayToPointerDecay - Array to pointer decay.</para></para>
+        /// <para><para>int[10] -&gt;int*</para></para>
+        /// <para><para>char[5][6] -&gt;char(*)[6]</para></para>
+        /// </summary>
+        ArrayToPointerDecay = 11,
+        /// <summary>
+        /// <para><para>CK_FunctionToPointerDecay - Function to pointer decay.</para></para>
+        /// <para><para>void(int) -&gt;void(*)(int)</para></para>
+        /// </summary>
+        FunctionToPointerDecay = 12,
+        /// <summary>
+        /// <para><para>CK_NullToPointer - Null pointer constant to pointer, ObjC</para></para>
+        /// <para><para>pointer, block pointer, or std::nullptr_t.</para></para>
+        /// <para><para>(void*) 0</para></para>
+        /// <para><para>void (^block)() = 0;</para></para>
+        /// </summary>
+        NullToPointer = 13,
+        /// <summary>
+        /// <para><para>CK_NullToMemberPointer - Null pointer constant to member pointer.</para></para>
+        /// <para><para>int A::*mptr = 0;</para></para>
+        /// <para><para>int (A::*fptr)(int) = nullptr;</para></para>
+        /// </summary>
+        NullToMemberPointer = 14,
+        /// <summary>
+        /// <para><para>CK_BaseToDerivedMemberPointer - Member pointer in base class to</para></para>
+        /// <para><para>member pointer in derived class.</para></para>
+        /// <para><para>int B::*mptr = &amp;A::member;</para></para>
+        /// </summary>
+        BaseToDerivedMemberPointer = 15,
+        /// <summary>
+        /// <para><para>CK_DerivedToBaseMemberPointer - Member pointer in derived class to</para></para>
+        /// <para><para>member pointer in base class.</para></para>
+        /// <para><para>int A::*mptr = static_castA::*&gt;(&amp;B::member);</para></para>
+        /// </summary>
+        DerivedToBaseMemberPointer = 16,
+        /// <summary>
+        /// <para><para>CK_MemberPointerToBoolean - Member pointer to boolean.  A check</para></para>
+        /// <para><para>against the null member pointer.</para></para>
+        /// </summary>
+        MemberPointerToBoolean = 17,
+        /// <summary>
+        /// <para><para>CK_ReinterpretMemberPointer - Reinterpret a member pointer as a</para></para>
+        /// <para><para>different kind of member pointer.  C++ forbids this from</para></para>
+        /// <para><para>crossing between function and object types, but otherwise does</para></para>
+        /// <para><para>not restrict it.  However, the only operation that is permitted</para></para>
+        /// <para><para>on a &quot;punned&quot;member pointer is casting it back to the original</para></para>
+        /// <para><para>type, which is required to be a lossless operation (although</para></para>
+        /// <para><para>many ABIs do not guarantee this on all possible intermediate types).</para></para>
+        /// </summary>
+        ReinterpretMemberPointer = 18,
+        /// <summary>
+        /// <para><para>CK_UserDefinedConversion - Conversion using a user defined type</para></para>
+        /// <para><para>conversion function.</para></para>
+        /// <para><para>struct A { operator int(); }; int i = int(A());</para></para>
+        /// </summary>
+        UserDefinedConversion = 19,
+        /// <summary>
+        /// <para><para>CK_ConstructorConversion - Conversion by constructor.</para></para>
+        /// <para><para>struct A { A(int); }; A a = A(10);</para></para>
+        /// </summary>
+        ConstructorConversion = 20,
+        /// <summary>
+        /// <para><para>CK_IntegralToPointer - Integral to pointer.  A special kind of</para></para>
+        /// <para><para>reinterpreting conversion.  Applies to normal, ObjC, and block</para></para>
+        /// <para><para>pointers.</para></para>
+        /// <para><para>(char*) 0x1001aab0</para></para>
+        /// <para><para>reinterpret_cast*&gt;(0)</para></para>
+        /// </summary>
+        IntegralToPointer = 21,
+        /// <summary>
+        /// <para><para>CK_PointerToIntegral - Pointer to integral.  A special kind of</para></para>
+        /// <para><para>reinterpreting conversion.  Applies to normal, ObjC, and block</para></para>
+        /// <para><para>pointers.</para></para>
+        /// <para><para>(intptr_t) &quot;help!&quot;</para></para>
+        /// </summary>
+        PointerToIntegral = 22,
+        /// <summary>
+        /// <para><para>CK_PointerToBoolean - Pointer to boolean conversion.  A check</para></para>
+        /// <para><para>against null.  Applies to normal, ObjC, and block pointers.</para></para>
+        /// </summary>
+        PointerToBoolean = 23,
+        /// <summary>
+        /// <para><para>CK_ToVoid - Cast to void, discarding the computed value.</para></para>
+        /// <para><para>(void) malloc(2048)</para></para>
+        /// </summary>
+        ToVoid = 24,
+        /// <summary>CK_MatrixCast - A cast between matrix types of the same dimensions.</summary>
+        MatrixCast = 25,
+        /// <summary>
+        /// <para><para>CK_VectorSplat - A conversion from an arithmetic type to a</para></para>
+        /// <para><para>vector of that element type.  Fills all elements (&quot;splats&quot;) with</para></para>
+        /// <para><para>the source value.</para></para>
+        /// <para><para>__attribute__((ext_vector_type(4))) int v = 5;</para></para>
+        /// </summary>
+        VectorSplat = 26,
+        /// <summary>
+        /// <para><para>CK_IntegralCast - A cast between integral types (other than to</para></para>
+        /// <para><para>boolean).  Variously a bitcast, a truncation, a sign-extension,</para></para>
+        /// <para><para>or a zero-extension.</para></para>
+        /// <para><para>long l = 5;</para></para>
+        /// <para><para>(unsigned) i</para></para>
+        /// </summary>
+        IntegralCast = 27,
+        /// <summary>
+        /// <para><para>CK_IntegralToBoolean - Integral to boolean.  A check against zero.</para></para>
+        /// <para><para>(bool) i</para></para>
+        /// </summary>
+        IntegralToBoolean = 28,
+        /// <summary>
+        /// <para><para>CK_IntegralToFloating - Integral to floating point.</para></para>
+        /// <para><para>float f = i;</para></para>
+        /// </summary>
+        IntegralToFloating = 29,
+        /// <summary>
+        /// <para><para>CK_FloatingToFixedPoint - Floating to fixed point.</para></para>
+        /// <para><para>_Accum a = f;</para></para>
+        /// </summary>
+        FloatingToFixedPoint = 30,
+        /// <summary>
+        /// <para><para>CK_FixedPointToFloating - Fixed point to floating.</para></para>
+        /// <para><para>(float) 2.5k</para></para>
+        /// </summary>
+        FixedPointToFloating = 31,
+        /// <summary>
+        /// <para><para>CK_FixedPointCast - Fixed point to fixed point.</para></para>
+        /// <para><para>(_Accum) 0.5r</para></para>
+        /// </summary>
+        FixedPointCast = 32,
+        /// <summary>
+        /// <para><para>CK_FixedPointToIntegral - Fixed point to integral.</para></para>
+        /// <para><para>(int) 2.0k</para></para>
+        /// </summary>
+        FixedPointToIntegral = 33,
+        /// <summary>
+        /// <para><para>CK_IntegralToFixedPoint - Integral to a fixed point.</para></para>
+        /// <para><para>(_Accum) 2</para></para>
+        /// </summary>
+        IntegralToFixedPoint = 34,
+        /// <summary>
+        /// <para><para>CK_FixedPointToBoolean - Fixed point to boolean.</para></para>
+        /// <para><para>(bool) 0.5r</para></para>
+        /// </summary>
+        FixedPointToBoolean = 35,
+        /// <summary>
+        /// <para><para>CK_FloatingToIntegral - Floating point to integral.  Rounds</para></para>
+        /// <para><para>towards zero, discarding any fractional component.</para></para>
+        /// <para><para>(int) f</para></para>
+        /// </summary>
+        FloatingToIntegral = 36,
+        /// <summary>
+        /// <para><para>CK_FloatingToBoolean - Floating point to boolean.</para></para>
+        /// <para><para>(bool) f</para></para>
+        /// </summary>
+        FloatingToBoolean = 37,
+        /// <summary>
+        /// <para><para>CK_FloatingToBoolean - Floating point to boolean.</para></para>
+        /// <para><para>(bool) f</para></para>
+        /// </summary>
+        BooleanToSignedIntegral = 38,
+        /// <summary>
+        /// <para><para>CK_FloatingCast - Casting between floating types of different size.</para></para>
+        /// <para><para>(double) f</para></para>
+        /// <para><para>(float) ld</para></para>
+        /// </summary>
+        FloatingCast = 39,
+        /// <summary>
+        /// <para><para>CK_CPointerToObjCPointerCast - Casting a C pointer kind to an</para></para>
+        /// <para><para>Objective-C pointer.</para></para>
+        /// </summary>
+        CPointerToObjCPointerCast = 40,
+        /// <summary>
+        /// <para><para>CK_BlockPointerToObjCPointerCast - Casting a block pointer to an</para></para>
+        /// <para><para>ObjC pointer.</para></para>
+        /// </summary>
+        BlockPointerToObjCPointerCast = 41,
+        /// <summary>
+        /// <para><para>CK_AnyPointerToBlockPointerCast - Casting any non-block pointer</para></para>
+        /// <para><para>to a block pointer.  Block-to-block casts are bitcasts.</para></para>
+        /// </summary>
+        AnyPointerToBlockPointerCast = 42,
+        /// <summary>
+        /// <para><para>Converting between two Objective-C object types, which</para></para>
+        /// <para><para>can occur when performing reference binding to an Objective-C</para></para>
+        /// <para><para>object.</para></para>
+        /// </summary>
+        ObjCObjectLValueCast = 43,
+        /// <summary>
+        /// <para><para>A conversion of a floating point real to a floating point</para></para>
+        /// <para><para>complex of the original type.  Injects the value as the real</para></para>
+        /// <para><para>component with a zero imaginary component.</para></para>
+        /// <para><para>float -&gt;_Complex float</para></para>
+        /// </summary>
+        FloatingRealToComplex = 44,
+        /// <summary>
+        /// <para><para>Converts a floating point complex to floating point real</para></para>
+        /// <para><para>of the source's element type.  Just discards the imaginary</para></para>
+        /// <para><para>component.</para></para>
+        /// <para><para>_Complex long double -&gt;long double</para></para>
+        /// </summary>
+        FloatingComplexToReal = 45,
+        /// <summary>
+        /// <para><para>Converts a floating point complex to bool by comparing</para></para>
+        /// <para><para>against 0+0i.</para></para>
+        /// </summary>
+        FloatingComplexToBoolean = 46,
+        /// <summary>
+        /// <para><para>Converts between different floating point complex types.</para></para>
+        /// <para><para>_Complex float -&gt;_Complex double</para></para>
+        /// </summary>
+        FloatingComplexCast = 47,
+        /// <summary>
+        /// <para><para>Converts from a floating complex to an integral complex.</para></para>
+        /// <para><para>_Complex float -&gt;_Complex int</para></para>
+        /// </summary>
+        FloatingComplexToIntegralComplex = 48,
+        /// <summary>
+        /// <para><para>Converts from an integral real to an integral complex</para></para>
+        /// <para><para>whose element type matches the source.  Injects the value as</para></para>
+        /// <para><para>the real component with a zero imaginary component.</para></para>
+        /// <para><para>long -&gt;_Complex long</para></para>
+        /// </summary>
+        IntegralRealToComplex = 49,
+        /// <summary>
+        /// <para><para>Converts an integral complex to an integral real of the</para></para>
+        /// <para><para>source's element type by discarding the imaginary component.</para></para>
+        /// <para><para>_Complex short -&gt;short</para></para>
+        /// </summary>
+        IntegralComplexToReal = 50,
+        /// <summary>
+        /// <para><para>Converts an integral complex to bool by comparing against</para></para>
+        /// <para><para>0+0i.</para></para>
+        /// </summary>
+        IntegralComplexToBoolean = 51,
+        /// <summary>
+        /// <para><para>Converts between different integral complex types.</para></para>
+        /// <para><para>_Complex char -&gt;_Complex long long</para></para>
+        /// <para><para>_Complex unsigned int -&gt;_Complex signed int</para></para>
+        /// </summary>
+        IntegralComplexCast = 52,
+        /// <summary>
+        /// <para><para>Converts from an integral complex to a floating complex.</para></para>
+        /// <para><para>_Complex unsigned -&gt;_Complex float</para></para>
+        /// </summary>
+        IntegralComplexToFloatingComplex = 53,
+        /// <summary>
+        /// <para><para>[ARC] Produces a retainable object pointer so that it may</para></para>
+        /// <para><para>be consumed, e.g. by being passed to a consuming parameter.</para></para>
+        /// <para><para>Calls objc_retain.</para></para>
+        /// </summary>
+        ARCProduceObject = 54,
+        /// <summary>
+        /// <para><para>[ARC] Consumes a retainable object pointer that has just</para></para>
+        /// <para><para>been produced, e.g. as the return value of a retaining call.</para></para>
+        /// <para><para>Enters a cleanup to call objc_release at some indefinite time.</para></para>
+        /// </summary>
+        ARCConsumeObject = 55,
+        /// <summary>
+        /// <para><para>[ARC] Reclaim a retainable object pointer object that may</para></para>
+        /// <para><para>have been produced and autoreleased as part of a function return</para></para>
+        /// <para><para>sequence.</para></para>
+        /// </summary>
+        ARCReclaimReturnedObject = 56,
+        /// <summary>
+        /// <para><para>[ARC] Causes a value of block type to be copied to the</para></para>
+        /// <para><para>heap, if it is not already there.  A number of other operations</para></para>
+        /// <para><para>in ARC cause blocks to be copied; this is for cases where that</para></para>
+        /// <para><para>would not otherwise be guaranteed, such as when casting to a</para></para>
+        /// <para><para>non-block pointer type.</para></para>
+        /// </summary>
+        ARCExtendBlockObject = 57,
+        /// <summary>Converts from _Atomic(T) to T.</summary>
+        AtomicToNonAtomic = 58,
+        /// <summary>Converts from T to _Atomic(T).</summary>
+        NonAtomicToAtomic = 59,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        CopyAndAutoreleaseBlockObject = 60,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        BuiltinFnToFnPtr = 61,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        ZeroToOCLOpaqueType = 62,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        AddressSpaceConversion = 63,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        IntToOCLSampler = 64,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        HLSLVectorTruncation = 65,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        HLSLMatrixTruncation = 66,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        HLSLArrayRValue = 67,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        HLSLElementwiseCast = 68,
+        /// <summary>
+        /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+        /// <para><para>autoreleased.</para></para>
+        /// </summary>
+        /// <remarks>
+        /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+        /// <para><para>lambda expression to a block pointer.</para></para>
+        /// </remarks>
+        HLSLAggregateSplatCast = 69
+    };
+
+    public enum class UnaryOperatorKind
+    {
+        PostInc = 0,
+        PostDec = 1,
+        PreInc = 2,
+        PreDec = 3,
+        AddrOf = 4,
+        Deref = 5,
+        Plus = 6,
+        Minus = 7,
+        Not = 8,
+        LNot = 9,
+        Real = 10,
+        Imag = 11,
+        Extension = 12,
+        Coawait = 13
+    };
+
+    /// <summary>The kind of bridging performed by the Objective-C bridge cast.</summary>
+    public enum class ObjCBridgeCastKind
+    {
+        /// <summary>
+        /// <para><para>Bridging via __bridge, which does nothing but reinterpret</para></para>
+        /// <para><para>the bits.</para></para>
+        /// </summary>
+        Bridge = 0,
+        /// <summary>
+        /// <para><para>Bridging via __bridge_transfer, which transfers ownership of an</para></para>
+        /// <para><para>Objective-C pointer into ARC.</para></para>
+        /// </summary>
+        BridgeTransfer = 1,
+        /// <summary>
+        /// <para><para>Bridging via __bridge_retain, which makes an ARC object available</para></para>
+        /// <para><para>as a +1 C pointer.</para></para>
+        /// </summary>
+        BridgeRetained = 2
+    };
+
+    /// <summary>
+    /// <para><para>Enumeration specifying the different kinds of C++ overloaded</para></para>
+    /// <para><para>operators.</para></para>
+    /// </summary>
+    public enum class OverloadedOperatorKind
+    {
+        /// <summary>Not an overloaded operator</summary>
+        None = 0,
+        /// <summary>Not an overloaded operator</summary>
+        New = 1,
+        /// <summary>Not an overloaded operator</summary>
+        Delete = 2,
+        /// <summary>Not an overloaded operator</summary>
+        ArrayNew = 3,
+        /// <summary>Not an overloaded operator</summary>
+        ArrayDelete = 4,
+        /// <summary>Not an overloaded operator</summary>
+        Plus = 5,
+        /// <summary>Not an overloaded operator</summary>
+        Minus = 6,
+        /// <summary>Not an overloaded operator</summary>
+        Star = 7,
+        /// <summary>Not an overloaded operator</summary>
+        Slash = 8,
+        /// <summary>Not an overloaded operator</summary>
+        Percent = 9,
+        /// <summary>Not an overloaded operator</summary>
+        Caret = 10,
+        /// <summary>Not an overloaded operator</summary>
+        Amp = 11,
+        /// <summary>Not an overloaded operator</summary>
+        Pipe = 12,
+        /// <summary>Not an overloaded operator</summary>
+        Tilde = 13,
+        /// <summary>Not an overloaded operator</summary>
+        Exclaim = 14,
+        /// <summary>Not an overloaded operator</summary>
+        Equal = 15,
+        /// <summary>Not an overloaded operator</summary>
+        Less = 16,
+        /// <summary>Not an overloaded operator</summary>
+        Greater = 17,
+        /// <summary>Not an overloaded operator</summary>
+        PlusEqual = 18,
+        /// <summary>Not an overloaded operator</summary>
+        MinusEqual = 19,
+        /// <summary>Not an overloaded operator</summary>
+        StarEqual = 20,
+        /// <summary>Not an overloaded operator</summary>
+        SlashEqual = 21,
+        /// <summary>Not an overloaded operator</summary>
+        PercentEqual = 22,
+        /// <summary>Not an overloaded operator</summary>
+        CaretEqual = 23,
+        /// <summary>Not an overloaded operator</summary>
+        AmpEqual = 24,
+        /// <summary>Not an overloaded operator</summary>
+        PipeEqual = 25,
+        /// <summary>Not an overloaded operator</summary>
+        LessLess = 26,
+        /// <summary>Not an overloaded operator</summary>
+        GreaterGreater = 27,
+        /// <summary>Not an overloaded operator</summary>
+        LessLessEqual = 28,
+        /// <summary>Not an overloaded operator</summary>
+        GreaterGreaterEqual = 29,
+        /// <summary>Not an overloaded operator</summary>
+        EqualEqual = 30,
+        /// <summary>Not an overloaded operator</summary>
+        ExclaimEqual = 31,
+        /// <summary>Not an overloaded operator</summary>
+        LessEqual = 32,
+        /// <summary>Not an overloaded operator</summary>
+        GreaterEqual = 33,
+        /// <summary>Not an overloaded operator</summary>
+        Spaceship = 34,
+        /// <summary>Not an overloaded operator</summary>
+        AmpAmp = 35,
+        /// <summary>Not an overloaded operator</summary>
+        PipePipe = 36,
+        /// <summary>Not an overloaded operator</summary>
+        PlusPlus = 37,
+        /// <summary>Not an overloaded operator</summary>
+        MinusMinus = 38,
+        /// <summary>Not an overloaded operator</summary>
+        Comma = 39,
+        /// <summary>Not an overloaded operator</summary>
+        ArrowStar = 40,
+        /// <summary>Not an overloaded operator</summary>
+        Arrow = 41,
+        /// <summary>Not an overloaded operator</summary>
+        Call = 42,
+        /// <summary>Not an overloaded operator</summary>
+        Subscript = 43,
+        /// <summary>Not an overloaded operator</summary>
+        Conditional = 44,
+        /// <summary>Not an overloaded operator</summary>
+        Coawait = 45
+    };
+
+    /// <summary>Names for the &quot;expression or type&quot;traits.</summary>
+    public enum class UnaryExprOrTypeTrait
+    {
+        SizeOf = 0,
+        DataSizeOf = 1,
+        CountOf = 2,
+        PreferredAlignOf = 3,
+        PtrAuthTypeDiscriminator = 4,
+        VecStep = 5,
+        OpenMPRequiredSimdAlign = 6,
+        VectorElements = 7,
+        AlignOf = 8,
+        Last = 8
+    };
+
+    /// <summary>The reason why a DeclRefExpr does not constitute an odr-use.</summary>
+    public enum class NonOdrUseReason
+    {
+        /// <summary>This is an odr-use.</summary>
+        None = 0,
+        /// <summary>This name appears in an unevaluated operand.</summary>
+        Unevaluated = 1,
+        /// <summary>
+        /// <para><para>This name appears as a potential result of an lvalue-to-rvalue</para></para>
+        /// <para><para>conversion that is a constant expression.</para></para>
+        /// </summary>
+        Constant = 2,
+        /// <summary>
+        /// <para><para>This name appears as a potential result of a discarded value</para></para>
+        /// <para><para>expression.</para></para>
+        /// </summary>
+        Discarded = 3
+    };
+
+    /// <remarks>Group: Floating Point Semantics.</remarks>
+    public enum class FloatSemantics
+    {
+        IEEEhalf = 0,
+        BFloat = 1,
+        IEEEsingle = 2,
+        IEEEdouble = 3,
+        IEEEquad = 4,
+        X87DoubleExtended = 5,
+        PPCDoubleDouble = 6,
+        PPCDoubleDoubleLegacy = 7,
+        Float8E5M2 = 8,
+        Float8E5M2FNUZ = 9,
+        Float8E4M3 = 10,
+        Float8E4M3FN = 11,
+        Float8E4M3FNUZ = 12,
+        Float8E4M3B11FNUZ = 13,
+        Float8E3M4 = 14,
+        FloatTF32 = 15,
+        Float8E8M0FNU = 16,
+        Float6E3M2FN = 17,
+        Float6E2M3FN = 18,
+        Float4E2M1FN = 19,
+        Float8E5M3FNU = 20,
+        MaxSemantics = 20
+    };
+
+    /// <summary>Describes the kind of result that can be tail-allocated.</summary>
+    public enum class ConstantResultStorageKind
+    {
+        None = 0,
+        Int64 = 1,
+        APValue = 2
+    };
+
+    public enum class CharacterLiteralKind
+    {
+        Ascii = 0,
+        Wide = 1,
+        UTF8 = 2,
+        UTF16 = 3,
+        UTF32 = 4
+    };
+
+    public enum class PredefinedIdentKind
+    {
+        Func = 0,
+        Function = 1,
+        LFunction = 2,
+        FuncDName = 3,
+        FuncSig = 4,
+        LFuncSig = 5,
+        PrettyFunction = 6,
+        /// <summary>
+        /// <para><para>The same as PrettyFunction, except that the</para></para>
+        /// <para><para>'virtual' keyword is omitted for virtual member functions.</para></para>
+        /// </summary>
+        PrettyFunctionNoVirtual = 7
+    };
+
+    public enum class SourceLocIdentKind
+    {
+        Function = 0,
+        FuncSig = 1,
+        File = 2,
+        FileName = 3,
+        Line = 4,
+        Column = 5,
+        SourceLocStruct = 6
+    };
+
+    public enum class CXXNewInitializationStyle
+    {
+        /// <summary>New-expression has no initializer as written.</summary>
+        None = 0,
+        /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
+        Parens = 1,
+        /// <summary>New-expression has a C++11 list-initializer.</summary>
+        Braces = 2
+    };
+
+    public enum class ReflectionKind
+    {
+        Null = 0,
+        Type = 1
+    };
+
+    public ref class Expr : CppSharp::Parser::AST::ValueStmt
+    {
+    public:
+
+        enum class LValueClassification
         {
-            public enum class ExprDependence : unsigned char
-            {
-                UnexpandedPack = 1,
-                Instantiation = 2,
-                Type = 4,
-                Value = 8,
-                Error = 16,
-                None = 0,
-                All = 31,
-                TypeValue = 12,
-                TypeInstantiation = 6,
-                ValueInstantiation = 10,
-                TypeValueInstantiation = 14,
-                ErrorDependent = 26,
-                LLVM_BITMASK_LARGEST_ENUMERATOR = 16
-            };
+            Valid = 0,
+            NotObjectType = 1,
+            IncompleteVoidType = 2,
+            DuplicateVectorComponents = 3,
+            DuplicateMatrixComponents = 4,
+            InvalidExpression = 5,
+            InvalidMessageExpression = 6,
+            MemberFunction = 7,
+            SubObjCPropertySetting = 8,
+            ClassTemporary = 9,
+            ArrayTemporary = 10
+        };
 
-            /// <summary>&gt;CastKind - The kind of operation required for a conversion.&gt;</summary>
-            public enum class CastKind
-            {
-                Dependent = 0,
-                BitCast = 1,
-                LValueBitCast = 2,
-                LValueToRValueBitCast = 3,
-                LValueToRValue = 4,
-                NoOp = 5,
-                BaseToDerived = 6,
-                DerivedToBase = 7,
-                UncheckedDerivedToBase = 8,
-                Dynamic = 9,
-                ToUnion = 10,
-                ArrayToPointerDecay = 11,
-                FunctionToPointerDecay = 12,
-                NullToPointer = 13,
-                NullToMemberPointer = 14,
-                BaseToDerivedMemberPointer = 15,
-                DerivedToBaseMemberPointer = 16,
-                MemberPointerToBoolean = 17,
-                ReinterpretMemberPointer = 18,
-                UserDefinedConversion = 19,
-                ConstructorConversion = 20,
-                IntegralToPointer = 21,
-                PointerToIntegral = 22,
-                PointerToBoolean = 23,
-                ToVoid = 24,
-                MatrixCast = 25,
-                VectorSplat = 26,
-                IntegralCast = 27,
-                IntegralToBoolean = 28,
-                IntegralToFloating = 29,
-                FloatingToFixedPoint = 30,
-                FixedPointToFloating = 31,
-                FixedPointCast = 32,
-                FixedPointToIntegral = 33,
-                IntegralToFixedPoint = 34,
-                FixedPointToBoolean = 35,
-                FloatingToIntegral = 36,
-                FloatingToBoolean = 37,
-                BooleanToSignedIntegral = 38,
-                FloatingCast = 39,
-                CPointerToObjCPointerCast = 40,
-                BlockPointerToObjCPointerCast = 41,
-                AnyPointerToBlockPointerCast = 42,
-                ObjCObjectLValueCast = 43,
-                FloatingRealToComplex = 44,
-                FloatingComplexToReal = 45,
-                FloatingComplexToBoolean = 46,
-                FloatingComplexCast = 47,
-                FloatingComplexToIntegralComplex = 48,
-                IntegralRealToComplex = 49,
-                IntegralComplexToReal = 50,
-                IntegralComplexToBoolean = 51,
-                IntegralComplexCast = 52,
-                IntegralComplexToFloatingComplex = 53,
-                ARCProduceObject = 54,
-                ARCConsumeObject = 55,
-                ARCReclaimReturnedObject = 56,
-                ARCExtendBlockObject = 57,
-                AtomicToNonAtomic = 58,
-                NonAtomicToAtomic = 59,
-                CopyAndAutoreleaseBlockObject = 60,
-                BuiltinFnToFnPtr = 61,
-                ZeroToOCLOpaqueType = 62,
-                AddressSpaceConversion = 63,
-                IntToOCLSampler = 64
-            };
+        enum class IsModifiableLvalueResult
+        {
+            Valid = 0,
+            NotObjectType = 1,
+            IncompleteVoidType = 2,
+            DuplicateVectorComponents = 3,
+            DuplicateMatrixComponents = 4,
+            InvalidExpression = 5,
+            LValueCast = 6,
+            IncompleteType = 7,
+            ConstQualified = 8,
+            ConstQualifiedField = 9,
+            ConstAddrSpace = 10,
+            ArrayType = 11,
+            NoSetterProperty = 12,
+            MemberFunction = 13,
+            SubObjCPropertySetting = 14,
+            InvalidMessageExpression = 15,
+            ClassTemporary = 16,
+            ArrayTemporary = 17
+        };
 
-            public enum class UnaryOperatorKind
-            {
-                PostInc = 0,
-                PostDec = 1,
-                PreInc = 2,
-                PreDec = 3,
-                AddrOf = 4,
-                Deref = 5,
-                Plus = 6,
-                Minus = 7,
-                Not = 8,
-                LNot = 9,
-                Real = 10,
-                Imag = 11,
-                Extension = 12,
-                Coawait = 13
-            };
-
-            public enum class BinaryOperatorKind
-            {
-                PtrMemD = 0,
-                PtrMemI = 1,
-                Mul = 2,
-                Div = 3,
-                Rem = 4,
-                Add = 5,
-                Sub = 6,
-                Shl = 7,
-                Shr = 8,
-                Cmp = 9,
-                LT = 10,
-                GT = 11,
-                LE = 12,
-                GE = 13,
-                EQ = 14,
-                NE = 15,
-                And = 16,
-                Xor = 17,
-                Or = 18,
-                LAnd = 19,
-                LOr = 20,
-                Assign = 21,
-                MulAssign = 22,
-                DivAssign = 23,
-                RemAssign = 24,
-                AddAssign = 25,
-                SubAssign = 26,
-                ShlAssign = 27,
-                ShrAssign = 28,
-                AndAssign = 29,
-                XorAssign = 30,
-                OrAssign = 31,
-                Comma = 32
-            };
-
-            /// <summary>&gt;The kind of bridging performed by the Objective-C bridge cast.&gt;</summary>
-            public enum class ObjCBridgeCastKind
-            {
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge, which does nothing but reinterpret&gt;</para>
-                /// <para>&gt;the bits.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                Bridge = 0,
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge_transfer, which transfers ownership of an&gt;</para>
-                /// <para>&gt;Objective-C pointer into ARC.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                BridgeTransfer = 1,
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Bridging via __bridge_retain, which makes an ARC object available&gt;</para>
-                /// <para>&gt;as a +1 C pointer.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                BridgeRetained = 2
-            };
-
+        enum class SideEffectsKind
+        {
+            /// <summary>Strictly evaluate the expression.</summary>
+            NoSideEffects = 0,
             /// <summary>
-            /// <para>&gt;</para>
-            /// <para>&gt;Enumeration specifying the different kinds of C++ overloaded&gt;</para>
-            /// <para>&gt;operators.&gt;</para>
-            /// <para>&gt;</para>
+            /// <para><para>Allow UB that we can give a value, but not</para></para>
+            /// <para><para>arbitrary unmodeled side effects.</para></para>
             /// </summary>
-            public enum class OverloadedOperatorKind
-            {
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                None = 0,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                New = 1,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Delete = 2,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                ArrayNew = 3,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                ArrayDelete = 4,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Plus = 5,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Minus = 6,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Star = 7,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Slash = 8,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Percent = 9,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Caret = 10,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Amp = 11,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Pipe = 12,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Tilde = 13,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Exclaim = 14,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Equal = 15,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Less = 16,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Greater = 17,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                PlusEqual = 18,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                MinusEqual = 19,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                StarEqual = 20,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                SlashEqual = 21,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                PercentEqual = 22,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                CaretEqual = 23,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                AmpEqual = 24,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                PipeEqual = 25,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                LessLess = 26,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                GreaterGreater = 27,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                LessLessEqual = 28,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                GreaterGreaterEqual = 29,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                EqualEqual = 30,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                ExclaimEqual = 31,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                LessEqual = 32,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                GreaterEqual = 33,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Spaceship = 34,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                AmpAmp = 35,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                PipePipe = 36,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                PlusPlus = 37,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                MinusMinus = 38,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Comma = 39,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                ArrowStar = 40,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Arrow = 41,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Call = 42,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Subscript = 43,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Conditional = 44,
-                /// <summary>&gt;Not an overloaded operator&gt;</summary>
-                Coawait = 45
-            };
-
-            /// <summary>&gt;Names for the&quot;expression or type&quot;traits.&gt;</summary>
-            public enum class UnaryExprOrTypeTrait
-            {
-                SizeOf = 0,
-                AlignOf = 1,
-                PreferredAlignOf = 2,
-                VecStep = 3,
-                OpenMPRequiredSimdAlign = 4,
-                Last = 4
-            };
-
-            /// <summary>&gt;The reason why a DeclRefExpr does not constitute an odr-use.&gt;</summary>
-            public enum class NonOdrUseReason
-            {
-                /// <summary>&gt;This is an odr-use.&gt;</summary>
-                None = 0,
-                /// <summary>&gt;This name appears in an unevaluated operand.&gt;</summary>
-                Unevaluated = 1,
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;This name appears as a potential result of an lvalue-to-rvalue&gt;</para>
-                /// <para>&gt;conversion that is a constant expression.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                Constant = 2,
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;This name appears as a potential result of a discarded value&gt;</para>
-                /// <para>&gt;expression.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                Discarded = 3
-            };
-
-            /// <summary>&gt;@{&gt;</summary>
-            public enum class FloatSemantics
-            {
-                IEEEhalf = 0,
-                BFloat = 1,
-                IEEEsingle = 2,
-                IEEEdouble = 3,
-                IEEEquad = 4,
-                PPCDoubleDouble = 5,
-                Float8E5M2 = 6,
-                Float8E5M2FNUZ = 7,
-                Float8E4M3FN = 8,
-                Float8E4M3FNUZ = 9,
-                Float8E4M3B11FNUZ = 10,
-                FloatTF32 = 11,
-                X87DoubleExtended = 12,
-                MaxSemantics = 12
-            };
-
-            public ref class Expr : CppSharp::Parser::AST::ValueStmt
-            {
-            public:
-
-                enum class LValueClassification
-                {
-                    Valid = 0,
-                    NotObjectType = 1,
-                    IncompleteVoidType = 2,
-                    DuplicateVectorComponents = 3,
-                    InvalidExpression = 4,
-                    InvalidMessageExpression = 5,
-                    MemberFunction = 6,
-                    SubObjCPropertySetting = 7,
-                    ClassTemporary = 8,
-                    ArrayTemporary = 9
-                };
-
-                enum class IsModifiableLvalueResult
-                {
-                    Valid = 0,
-                    NotObjectType = 1,
-                    IncompleteVoidType = 2,
-                    DuplicateVectorComponents = 3,
-                    InvalidExpression = 4,
-                    LValueCast = 5,
-                    IncompleteType = 6,
-                    ConstQualified = 7,
-                    ConstQualifiedField = 8,
-                    ConstAddrSpace = 9,
-                    ArrayType = 10,
-                    NoSetterProperty = 11,
-                    MemberFunction = 12,
-                    SubObjCPropertySetting = 13,
-                    InvalidMessageExpression = 14,
-                    ClassTemporary = 15,
-                    ArrayTemporary = 16
-                };
-
-                enum class SideEffectsKind
-                {
-                    /// <summary>&gt;Strictly evaluate the expression.&gt;</summary>
-                    NoSideEffects = 0,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Allow UB that we can give a value, but not&gt;</para>
-                    /// <para>&gt;arbitrary unmodeled side effects.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    AllowUndefinedBehavior = 1,
-                    /// <summary>&gt;Allow any unmodeled side effect.&gt;</summary>
-                    AllowSideEffects = 2
-                };
-
-                enum class ConstantExprKind
-                {
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;An integer constant expression (an array bound, enumerator, case value,&gt;</para>
-                    /// <para>&gt;bit-field width, or similar) or similar.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    Normal = 0,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;A non-class template argument. Such a value is only used for mangling,&gt;</para>
-                    /// <para>&gt;not for code generation, so can refer to dllimported functions.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    NonClassTemplateArgument = 1,
-                    /// <summary>&gt;A class template argument. Such a value is used for code generation.&gt;</summary>
-                    ClassTemplateArgument = 2,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;An immediate invocation. The destruction of the end result of this&gt;</para>
-                    /// <para>&gt;evaluation is not part of the evaluation, but all other temporaries&gt;</para>
-                    /// <para>&gt;are destroyed.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    ImmediateInvocation = 3
-                };
-
-                /// <summary>
-                /// <para>&gt;</para>
-                /// <para>&gt;Enumeration used to describe the kind of Null pointer constant&gt;</para>
-                /// <para>&gt;returned from&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                enum class NullPointerConstantKind
-                {
-                    /// <summary>&gt;Expression is not a Null pointer constant.&gt;</summary>
-                    NotNull = 0,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Expression is a Null pointer constant built from a zero integer&gt;</para>
-                    /// <para>&gt;expression that is not a simple, possibly parenthesized, zero literal.&gt;</para>
-                    /// <para>&gt;C++ Core Issue 903 will classify these expressions as&quot;not pointers&quot;&gt;</para>
-                    /// <para>&gt;once it is adopted.&gt;</para>
-                    /// <para>&gt;http://www.open-std.org/jtc1/sc22/wg21/docs/cwg_active.html#903&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    ZeroExpression = 1,
-                    /// <summary>&gt;Expression is a Null pointer constant built from a literal zero.&gt;</summary>
-                    ZeroLiteral = 2,
-                    /// <summary>&gt;Expression is a C++11 nullptr.&gt;</summary>
-                    CXX11_nullptr = 3,
-                    /// <summary>&gt;Expression is a GNU-style __null constant.&gt;</summary>
-                    GNUNull = 4
-                };
-
-                /// <summary>&gt;Enumeration used to describe howshould cope with value-dependent expressions.&gt;</summary>
-                enum class NullPointerConstantValueDependence
-                {
-                    /// <summary>&gt;Specifies that the expression should never be value-dependent.&gt;</summary>
-                    NeverValueDependent = 0,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Specifies that a value-dependent expression of integral or&gt;</para>
-                    /// <para>&gt;dependent type should be considered a null pointer constant.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    ValueDependentIsNull = 1,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;Specifies that a value-dependent expression should be considered&gt;</para>
-                    /// <para>&gt;to never be a null pointer constant.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    ValueDependentIsNotNull = 2
-                };
-
-                ref class Classification : ICppInstance
-                {
-                public:
-
-                    /// <summary>&gt;The various classification results. Most of these mean prvalue.&gt;</summary>
-                    enum class Kinds
-                    {
-                        LValue = 0,
-                        XValue = 1,
-                        Function = 2,
-                        Void = 3,
-                        AddressableVoid = 4,
-                        DuplicateVectorComponents = 5,
-                        MemberFunction = 6,
-                        SubObjCPropertySetting = 7,
-                        ClassTemporary = 8,
-                        ArrayTemporary = 9,
-                        ObjCMessageRValue = 10,
-                        PRValue = 11
-                    };
-
-                    /// <summary>&gt;The results of modification testing.&gt;</summary>
-                    enum class ModifiableType
-                    {
-                        Untested = 0,
-                        Modifiable = 1,
-                        RValue = 2,
-                        Function = 3,
-                        LValueCast = 4,
-                        NoSetterProperty = 5,
-                        ConstQualified = 6,
-                        ConstQualifiedField = 7,
-                        ConstAddrSpace = 8,
-                        ArrayType = 9,
-                        IncompleteType = 10
-                    };
-
-                    property class ::CppSharp::CppParser::AST::Expr::Classification* NativePtr;
-                    property ::System::IntPtr __Instance
-                    {
-                        virtual ::System::IntPtr get();
-                        virtual void set(::System::IntPtr instance);
-                    }
-
-                    Classification(class ::CppSharp::CppParser::AST::Expr::Classification* native);
-                    Classification(class ::CppSharp::CppParser::AST::Expr::Classification* native, bool ownNativeInstance);
-                    static Classification^ __CreateInstance(::System::IntPtr native);
-                    static Classification^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                    Classification();
-
-                    Classification(CppSharp::Parser::AST::Expr::Classification^ _0);
-
-                    ~Classification();
-
-                    property CppSharp::Parser::AST::Expr::Classification::Kinds Kind
-                    {
-                        CppSharp::Parser::AST::Expr::Classification::Kinds get();
-                        void set(CppSharp::Parser::AST::Expr::Classification::Kinds);
-                    }
-
-                    property CppSharp::Parser::AST::Expr::Classification::ModifiableType Modifiable
-                    {
-                        CppSharp::Parser::AST::Expr::Classification::ModifiableType get();
-                        void set(CppSharp::Parser::AST::Expr::Classification::ModifiableType);
-                    }
-
-                    property bool IsLValue
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsXValue
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsGLValue
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsPRValue
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsRValue
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsModifiable
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                protected:
-
-                    bool __ownsNativeInstance;
-                };
-
-                Expr(class ::CppSharp::CppParser::AST::Expr* native);
-                Expr(class ::CppSharp::CppParser::AST::Expr* native, bool ownNativeInstance);
-                static Expr^ __CreateInstance(::System::IntPtr native);
-                static Expr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                Expr();
-
-                Expr(CppSharp::Parser::AST::StmtClass klass);
-
-                Expr(CppSharp::Parser::AST::Expr^ _0);
-
-                ~Expr();
-
-                property CppSharp::Parser::AST::ExprDependence Dependence
-                {
-                    CppSharp::Parser::AST::ExprDependence get();
-                    void set(CppSharp::Parser::AST::ExprDependence);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ Type
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property bool IsValueDependent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsTypeDependent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsInstantiationDependent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool ContainsUnexpandedParameterPack
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool ContainsErrors
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsReadIfDiscardedInCPlusPlus11
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsLValue
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsPRValue
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsXValue
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsGLValue
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsOrdinaryOrBitFieldObject
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool RefersToMatrixElement
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasPlaceholderType
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                static operator CppSharp::Parser::AST::Expr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class FullExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                FullExpr(class ::CppSharp::CppParser::AST::FullExpr* native);
-                FullExpr(class ::CppSharp::CppParser::AST::FullExpr* native, bool ownNativeInstance);
-                static FullExpr^ __CreateInstance(::System::IntPtr native);
-                static FullExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                FullExpr();
-
-                FullExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                FullExpr(CppSharp::Parser::AST::FullExpr^ _0);
-
-                ~FullExpr();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                static operator CppSharp::Parser::AST::FullExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class ConstantExpr : CppSharp::Parser::AST::FullExpr
-            {
-            public:
-
-                /// <summary>&gt;Describes the kind of result that can be tail-allocated.&gt;</summary>
-                enum class ResultStorageKind
-                {
-                    None = 0,
-                    Int64 = 1,
-                    APValue = 2
-                };
-
-                ConstantExpr(class ::CppSharp::CppParser::AST::ConstantExpr* native);
-                ConstantExpr(class ::CppSharp::CppParser::AST::ConstantExpr* native, bool ownNativeInstance);
-                static ConstantExpr^ __CreateInstance(::System::IntPtr native);
-                static ConstantExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ConstantExpr();
-
-                ConstantExpr(CppSharp::Parser::AST::ConstantExpr^ _0);
-
-                ~ConstantExpr();
-
-                property CppSharp::Parser::AST::ConstantExpr::ResultStorageKind resultStorageKind
-                {
-                    CppSharp::Parser::AST::ConstantExpr::ResultStorageKind get();
-                    void set(CppSharp::Parser::AST::ConstantExpr::ResultStorageKind);
-                }
-
-                property bool IsImmediateInvocation
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasAPValueResult
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class OpaqueValueExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                OpaqueValueExpr(class ::CppSharp::CppParser::AST::OpaqueValueExpr* native);
-                OpaqueValueExpr(class ::CppSharp::CppParser::AST::OpaqueValueExpr* native, bool ownNativeInstance);
-                static OpaqueValueExpr^ __CreateInstance(::System::IntPtr native);
-                static OpaqueValueExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                OpaqueValueExpr();
-
-                OpaqueValueExpr(CppSharp::Parser::AST::OpaqueValueExpr^ _0);
-
-                ~OpaqueValueExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::Expr^ SourceExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool IsUnique
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class DeclRefExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                DeclRefExpr(class ::CppSharp::CppParser::AST::DeclRefExpr* native);
-                DeclRefExpr(class ::CppSharp::CppParser::AST::DeclRefExpr* native, bool ownNativeInstance);
-                static DeclRefExpr^ __CreateInstance(::System::IntPtr native);
-                static DeclRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                DeclRefExpr();
-
-                DeclRefExpr(CppSharp::Parser::AST::DeclRefExpr^ _0);
-
-                ~DeclRefExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasQualifier
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasTemplateKWAndArgsInfo
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation TemplateKeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasTemplateKeyword
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitTemplateArgs
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumTemplateArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool HadMultipleCandidates
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::NonOdrUseReason IsNonOdrUse
-                {
-                    CppSharp::Parser::AST::NonOdrUseReason get();
-                    void set(CppSharp::Parser::AST::NonOdrUseReason);
-                }
-
-                property bool RefersToEnclosingVariableOrCapture
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsImmediateEscalating
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class IntegerLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                IntegerLiteral(class ::CppSharp::CppParser::AST::IntegerLiteral* native);
-                IntegerLiteral(class ::CppSharp::CppParser::AST::IntegerLiteral* native, bool ownNativeInstance);
-                static IntegerLiteral^ __CreateInstance(::System::IntPtr native);
-                static IntegerLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                IntegerLiteral();
-
-                IntegerLiteral(CppSharp::Parser::AST::IntegerLiteral^ _0);
-
-                ~IntegerLiteral();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned long long Value
-                {
-                    unsigned long long get();
-                    void set(unsigned long long);
-                }
-            };
-
-            public ref class FixedPointLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                FixedPointLiteral(class ::CppSharp::CppParser::AST::FixedPointLiteral* native);
-                FixedPointLiteral(class ::CppSharp::CppParser::AST::FixedPointLiteral* native, bool ownNativeInstance);
-                static FixedPointLiteral^ __CreateInstance(::System::IntPtr native);
-                static FixedPointLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                FixedPointLiteral();
-
-                FixedPointLiteral(CppSharp::Parser::AST::FixedPointLiteral^ _0);
-
-                ~FixedPointLiteral();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int Scale
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned long long Value
-                {
-                    unsigned long long get();
-                    void set(unsigned long long);
-                }
-            };
-
-            public ref class CharacterLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class CharacterKind
-                {
-                    Ascii = 0,
-                    Wide = 1,
-                    UTF8 = 2,
-                    UTF16 = 3,
-                    UTF32 = 4
-                };
-
-                CharacterLiteral(class ::CppSharp::CppParser::AST::CharacterLiteral* native);
-                CharacterLiteral(class ::CppSharp::CppParser::AST::CharacterLiteral* native, bool ownNativeInstance);
-                static CharacterLiteral^ __CreateInstance(::System::IntPtr native);
-                static CharacterLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CharacterLiteral();
-
-                CharacterLiteral(CppSharp::Parser::AST::CharacterLiteral^ _0);
-
-                ~CharacterLiteral();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::CharacterLiteral::CharacterKind Kind
-                {
-                    CppSharp::Parser::AST::CharacterLiteral::CharacterKind get();
-                    void set(CppSharp::Parser::AST::CharacterLiteral::CharacterKind);
-                }
-
-                property unsigned int Value
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class FloatingLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                FloatingLiteral(class ::CppSharp::CppParser::AST::FloatingLiteral* native);
-                FloatingLiteral(class ::CppSharp::CppParser::AST::FloatingLiteral* native, bool ownNativeInstance);
-                static FloatingLiteral^ __CreateInstance(::System::IntPtr native);
-                static FloatingLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                FloatingLiteral();
-
-                FloatingLiteral(CppSharp::Parser::AST::FloatingLiteral^ _0);
-
-                ~FloatingLiteral();
-
-                property CppSharp::Parser::AST::FloatSemantics RawSemantics
-                {
-                    CppSharp::Parser::AST::FloatSemantics get();
-                    void set(CppSharp::Parser::AST::FloatSemantics);
-                }
-
-                property bool Exact
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property double ValueAsApproximateDouble
-                {
-                    double get();
-                    void set(double);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class ImaginaryLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ImaginaryLiteral(class ::CppSharp::CppParser::AST::ImaginaryLiteral* native);
-                ImaginaryLiteral(class ::CppSharp::CppParser::AST::ImaginaryLiteral* native, bool ownNativeInstance);
-                static ImaginaryLiteral^ __CreateInstance(::System::IntPtr native);
-                static ImaginaryLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ImaginaryLiteral();
-
-                ImaginaryLiteral(CppSharp::Parser::AST::ImaginaryLiteral^ _0);
-
-                ~ImaginaryLiteral();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class StringLiteral : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                /// <summary>
-                /// <para>&gt;StringLiteral is followed by several trailing objects. They are in order:&gt;</para>
-                /// <para>&gt;</para>
-                /// <para>&gt;* A single unsigned storing the length in characters of this string. The&gt;</para>
-                /// <para>&gt;length in bytes is this length times the width of a single character.&gt;</para>
-                /// <para>&gt;Always present and stored as a trailing objects because storing it in&gt;</para>
-                /// <para>&gt;StringLiteral would increase the size of StringLiteral by sizeof(void *)&gt;</para>
-                /// <para>&gt;due to alignment requirements. If you add some data to StringLiteral,&gt;</para>
-                /// <para>&gt;consider moving it inside StringLiteral.&gt;</para>
-                /// <para>&gt;* An array of getNumConcatenated() SourceLocation, one for each of the&gt;</para>
-                /// <para>&gt;token this string is made of.&gt;</para>
-                /// <para>&gt;* An array of getByteLength() char used to store the string data.&gt;</para>
-                /// <para>&gt;</para>
-                /// </summary>
-                enum class StringKind
-                {
-                    Ordinary = 0,
-                    Wide = 1,
-                    UTF8 = 2,
-                    UTF16 = 3,
-                    UTF32 = 4,
-                    Unevaluated = 5
-                };
-
-                StringLiteral(class ::CppSharp::CppParser::AST::StringLiteral* native);
-                StringLiteral(class ::CppSharp::CppParser::AST::StringLiteral* native, bool ownNativeInstance);
-                static StringLiteral^ __CreateInstance(::System::IntPtr native);
-                static StringLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                StringLiteral();
-
-                StringLiteral(CppSharp::Parser::AST::StringLiteral^ _0);
-
-                ~StringLiteral();
-
-                property ::System::String^ String
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property ::System::String^ Bytes
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property unsigned int ByteLength
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int Length
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int CharByteWidth
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::AST::StringLiteral::StringKind Kind
-                {
-                    CppSharp::Parser::AST::StringLiteral::StringKind get();
-                    void set(CppSharp::Parser::AST::StringLiteral::StringKind);
-                }
-
-                property bool IsOrdinary
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsWide
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsUTF8
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsUTF16
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsUTF32
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsUnevaluated
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsPascal
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool ContainsNonAscii
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool ContainsNonAsciiOrNull
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumConcatenated
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class PredefinedExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class IdentKind
-                {
-                    Func = 0,
-                    Function = 1,
-                    LFunction = 2,
-                    FuncDName = 3,
-                    FuncSig = 4,
-                    LFuncSig = 5,
-                    PrettyFunction = 6,
-                    /// <summary>
-                    /// <para>&gt;</para>
-                    /// <para>&gt;The same as PrettyFunction, except that the&gt;</para>
-                    /// <para>&gt;'virtual' keyword is omitted for virtual member functions.&gt;</para>
-                    /// <para>&gt;</para>
-                    /// </summary>
-                    PrettyFunctionNoVirtual = 7
-                };
-
-                PredefinedExpr(class ::CppSharp::CppParser::AST::PredefinedExpr* native);
-                PredefinedExpr(class ::CppSharp::CppParser::AST::PredefinedExpr* native, bool ownNativeInstance);
-                static PredefinedExpr^ __CreateInstance(::System::IntPtr native);
-                static PredefinedExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                PredefinedExpr();
-
-                PredefinedExpr(CppSharp::Parser::AST::PredefinedExpr^ _0);
-
-                ~PredefinedExpr();
-
-                property CppSharp::Parser::AST::PredefinedExpr::IdentKind identKind
-                {
-                    CppSharp::Parser::AST::PredefinedExpr::IdentKind get();
-                    void set(CppSharp::Parser::AST::PredefinedExpr::IdentKind);
-                }
-
-                property bool IsTransparent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property ::System::String^ IdentKindName
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-            };
-
-            public ref class SYCLUniqueStableNameExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                SYCLUniqueStableNameExpr(class ::CppSharp::CppParser::AST::SYCLUniqueStableNameExpr* native);
-                SYCLUniqueStableNameExpr(class ::CppSharp::CppParser::AST::SYCLUniqueStableNameExpr* native, bool ownNativeInstance);
-                static SYCLUniqueStableNameExpr^ __CreateInstance(::System::IntPtr native);
-                static SYCLUniqueStableNameExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                SYCLUniqueStableNameExpr();
-
-                SYCLUniqueStableNameExpr(CppSharp::Parser::AST::SYCLUniqueStableNameExpr^ _0);
-
-                ~SYCLUniqueStableNameExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class ParenExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ParenExpr(class ::CppSharp::CppParser::AST::ParenExpr* native);
-                ParenExpr(class ::CppSharp::CppParser::AST::ParenExpr* native, bool ownNativeInstance);
-                static ParenExpr^ __CreateInstance(::System::IntPtr native);
-                static ParenExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ParenExpr();
-
-                ParenExpr(CppSharp::Parser::AST::ParenExpr^ _0);
-
-                ~ParenExpr();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation LParen
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParen
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class UnaryOperator : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                UnaryOperator(class ::CppSharp::CppParser::AST::UnaryOperator* native);
-                UnaryOperator(class ::CppSharp::CppParser::AST::UnaryOperator* native, bool ownNativeInstance);
-                static UnaryOperator^ __CreateInstance(::System::IntPtr native);
-                static UnaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                UnaryOperator();
-
-                UnaryOperator(CppSharp::Parser::AST::UnaryOperator^ _0);
-
-                ~UnaryOperator();
-
-                property CppSharp::Parser::AST::UnaryOperatorKind Opcode
-                {
-                    CppSharp::Parser::AST::UnaryOperatorKind get();
-                    void set(CppSharp::Parser::AST::UnaryOperatorKind);
-                }
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool CanOverflow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsPrefix
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsPostfix
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsIncrementOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsDecrementOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsIncrementDecrementOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArithmeticOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasStoredFPFeatures
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class OffsetOfExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                OffsetOfExpr(class ::CppSharp::CppParser::AST::OffsetOfExpr* native);
-                OffsetOfExpr(class ::CppSharp::CppParser::AST::OffsetOfExpr* native, bool ownNativeInstance);
-                static OffsetOfExpr^ __CreateInstance(::System::IntPtr native);
-                static OffsetOfExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                OffsetOfExpr();
-
-                OffsetOfExpr(CppSharp::Parser::AST::OffsetOfExpr^ _0);
-
-                ~OffsetOfExpr();
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int NumComponents
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int NumExpressions
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class UnaryExprOrTypeTraitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                UnaryExprOrTypeTraitExpr(class ::CppSharp::CppParser::AST::UnaryExprOrTypeTraitExpr* native);
-                UnaryExprOrTypeTraitExpr(class ::CppSharp::CppParser::AST::UnaryExprOrTypeTraitExpr* native, bool ownNativeInstance);
-                static UnaryExprOrTypeTraitExpr^ __CreateInstance(::System::IntPtr native);
-                static UnaryExprOrTypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                UnaryExprOrTypeTraitExpr();
-
-                UnaryExprOrTypeTraitExpr(CppSharp::Parser::AST::UnaryExprOrTypeTraitExpr^ _0);
-
-                ~UnaryExprOrTypeTraitExpr();
-
-                property CppSharp::Parser::AST::UnaryExprOrTypeTrait Kind
-                {
-                    CppSharp::Parser::AST::UnaryExprOrTypeTrait get();
-                    void set(CppSharp::Parser::AST::UnaryExprOrTypeTrait);
-                }
-
-                property bool IsArgumentType
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ ArgumentType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ TypeOfArgument
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class ArraySubscriptExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ArraySubscriptExpr(class ::CppSharp::CppParser::AST::ArraySubscriptExpr* native);
-                ArraySubscriptExpr(class ::CppSharp::CppParser::AST::ArraySubscriptExpr* native, bool ownNativeInstance);
-                static ArraySubscriptExpr^ __CreateInstance(::System::IntPtr native);
-                static ArraySubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ArraySubscriptExpr();
-
-                ArraySubscriptExpr(CppSharp::Parser::AST::ArraySubscriptExpr^ _0);
-
-                ~ArraySubscriptExpr();
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation RBracketLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class MatrixSubscriptExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                MatrixSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSubscriptExpr* native);
-                MatrixSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSubscriptExpr* native, bool ownNativeInstance);
-                static MatrixSubscriptExpr^ __CreateInstance(::System::IntPtr native);
-                static MatrixSubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                MatrixSubscriptExpr();
-
-                MatrixSubscriptExpr(CppSharp::Parser::AST::MatrixSubscriptExpr^ _0);
-
-                ~MatrixSubscriptExpr();
-
-                property bool IsIncomplete
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RowIdx
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ColumnIdx
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RBracketLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CallExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class ADLCallKind : unsigned char
-                {
-                    NotADL = 0,
-                    UsesADL = 1
-                };
-
-                CallExpr(class ::CppSharp::CppParser::AST::CallExpr* native);
-                CallExpr(class ::CppSharp::CppParser::AST::CallExpr* native, bool ownNativeInstance);
-                static CallExpr^ __CreateInstance(::System::IntPtr native);
-                static CallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CallExpr();
-
-                CallExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                CallExpr(CppSharp::Parser::AST::CallExpr^ _0);
-
-                ~CallExpr();
-
-                property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
-                {
-                    ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
-                    void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Callee
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::CallExpr::ADLCallKind aDLCallKind
-                {
-                    CppSharp::Parser::AST::CallExpr::ADLCallKind get();
-                    void set(CppSharp::Parser::AST::CallExpr::ADLCallKind);
-                }
-
-                property bool UsesADL
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasStoredFPFeatures
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int BuiltinCallee
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsCallToStdMove
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int GetargumentsCount
-                {
-                    unsigned int get();
-                }
-
-                CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
-
-                void Addarguments(CppSharp::Parser::AST::Expr^ s);
-
-                void Cleararguments();
-
-                static operator CppSharp::Parser::AST::CallExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class MemberExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                MemberExpr(class ::CppSharp::CppParser::AST::MemberExpr* native);
-                MemberExpr(class ::CppSharp::CppParser::AST::MemberExpr* native, bool ownNativeInstance);
-                static MemberExpr^ __CreateInstance(::System::IntPtr native);
-                static MemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                MemberExpr();
-
-                MemberExpr(CppSharp::Parser::AST::MemberExpr^ _0);
-
-                ~MemberExpr();
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool HasQualifier
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation TemplateKeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasTemplateKeyword
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitTemplateArgs
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumTemplateArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool Arrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation MemberLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsImplicitAccess
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HadMultipleCandidates
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::NonOdrUseReason IsNonOdrUse
-                {
-                    CppSharp::Parser::AST::NonOdrUseReason get();
-                    void set(CppSharp::Parser::AST::NonOdrUseReason);
-                }
-            };
-
-            public ref class CompoundLiteralExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CompoundLiteralExpr(class ::CppSharp::CppParser::AST::CompoundLiteralExpr* native);
-                CompoundLiteralExpr(class ::CppSharp::CppParser::AST::CompoundLiteralExpr* native, bool ownNativeInstance);
-                static CompoundLiteralExpr^ __CreateInstance(::System::IntPtr native);
-                static CompoundLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CompoundLiteralExpr();
-
-                CompoundLiteralExpr(CppSharp::Parser::AST::CompoundLiteralExpr^ _0);
-
-                ~CompoundLiteralExpr();
-
-                property CppSharp::Parser::AST::Expr^ Initializer
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool FileScope
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CastExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CastExpr(class ::CppSharp::CppParser::AST::CastExpr* native);
-                CastExpr(class ::CppSharp::CppParser::AST::CastExpr* native, bool ownNativeInstance);
-                static CastExpr^ __CreateInstance(::System::IntPtr native);
-                static CastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CastExpr();
-
-                CastExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                CastExpr(CppSharp::Parser::AST::CastExpr^ _0);
-
-                ~CastExpr();
-
-                property CppSharp::Parser::AST::CastKind CastKind
-                {
-                    CppSharp::Parser::AST::CastKind get();
-                    void set(CppSharp::Parser::AST::CastKind);
-                }
-
-                property ::System::String^ CastKindName
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Declaration^ ConversionFunction
-                {
-                    CppSharp::Parser::AST::Declaration^ get();
-                    void set(CppSharp::Parser::AST::Declaration^);
-                }
-
-                property bool PathEmpty
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int PathSize
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool HasStoredFPFeatures
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                static operator CppSharp::Parser::AST::CastExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class ImplicitCastExpr : CppSharp::Parser::AST::CastExpr
-            {
-            public:
-
-                enum class OnStack_t
-                {
-                    OnStack = 0
-                };
-
-                ImplicitCastExpr(class ::CppSharp::CppParser::AST::ImplicitCastExpr* native);
-                ImplicitCastExpr(class ::CppSharp::CppParser::AST::ImplicitCastExpr* native, bool ownNativeInstance);
-                static ImplicitCastExpr^ __CreateInstance(::System::IntPtr native);
-                static ImplicitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ImplicitCastExpr();
-
-                ImplicitCastExpr(CppSharp::Parser::AST::ImplicitCastExpr^ _0);
-
-                ~ImplicitCastExpr();
-
-                property bool IsPartOfExplicitCast
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class ExplicitCastExpr : CppSharp::Parser::AST::CastExpr
-            {
-            public:
-
-                ExplicitCastExpr(class ::CppSharp::CppParser::AST::ExplicitCastExpr* native);
-                ExplicitCastExpr(class ::CppSharp::CppParser::AST::ExplicitCastExpr* native, bool ownNativeInstance);
-                static ExplicitCastExpr^ __CreateInstance(::System::IntPtr native);
-                static ExplicitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ExplicitCastExpr();
-
-                ExplicitCastExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                ExplicitCastExpr(CppSharp::Parser::AST::ExplicitCastExpr^ _0);
-
-                ~ExplicitCastExpr();
-
-                property CppSharp::Parser::AST::QualifiedType^ TypeAsWritten
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                static operator CppSharp::Parser::AST::ExplicitCastExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class CStyleCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
-            {
-            public:
-
-                CStyleCastExpr(class ::CppSharp::CppParser::AST::CStyleCastExpr* native);
-                CStyleCastExpr(class ::CppSharp::CppParser::AST::CStyleCastExpr* native, bool ownNativeInstance);
-                static CStyleCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CStyleCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CStyleCastExpr();
-
-                CStyleCastExpr(CppSharp::Parser::AST::CStyleCastExpr^ _0);
-
-                ~CStyleCastExpr();
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class BinaryOperator : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                BinaryOperator(class ::CppSharp::CppParser::AST::BinaryOperator* native);
-                BinaryOperator(class ::CppSharp::CppParser::AST::BinaryOperator* native, bool ownNativeInstance);
-                static BinaryOperator^ __CreateInstance(::System::IntPtr native);
-                static BinaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                BinaryOperator();
-
-                BinaryOperator(CppSharp::Parser::AST::StmtClass klass);
-
-                BinaryOperator(CppSharp::Parser::AST::BinaryOperator^ _0);
-
-                ~BinaryOperator();
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::BinaryOperatorKind Opcode
-                {
-                    CppSharp::Parser::AST::BinaryOperatorKind get();
-                    void set(CppSharp::Parser::AST::BinaryOperatorKind);
-                }
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property ::System::String^ OpcodeStr
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property bool IsPtrMemOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsMultiplicativeOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsAdditiveOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsShiftOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsBitwiseOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsRelationalOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsEqualityOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsComparisonOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsCommaOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsLogicalOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsAssignmentOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsCompoundAssignmentOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsShiftAssignOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasStoredFPFeatures
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                static operator CppSharp::Parser::AST::BinaryOperator^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class CompoundAssignOperator : CppSharp::Parser::AST::BinaryOperator
-            {
-            public:
-
-                CompoundAssignOperator(class ::CppSharp::CppParser::AST::CompoundAssignOperator* native);
-                CompoundAssignOperator(class ::CppSharp::CppParser::AST::CompoundAssignOperator* native, bool ownNativeInstance);
-                static CompoundAssignOperator^ __CreateInstance(::System::IntPtr native);
-                static CompoundAssignOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CompoundAssignOperator();
-
-                CompoundAssignOperator(CppSharp::Parser::AST::CompoundAssignOperator^ _0);
-
-                ~CompoundAssignOperator();
-
-                property CppSharp::Parser::AST::QualifiedType^ ComputationLHSType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ ComputationResultType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-            };
-
-            public ref class AbstractConditionalOperator : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                AbstractConditionalOperator(class ::CppSharp::CppParser::AST::AbstractConditionalOperator* native);
-                AbstractConditionalOperator(class ::CppSharp::CppParser::AST::AbstractConditionalOperator* native, bool ownNativeInstance);
-                static AbstractConditionalOperator^ __CreateInstance(::System::IntPtr native);
-                static AbstractConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                AbstractConditionalOperator();
-
-                AbstractConditionalOperator(CppSharp::Parser::AST::StmtClass klass);
-
-                AbstractConditionalOperator(CppSharp::Parser::AST::AbstractConditionalOperator^ _0);
-
-                ~AbstractConditionalOperator();
-
-                property CppSharp::Parser::AST::Expr^ Cond
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ TrueExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ FalseExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation QuestionLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ColonLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                static operator CppSharp::Parser::AST::AbstractConditionalOperator^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class ConditionalOperator : CppSharp::Parser::AST::AbstractConditionalOperator
-            {
-            public:
-
-                ConditionalOperator(class ::CppSharp::CppParser::AST::ConditionalOperator* native);
-                ConditionalOperator(class ::CppSharp::CppParser::AST::ConditionalOperator* native, bool ownNativeInstance);
-                static ConditionalOperator^ __CreateInstance(::System::IntPtr native);
-                static ConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ConditionalOperator();
-
-                ConditionalOperator(CppSharp::Parser::AST::ConditionalOperator^ _0);
-
-                ~ConditionalOperator();
-
-                property CppSharp::Parser::AST::Expr^ Cond
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ TrueExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ FalseExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class BinaryConditionalOperator : CppSharp::Parser::AST::AbstractConditionalOperator
-            {
-            public:
-
-                BinaryConditionalOperator(class ::CppSharp::CppParser::AST::BinaryConditionalOperator* native);
-                BinaryConditionalOperator(class ::CppSharp::CppParser::AST::BinaryConditionalOperator* native, bool ownNativeInstance);
-                static BinaryConditionalOperator^ __CreateInstance(::System::IntPtr native);
-                static BinaryConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                BinaryConditionalOperator();
-
-                BinaryConditionalOperator(CppSharp::Parser::AST::BinaryConditionalOperator^ _0);
-
-                ~BinaryConditionalOperator();
-
-                property CppSharp::Parser::AST::Expr^ Common
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::OpaqueValueExpr^ OpaqueValue
-                {
-                    CppSharp::Parser::AST::OpaqueValueExpr^ get();
-                    void set(CppSharp::Parser::AST::OpaqueValueExpr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Cond
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ TrueExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ FalseExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class AddrLabelExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                AddrLabelExpr(class ::CppSharp::CppParser::AST::AddrLabelExpr* native);
-                AddrLabelExpr(class ::CppSharp::CppParser::AST::AddrLabelExpr* native, bool ownNativeInstance);
-                static AddrLabelExpr^ __CreateInstance(::System::IntPtr native);
-                static AddrLabelExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                AddrLabelExpr();
-
-                AddrLabelExpr(CppSharp::Parser::AST::AddrLabelExpr^ _0);
-
-                ~AddrLabelExpr();
-
-                property CppSharp::Parser::SourceLocation AmpAmpLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LabelLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class StmtExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                StmtExpr(class ::CppSharp::CppParser::AST::StmtExpr* native);
-                StmtExpr(class ::CppSharp::CppParser::AST::StmtExpr* native, bool ownNativeInstance);
-                static StmtExpr^ __CreateInstance(::System::IntPtr native);
-                static StmtExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                StmtExpr();
-
-                StmtExpr(CppSharp::Parser::AST::StmtExpr^ _0);
-
-                ~StmtExpr();
-
-                property CppSharp::Parser::AST::CompoundStmt^ SubStmt
-                {
-                    CppSharp::Parser::AST::CompoundStmt^ get();
-                    void set(CppSharp::Parser::AST::CompoundStmt^);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int TemplateDepth
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class ShuffleVectorExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ShuffleVectorExpr(class ::CppSharp::CppParser::AST::ShuffleVectorExpr* native);
-                ShuffleVectorExpr(class ::CppSharp::CppParser::AST::ShuffleVectorExpr* native, bool ownNativeInstance);
-                static ShuffleVectorExpr^ __CreateInstance(::System::IntPtr native);
-                static ShuffleVectorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ShuffleVectorExpr();
-
-                ShuffleVectorExpr(CppSharp::Parser::AST::ShuffleVectorExpr^ _0);
-
-                ~ShuffleVectorExpr();
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int NumSubExprs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class ConvertVectorExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ConvertVectorExpr(class ::CppSharp::CppParser::AST::ConvertVectorExpr* native);
-                ConvertVectorExpr(class ::CppSharp::CppParser::AST::ConvertVectorExpr* native, bool ownNativeInstance);
-                static ConvertVectorExpr^ __CreateInstance(::System::IntPtr native);
-                static ConvertVectorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ConvertVectorExpr();
-
-                ConvertVectorExpr(CppSharp::Parser::AST::ConvertVectorExpr^ _0);
-
-                ~ConvertVectorExpr();
-
-                property CppSharp::Parser::AST::Expr^ SrcExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class ChooseExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ChooseExpr(class ::CppSharp::CppParser::AST::ChooseExpr* native);
-                ChooseExpr(class ::CppSharp::CppParser::AST::ChooseExpr* native, bool ownNativeInstance);
-                static ChooseExpr^ __CreateInstance(::System::IntPtr native);
-                static ChooseExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ChooseExpr();
-
-                ChooseExpr(CppSharp::Parser::AST::ChooseExpr^ _0);
-
-                ~ChooseExpr();
-
-                property bool IsConditionTrue
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsConditionDependent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ChosenSubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Cond
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class GNUNullExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                GNUNullExpr(class ::CppSharp::CppParser::AST::GNUNullExpr* native);
-                GNUNullExpr(class ::CppSharp::CppParser::AST::GNUNullExpr* native, bool ownNativeInstance);
-                static GNUNullExpr^ __CreateInstance(::System::IntPtr native);
-                static GNUNullExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                GNUNullExpr();
-
-                GNUNullExpr(CppSharp::Parser::AST::GNUNullExpr^ _0);
-
-                ~GNUNullExpr();
-
-                property CppSharp::Parser::SourceLocation TokenLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class VAArgExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                VAArgExpr(class ::CppSharp::CppParser::AST::VAArgExpr* native);
-                VAArgExpr(class ::CppSharp::CppParser::AST::VAArgExpr* native, bool ownNativeInstance);
-                static VAArgExpr^ __CreateInstance(::System::IntPtr native);
-                static VAArgExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                VAArgExpr();
-
-                VAArgExpr(CppSharp::Parser::AST::VAArgExpr^ _0);
-
-                ~VAArgExpr();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool IsMicrosoftABI
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class SourceLocExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class IdentKind
-                {
-                    Function = 0,
-                    FuncSig = 1,
-                    File = 2,
-                    FileName = 3,
-                    Line = 4,
-                    Column = 5,
-                    SourceLocStruct = 6
-                };
-
-                SourceLocExpr(class ::CppSharp::CppParser::AST::SourceLocExpr* native);
-                SourceLocExpr(class ::CppSharp::CppParser::AST::SourceLocExpr* native, bool ownNativeInstance);
-                static SourceLocExpr^ __CreateInstance(::System::IntPtr native);
-                static SourceLocExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                SourceLocExpr();
-
-                SourceLocExpr(CppSharp::Parser::AST::SourceLocExpr^ _0);
-
-                ~SourceLocExpr();
-
-                property ::System::String^ BuiltinStr
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property CppSharp::Parser::AST::SourceLocExpr::IdentKind identKind
-                {
-                    CppSharp::Parser::AST::SourceLocExpr::IdentKind get();
-                    void set(CppSharp::Parser::AST::SourceLocExpr::IdentKind);
-                }
-
-                property bool IsIntType
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class InitListExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                InitListExpr(class ::CppSharp::CppParser::AST::InitListExpr* native);
-                InitListExpr(class ::CppSharp::CppParser::AST::InitListExpr* native, bool ownNativeInstance);
-                static InitListExpr^ __CreateInstance(::System::IntPtr native);
-                static InitListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                InitListExpr();
-
-                InitListExpr(CppSharp::Parser::AST::InitListExpr^ _0);
-
-                ~InitListExpr();
-
-                property unsigned int NumInits
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ArrayFiller
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool HasArrayFiller
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasDesignatedInit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsExplicit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsStringLiteralInit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsTransparent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation LBraceLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RBraceLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsSemanticForm
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::InitListExpr^ SemanticForm
-                {
-                    CppSharp::Parser::AST::InitListExpr^ get();
-                    void set(CppSharp::Parser::AST::InitListExpr^);
-                }
-
-                property bool IsSyntacticForm
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::InitListExpr^ SyntacticForm
-                {
-                    CppSharp::Parser::AST::InitListExpr^ get();
-                    void set(CppSharp::Parser::AST::InitListExpr^);
-                }
-            };
-
-            public ref class DesignatedInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ref class Designator : ICppInstance
-                {
-                public:
-
-                    /// <summary>&gt;The kind of designator this describes.&gt;</summary>
-                    enum class DesignatorKind
-                    {
-                        FieldDesignator = 0,
-                        ArrayDesignator = 1,
-                        ArrayRangeDesignator = 2
-                    };
-
-                    ref class FieldDesignatorInfo : ICppInstance
-                    {
-                    public:
-
-                        property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* NativePtr;
-                        property ::System::IntPtr __Instance
-                        {
-                            virtual ::System::IntPtr get();
-                            virtual void set(::System::IntPtr instance);
-                        }
-
-                        FieldDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* native);
-                        FieldDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* native, bool ownNativeInstance);
-                        static FieldDesignatorInfo^ __CreateInstance(::System::IntPtr native);
-                        static FieldDesignatorInfo^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                        FieldDesignatorInfo();
-
-                        FieldDesignatorInfo(CppSharp::Parser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo^ _0);
-
-                        ~FieldDesignatorInfo();
-
-                    protected:
-
-                        bool __ownsNativeInstance;
-                    };
-
-                    ref class ArrayOrRangeDesignatorInfo : ICppInstance
-                    {
-                    public:
-
-                        property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* NativePtr;
-                        property ::System::IntPtr __Instance
-                        {
-                            virtual ::System::IntPtr get();
-                            virtual void set(::System::IntPtr instance);
-                        }
-
-                        ArrayOrRangeDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* native);
-                        ArrayOrRangeDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* native, bool ownNativeInstance);
-                        static ArrayOrRangeDesignatorInfo^ __CreateInstance(::System::IntPtr native);
-                        static ArrayOrRangeDesignatorInfo^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                        ArrayOrRangeDesignatorInfo();
-
-                        ArrayOrRangeDesignatorInfo(CppSharp::Parser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo^ _0);
-
-                        ~ArrayOrRangeDesignatorInfo();
-
-                    protected:
-
-                        bool __ownsNativeInstance;
-                    };
-
-                    property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* NativePtr;
-                    property ::System::IntPtr __Instance
-                    {
-                        virtual ::System::IntPtr get();
-                        virtual void set(::System::IntPtr instance);
-                    }
-
-                    Designator(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* native);
-                    Designator(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* native, bool ownNativeInstance);
-                    static Designator^ __CreateInstance(::System::IntPtr native);
-                    static Designator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                    Designator();
-
-                    Designator(CppSharp::Parser::AST::DesignatedInitExpr::Designator^ _0);
-
-                    ~Designator();
-
-                    property bool IsFieldDesignator
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsArrayDesignator
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property bool IsArrayRangeDesignator
-                    {
-                        bool get();
-                        void set(bool);
-                    }
-
-                    property CppSharp::Parser::AST::Field^ FieldDecl
-                    {
-                        CppSharp::Parser::AST::Field^ get();
-                        void set(CppSharp::Parser::AST::Field^);
-                    }
-
-                    property CppSharp::Parser::SourceLocation DotLoc
-                    {
-                        CppSharp::Parser::SourceLocation get();
-                        void set(CppSharp::Parser::SourceLocation);
-                    }
-
-                    property CppSharp::Parser::SourceLocation FieldLoc
-                    {
-                        CppSharp::Parser::SourceLocation get();
-                        void set(CppSharp::Parser::SourceLocation);
-                    }
-
-                    property unsigned int ArrayIndex
-                    {
-                        unsigned int get();
-                        void set(unsigned int);
-                    }
-
-                    property CppSharp::Parser::SourceLocation LBracketLoc
-                    {
-                        CppSharp::Parser::SourceLocation get();
-                        void set(CppSharp::Parser::SourceLocation);
-                    }
-
-                    property CppSharp::Parser::SourceLocation EllipsisLoc
-                    {
-                        CppSharp::Parser::SourceLocation get();
-                        void set(CppSharp::Parser::SourceLocation);
-                    }
-
-                    property CppSharp::Parser::SourceLocation RBracketLoc
-                    {
-                        CppSharp::Parser::SourceLocation get();
-                        void set(CppSharp::Parser::SourceLocation);
-                    }
-
-                    property CppSharp::Parser::SourceRange^ SourceRange
-                    {
-                        CppSharp::Parser::SourceRange^ get();
-                        void set(CppSharp::Parser::SourceRange^);
-                    }
-
-                protected:
-
-                    bool __ownsNativeInstance;
-                };
-
-                DesignatedInitExpr(class ::CppSharp::CppParser::AST::DesignatedInitExpr* native);
-                DesignatedInitExpr(class ::CppSharp::CppParser::AST::DesignatedInitExpr* native, bool ownNativeInstance);
-                static DesignatedInitExpr^ __CreateInstance(::System::IntPtr native);
-                static DesignatedInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                DesignatedInitExpr();
-
-                DesignatedInitExpr(CppSharp::Parser::AST::DesignatedInitExpr^ _0);
-
-                ~DesignatedInitExpr();
-
-                property unsigned int Size
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation EqualOrColonLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsDirectInit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool UsesGNUSyntax
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Init
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property unsigned int NumSubExprs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceRange^ DesignatorsSourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class NoInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                NoInitExpr(class ::CppSharp::CppParser::AST::NoInitExpr* native);
-                NoInitExpr(class ::CppSharp::CppParser::AST::NoInitExpr* native, bool ownNativeInstance);
-                static NoInitExpr^ __CreateInstance(::System::IntPtr native);
-                static NoInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                NoInitExpr();
-
-                NoInitExpr(CppSharp::Parser::AST::NoInitExpr^ _0);
-
-                ~NoInitExpr();
-            };
-
-            public ref class DesignatedInitUpdateExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                DesignatedInitUpdateExpr(class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr* native);
-                DesignatedInitUpdateExpr(class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr* native, bool ownNativeInstance);
-                static DesignatedInitUpdateExpr^ __CreateInstance(::System::IntPtr native);
-                static DesignatedInitUpdateExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                DesignatedInitUpdateExpr();
-
-                DesignatedInitUpdateExpr(CppSharp::Parser::AST::DesignatedInitUpdateExpr^ _0);
-
-                ~DesignatedInitUpdateExpr();
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::InitListExpr^ Updater
-                {
-                    CppSharp::Parser::AST::InitListExpr^ get();
-                    void set(CppSharp::Parser::AST::InitListExpr^);
-                }
-            };
-
-            public ref class ArrayInitLoopExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ArrayInitLoopExpr(class ::CppSharp::CppParser::AST::ArrayInitLoopExpr* native);
-                ArrayInitLoopExpr(class ::CppSharp::CppParser::AST::ArrayInitLoopExpr* native, bool ownNativeInstance);
-                static ArrayInitLoopExpr^ __CreateInstance(::System::IntPtr native);
-                static ArrayInitLoopExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ArrayInitLoopExpr();
-
-                ArrayInitLoopExpr(CppSharp::Parser::AST::ArrayInitLoopExpr^ _0);
-
-                ~ArrayInitLoopExpr();
-
-                property CppSharp::Parser::AST::OpaqueValueExpr^ CommonExpr
-                {
-                    CppSharp::Parser::AST::OpaqueValueExpr^ get();
-                    void set(CppSharp::Parser::AST::OpaqueValueExpr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class ArrayInitIndexExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ArrayInitIndexExpr(class ::CppSharp::CppParser::AST::ArrayInitIndexExpr* native);
-                ArrayInitIndexExpr(class ::CppSharp::CppParser::AST::ArrayInitIndexExpr* native, bool ownNativeInstance);
-                static ArrayInitIndexExpr^ __CreateInstance(::System::IntPtr native);
-                static ArrayInitIndexExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ArrayInitIndexExpr();
-
-                ArrayInitIndexExpr(CppSharp::Parser::AST::ArrayInitIndexExpr^ _0);
-
-                ~ArrayInitIndexExpr();
-            };
-
-            public ref class ImplicitValueInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ImplicitValueInitExpr(class ::CppSharp::CppParser::AST::ImplicitValueInitExpr* native);
-                ImplicitValueInitExpr(class ::CppSharp::CppParser::AST::ImplicitValueInitExpr* native, bool ownNativeInstance);
-                static ImplicitValueInitExpr^ __CreateInstance(::System::IntPtr native);
-                static ImplicitValueInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ImplicitValueInitExpr();
-
-                ImplicitValueInitExpr(CppSharp::Parser::AST::ImplicitValueInitExpr^ _0);
-
-                ~ImplicitValueInitExpr();
-            };
-
-            public ref class ParenListExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ParenListExpr(class ::CppSharp::CppParser::AST::ParenListExpr* native);
-                ParenListExpr(class ::CppSharp::CppParser::AST::ParenListExpr* native, bool ownNativeInstance);
-                static ParenListExpr^ __CreateInstance(::System::IntPtr native);
-                static ParenListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ParenListExpr();
-
-                ParenListExpr(CppSharp::Parser::AST::ParenListExpr^ _0);
-
-                ~ParenListExpr();
-
-                property unsigned int NumExprs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class GenericSelectionExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                GenericSelectionExpr(class ::CppSharp::CppParser::AST::GenericSelectionExpr* native);
-                GenericSelectionExpr(class ::CppSharp::CppParser::AST::GenericSelectionExpr* native, bool ownNativeInstance);
-                static GenericSelectionExpr^ __CreateInstance(::System::IntPtr native);
-                static GenericSelectionExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                GenericSelectionExpr();
-
-                GenericSelectionExpr(CppSharp::Parser::AST::GenericSelectionExpr^ _0);
-
-                ~GenericSelectionExpr();
-
-                property unsigned int NumAssocs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int ResultIndex
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsResultDependent
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsExprPredicate
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsTypePredicate
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation GenericLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation DefaultLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class ExtVectorElementExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ExtVectorElementExpr(class ::CppSharp::CppParser::AST::ExtVectorElementExpr* native);
-                ExtVectorElementExpr(class ::CppSharp::CppParser::AST::ExtVectorElementExpr* native, bool ownNativeInstance);
-                static ExtVectorElementExpr^ __CreateInstance(::System::IntPtr native);
-                static ExtVectorElementExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ExtVectorElementExpr();
-
-                ExtVectorElementExpr(CppSharp::Parser::AST::ExtVectorElementExpr^ _0);
-
-                ~ExtVectorElementExpr();
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation AccessorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int NumElements
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool ContainsDuplicateElements
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class BlockExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                BlockExpr(class ::CppSharp::CppParser::AST::BlockExpr* native);
-                BlockExpr(class ::CppSharp::CppParser::AST::BlockExpr* native, bool ownNativeInstance);
-                static BlockExpr^ __CreateInstance(::System::IntPtr native);
-                static BlockExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                BlockExpr();
-
-                BlockExpr(CppSharp::Parser::AST::BlockExpr^ _0);
-
-                ~BlockExpr();
-
-                property CppSharp::Parser::SourceLocation CaretLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class AsTypeExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                AsTypeExpr(class ::CppSharp::CppParser::AST::AsTypeExpr* native);
-                AsTypeExpr(class ::CppSharp::CppParser::AST::AsTypeExpr* native, bool ownNativeInstance);
-                static AsTypeExpr^ __CreateInstance(::System::IntPtr native);
-                static AsTypeExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                AsTypeExpr();
-
-                AsTypeExpr(CppSharp::Parser::AST::AsTypeExpr^ _0);
-
-                ~AsTypeExpr();
-
-                property CppSharp::Parser::AST::Expr^ SrcExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class PseudoObjectExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                PseudoObjectExpr(class ::CppSharp::CppParser::AST::PseudoObjectExpr* native);
-                PseudoObjectExpr(class ::CppSharp::CppParser::AST::PseudoObjectExpr* native, bool ownNativeInstance);
-                static PseudoObjectExpr^ __CreateInstance(::System::IntPtr native);
-                static PseudoObjectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                PseudoObjectExpr();
-
-                PseudoObjectExpr(CppSharp::Parser::AST::PseudoObjectExpr^ _0);
-
-                ~PseudoObjectExpr();
-
-                property unsigned int ResultExprIndex
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int NumSemanticExprs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class AtomicExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class AtomicOp
-                {
-                    C11AtomicInit = 0,
-                    C11AtomicLoad = 1,
-                    C11AtomicStore = 2,
-                    C11AtomicExchange = 3,
-                    C11AtomicCompareExchangeStrong = 4,
-                    C11AtomicCompareExchangeWeak = 5,
-                    C11AtomicFetchAdd = 6,
-                    C11AtomicFetchSub = 7,
-                    C11AtomicFetchAnd = 8,
-                    C11AtomicFetchOr = 9,
-                    C11AtomicFetchXor = 10,
-                    C11AtomicFetchNand = 11,
-                    C11AtomicFetchMax = 12,
-                    C11AtomicFetchMin = 13,
-                    AtomicLoad = 14,
-                    AtomicLoadN = 15,
-                    AtomicStore = 16,
-                    AtomicStoreN = 17,
-                    AtomicExchange = 18,
-                    AtomicExchangeN = 19,
-                    AtomicCompareExchange = 20,
-                    AtomicCompareExchangeN = 21,
-                    AtomicFetchAdd = 22,
-                    AtomicFetchSub = 23,
-                    AtomicFetchAnd = 24,
-                    AtomicFetchOr = 25,
-                    AtomicFetchXor = 26,
-                    AtomicFetchNand = 27,
-                    AtomicAddFetch = 28,
-                    AtomicSubFetch = 29,
-                    AtomicAndFetch = 30,
-                    AtomicOrFetch = 31,
-                    AtomicXorFetch = 32,
-                    AtomicMaxFetch = 33,
-                    AtomicMinFetch = 34,
-                    AtomicNandFetch = 35,
-                    OpenclAtomicInit = 36,
-                    OpenclAtomicLoad = 37,
-                    OpenclAtomicStore = 38,
-                    OpenclAtomicExchange = 39,
-                    OpenclAtomicCompareExchangeStrong = 40,
-                    OpenclAtomicCompareExchangeWeak = 41,
-                    OpenclAtomicFetchAdd = 42,
-                    OpenclAtomicFetchSub = 43,
-                    OpenclAtomicFetchAnd = 44,
-                    OpenclAtomicFetchOr = 45,
-                    OpenclAtomicFetchXor = 46,
-                    OpenclAtomicFetchMin = 47,
-                    OpenclAtomicFetchMax = 48,
-                    AtomicFetchMin = 49,
-                    AtomicFetchMax = 50,
-                    HipAtomicLoad = 51,
-                    HipAtomicStore = 52,
-                    HipAtomicCompareExchangeWeak = 53,
-                    HipAtomicCompareExchangeStrong = 54,
-                    HipAtomicExchange = 55,
-                    HipAtomicFetchAdd = 56,
-                    HipAtomicFetchSub = 57,
-                    HipAtomicFetchAnd = 58,
-                    HipAtomicFetchOr = 59,
-                    HipAtomicFetchXor = 60,
-                    HipAtomicFetchMin = 61,
-                    HipAtomicFetchMax = 62
-                };
-
-                AtomicExpr(class ::CppSharp::CppParser::AST::AtomicExpr* native);
-                AtomicExpr(class ::CppSharp::CppParser::AST::AtomicExpr* native, bool ownNativeInstance);
-                static AtomicExpr^ __CreateInstance(::System::IntPtr native);
-                static AtomicExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                AtomicExpr();
-
-                AtomicExpr(CppSharp::Parser::AST::AtomicExpr^ _0);
-
-                ~AtomicExpr();
-
-                property CppSharp::Parser::AST::Expr^ Ptr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Order
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Scope
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Val1
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ OrderFail
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Val2
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Weak
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ ValueType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::AST::AtomicExpr::AtomicOp Op
-                {
-                    CppSharp::Parser::AST::AtomicExpr::AtomicOp get();
-                    void set(CppSharp::Parser::AST::AtomicExpr::AtomicOp);
-                }
-
-                property unsigned int NumSubExprs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsVolatile
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsCmpXChg
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsOpenCL
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation BuiltinLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class TypoExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                TypoExpr(class ::CppSharp::CppParser::AST::TypoExpr* native);
-                TypoExpr(class ::CppSharp::CppParser::AST::TypoExpr* native, bool ownNativeInstance);
-                static TypoExpr^ __CreateInstance(::System::IntPtr native);
-                static TypoExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                TypoExpr();
-
-                TypoExpr(CppSharp::Parser::AST::TypoExpr^ _0);
-
-                ~TypoExpr();
-            };
-
-            public ref class RecoveryExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                RecoveryExpr(class ::CppSharp::CppParser::AST::RecoveryExpr* native);
-                RecoveryExpr(class ::CppSharp::CppParser::AST::RecoveryExpr* native, bool ownNativeInstance);
-                static RecoveryExpr^ __CreateInstance(::System::IntPtr native);
-                static RecoveryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                RecoveryExpr();
-
-                RecoveryExpr(CppSharp::Parser::AST::RecoveryExpr^ _0);
-
-                ~RecoveryExpr();
-            };
-
-            public ref class CXXOperatorCallExpr : CppSharp::Parser::AST::CallExpr
-            {
-            public:
-
-                CXXOperatorCallExpr(class ::CppSharp::CppParser::AST::CXXOperatorCallExpr* native);
-                CXXOperatorCallExpr(class ::CppSharp::CppParser::AST::CXXOperatorCallExpr* native, bool ownNativeInstance);
-                static CXXOperatorCallExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXOperatorCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXOperatorCallExpr();
-
-                CXXOperatorCallExpr(CppSharp::Parser::AST::CXXOperatorCallExpr^ _0);
-
-                ~CXXOperatorCallExpr();
-
-                property CppSharp::Parser::AST::OverloadedOperatorKind Operator
-                {
-                    CppSharp::Parser::AST::OverloadedOperatorKind get();
-                    void set(CppSharp::Parser::AST::OverloadedOperatorKind);
-                }
-
-                property bool IsAssignmentOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsComparisonOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsInfixBinaryOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class CXXMemberCallExpr : CppSharp::Parser::AST::CallExpr
-            {
-            public:
-
-                CXXMemberCallExpr(class ::CppSharp::CppParser::AST::CXXMemberCallExpr* native);
-                CXXMemberCallExpr(class ::CppSharp::CppParser::AST::CXXMemberCallExpr* native, bool ownNativeInstance);
-                static CXXMemberCallExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXMemberCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXMemberCallExpr();
-
-                CXXMemberCallExpr(CppSharp::Parser::AST::CXXMemberCallExpr^ _0);
-
-                ~CXXMemberCallExpr();
-
-                property CppSharp::Parser::AST::Expr^ ImplicitObjectArgument
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ ObjectType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::AST::Method^ MethodDecl
-                {
-                    CppSharp::Parser::AST::Method^ get();
-                    void set(CppSharp::Parser::AST::Method^);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CUDAKernelCallExpr : CppSharp::Parser::AST::CallExpr
-            {
-            public:
-
-                CUDAKernelCallExpr(class ::CppSharp::CppParser::AST::CUDAKernelCallExpr* native);
-                CUDAKernelCallExpr(class ::CppSharp::CppParser::AST::CUDAKernelCallExpr* native, bool ownNativeInstance);
-                static CUDAKernelCallExpr^ __CreateInstance(::System::IntPtr native);
-                static CUDAKernelCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CUDAKernelCallExpr();
-
-                CUDAKernelCallExpr(CppSharp::Parser::AST::CUDAKernelCallExpr^ _0);
-
-                ~CUDAKernelCallExpr();
-            };
-
-            public ref class CXXRewrittenBinaryOperator : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXRewrittenBinaryOperator(class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator* native);
-                CXXRewrittenBinaryOperator(class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator* native, bool ownNativeInstance);
-                static CXXRewrittenBinaryOperator^ __CreateInstance(::System::IntPtr native);
-                static CXXRewrittenBinaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXRewrittenBinaryOperator();
-
-                CXXRewrittenBinaryOperator(CppSharp::Parser::AST::CXXRewrittenBinaryOperator^ _0);
-
-                ~CXXRewrittenBinaryOperator();
-
-                property bool IsReversed
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::BinaryOperatorKind Operator
-                {
-                    CppSharp::Parser::AST::BinaryOperatorKind get();
-                    void set(CppSharp::Parser::AST::BinaryOperatorKind);
-                }
-
-                property CppSharp::Parser::AST::BinaryOperatorKind Opcode
-                {
-                    CppSharp::Parser::AST::BinaryOperatorKind get();
-                    void set(CppSharp::Parser::AST::BinaryOperatorKind);
-                }
-
-                property ::System::String^ OpcodeStr
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property bool IsComparisonOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsAssignmentOp
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class CXXNamedCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
-            {
-            public:
-
-                CXXNamedCastExpr(class ::CppSharp::CppParser::AST::CXXNamedCastExpr* native);
-                CXXNamedCastExpr(class ::CppSharp::CppParser::AST::CXXNamedCastExpr* native, bool ownNativeInstance);
-                static CXXNamedCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXNamedCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXNamedCastExpr();
-
-                CXXNamedCastExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                CXXNamedCastExpr(CppSharp::Parser::AST::CXXNamedCastExpr^ _0);
-
-                ~CXXNamedCastExpr();
-
-                property ::System::String^ CastName
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceRange^ AngleBrackets
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                static operator CppSharp::Parser::AST::CXXNamedCastExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class CXXStaticCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
-            {
-            public:
-
-                CXXStaticCastExpr(class ::CppSharp::CppParser::AST::CXXStaticCastExpr* native);
-                CXXStaticCastExpr(class ::CppSharp::CppParser::AST::CXXStaticCastExpr* native, bool ownNativeInstance);
-                static CXXStaticCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXStaticCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXStaticCastExpr();
-
-                CXXStaticCastExpr(CppSharp::Parser::AST::CXXStaticCastExpr^ _0);
-
-                ~CXXStaticCastExpr();
-            };
-
-            public ref class CXXDynamicCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
-            {
-            public:
-
-                CXXDynamicCastExpr(class ::CppSharp::CppParser::AST::CXXDynamicCastExpr* native);
-                CXXDynamicCastExpr(class ::CppSharp::CppParser::AST::CXXDynamicCastExpr* native, bool ownNativeInstance);
-                static CXXDynamicCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXDynamicCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXDynamicCastExpr();
-
-                CXXDynamicCastExpr(CppSharp::Parser::AST::CXXDynamicCastExpr^ _0);
-
-                ~CXXDynamicCastExpr();
-
-                property bool IsAlwaysNull
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXReinterpretCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
-            {
-            public:
-
-                CXXReinterpretCastExpr(class ::CppSharp::CppParser::AST::CXXReinterpretCastExpr* native);
-                CXXReinterpretCastExpr(class ::CppSharp::CppParser::AST::CXXReinterpretCastExpr* native, bool ownNativeInstance);
-                static CXXReinterpretCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXReinterpretCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXReinterpretCastExpr();
-
-                CXXReinterpretCastExpr(CppSharp::Parser::AST::CXXReinterpretCastExpr^ _0);
-
-                ~CXXReinterpretCastExpr();
-            };
-
-            public ref class CXXConstCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
-            {
-            public:
-
-                CXXConstCastExpr(class ::CppSharp::CppParser::AST::CXXConstCastExpr* native);
-                CXXConstCastExpr(class ::CppSharp::CppParser::AST::CXXConstCastExpr* native, bool ownNativeInstance);
-                static CXXConstCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXConstCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXConstCastExpr();
-
-                CXXConstCastExpr(CppSharp::Parser::AST::CXXConstCastExpr^ _0);
-
-                ~CXXConstCastExpr();
-            };
-
-            public ref class CXXAddrspaceCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
-            {
-            public:
-
-                CXXAddrspaceCastExpr(class ::CppSharp::CppParser::AST::CXXAddrspaceCastExpr* native);
-                CXXAddrspaceCastExpr(class ::CppSharp::CppParser::AST::CXXAddrspaceCastExpr* native, bool ownNativeInstance);
-                static CXXAddrspaceCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXAddrspaceCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXAddrspaceCastExpr();
-
-                CXXAddrspaceCastExpr(CppSharp::Parser::AST::CXXAddrspaceCastExpr^ _0);
-
-                ~CXXAddrspaceCastExpr();
-            };
-
-            public ref class UserDefinedLiteral : CppSharp::Parser::AST::CallExpr
-            {
-            public:
-
-                /// <summary>&gt;The kind of literal operator which is invoked.&gt;</summary>
-                enum class LiteralOperatorKind
-                {
-                    /// <summary>&gt;Raw form: operator&quot;&quot;X (const char *)&gt;</summary>
-                    Raw = 0,
-                    /// <summary>&gt;Raw form: operator&quot;&quot;X...&gt;()&gt;</summary>
-                    Template = 1,
-                    /// <summary>&gt;operator&quot;&quot;X (unsigned long long)&gt;</summary>
-                    Integer = 2,
-                    /// <summary>&gt;operator&quot;&quot;X (long double)&gt;</summary>
-                    Floating = 3,
-                    /// <summary>&gt;operator&quot;&quot;X (const CharT *, size_t)&gt;</summary>
-                    String = 4,
-                    /// <summary>&gt;operator&quot;&quot;X (CharT)&gt;</summary>
-                    Character = 5
-                };
-
-                UserDefinedLiteral(class ::CppSharp::CppParser::AST::UserDefinedLiteral* native);
-                UserDefinedLiteral(class ::CppSharp::CppParser::AST::UserDefinedLiteral* native, bool ownNativeInstance);
-                static UserDefinedLiteral^ __CreateInstance(::System::IntPtr native);
-                static UserDefinedLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                UserDefinedLiteral();
-
-                UserDefinedLiteral(CppSharp::Parser::AST::UserDefinedLiteral^ _0);
-
-                ~UserDefinedLiteral();
-
-                property CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind literalOperatorKind
-                {
-                    CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind get();
-                    void set(CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind);
-                }
-
-                property CppSharp::Parser::SourceLocation UDSuffixLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXBoolLiteralExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXBoolLiteralExpr(class ::CppSharp::CppParser::AST::CXXBoolLiteralExpr* native);
-                CXXBoolLiteralExpr(class ::CppSharp::CppParser::AST::CXXBoolLiteralExpr* native, bool ownNativeInstance);
-                static CXXBoolLiteralExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXBoolLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXBoolLiteralExpr();
-
-                CXXBoolLiteralExpr(CppSharp::Parser::AST::CXXBoolLiteralExpr^ _0);
-
-                ~CXXBoolLiteralExpr();
-
-                property bool Value
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXNullPtrLiteralExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXNullPtrLiteralExpr(class ::CppSharp::CppParser::AST::CXXNullPtrLiteralExpr* native);
-                CXXNullPtrLiteralExpr(class ::CppSharp::CppParser::AST::CXXNullPtrLiteralExpr* native, bool ownNativeInstance);
-                static CXXNullPtrLiteralExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXNullPtrLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXNullPtrLiteralExpr();
-
-                CXXNullPtrLiteralExpr(CppSharp::Parser::AST::CXXNullPtrLiteralExpr^ _0);
-
-                ~CXXNullPtrLiteralExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXStdInitializerListExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXStdInitializerListExpr(class ::CppSharp::CppParser::AST::CXXStdInitializerListExpr* native);
-                CXXStdInitializerListExpr(class ::CppSharp::CppParser::AST::CXXStdInitializerListExpr* native, bool ownNativeInstance);
-                static CXXStdInitializerListExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXStdInitializerListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXStdInitializerListExpr();
-
-                CXXStdInitializerListExpr(CppSharp::Parser::AST::CXXStdInitializerListExpr^ _0);
-
-                ~CXXStdInitializerListExpr();
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class CXXTypeidExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXTypeidExpr(class ::CppSharp::CppParser::AST::CXXTypeidExpr* native);
-                CXXTypeidExpr(class ::CppSharp::CppParser::AST::CXXTypeidExpr* native, bool ownNativeInstance);
-                static CXXTypeidExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXTypeidExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXTypeidExpr();
-
-                CXXTypeidExpr(CppSharp::Parser::AST::CXXTypeidExpr^ _0);
-
-                ~CXXTypeidExpr();
-
-                property bool IsPotentiallyEvaluated
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsTypeOperand
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ExprOperand
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class MSPropertyRefExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                MSPropertyRefExpr(class ::CppSharp::CppParser::AST::MSPropertyRefExpr* native);
-                MSPropertyRefExpr(class ::CppSharp::CppParser::AST::MSPropertyRefExpr* native, bool ownNativeInstance);
-                static MSPropertyRefExpr^ __CreateInstance(::System::IntPtr native);
-                static MSPropertyRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                MSPropertyRefExpr();
-
-                MSPropertyRefExpr(CppSharp::Parser::AST::MSPropertyRefExpr^ _0);
-
-                ~MSPropertyRefExpr();
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property bool IsImplicitAccess
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ BaseExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool IsArrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation MemberLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class MSPropertySubscriptExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                MSPropertySubscriptExpr(class ::CppSharp::CppParser::AST::MSPropertySubscriptExpr* native);
-                MSPropertySubscriptExpr(class ::CppSharp::CppParser::AST::MSPropertySubscriptExpr* native, bool ownNativeInstance);
-                static MSPropertySubscriptExpr^ __CreateInstance(::System::IntPtr native);
-                static MSPropertySubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                MSPropertySubscriptExpr();
-
-                MSPropertySubscriptExpr(CppSharp::Parser::AST::MSPropertySubscriptExpr^ _0);
-
-                ~MSPropertySubscriptExpr();
-
-                property CppSharp::Parser::SourceLocation RBracketLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXUuidofExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXUuidofExpr(class ::CppSharp::CppParser::AST::CXXUuidofExpr* native);
-                CXXUuidofExpr(class ::CppSharp::CppParser::AST::CXXUuidofExpr* native, bool ownNativeInstance);
-                static CXXUuidofExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXUuidofExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXUuidofExpr();
-
-                CXXUuidofExpr(CppSharp::Parser::AST::CXXUuidofExpr^ _0);
-
-                ~CXXUuidofExpr();
-
-                property bool IsTypeOperand
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ExprOperand
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property ::System::String^ GuidDecl
-                {
-                    ::System::String^ get();
-                    void set(::System::String^);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-            };
-
-            public ref class CXXThisExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXThisExpr(class ::CppSharp::CppParser::AST::CXXThisExpr* native);
-                CXXThisExpr(class ::CppSharp::CppParser::AST::CXXThisExpr* native, bool ownNativeInstance);
-                static CXXThisExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXThisExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXThisExpr();
-
-                CXXThisExpr(CppSharp::Parser::AST::CXXThisExpr^ _0);
-
-                ~CXXThisExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool Implicit
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXThrowExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXThrowExpr(class ::CppSharp::CppParser::AST::CXXThrowExpr* native);
-                CXXThrowExpr(class ::CppSharp::CppParser::AST::CXXThrowExpr* native, bool ownNativeInstance);
-                static CXXThrowExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXThrowExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXThrowExpr();
-
-                CXXThrowExpr(CppSharp::Parser::AST::CXXThrowExpr^ _0);
-
-                ~CXXThrowExpr();
-
-                property CppSharp::Parser::SourceLocation ThrowLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsThrownVariableInScope
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXDefaultArgExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXDefaultArgExpr(class ::CppSharp::CppParser::AST::CXXDefaultArgExpr* native);
-                CXXDefaultArgExpr(class ::CppSharp::CppParser::AST::CXXDefaultArgExpr* native, bool ownNativeInstance);
-                static CXXDefaultArgExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXDefaultArgExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXDefaultArgExpr();
-
-                CXXDefaultArgExpr(CppSharp::Parser::AST::CXXDefaultArgExpr^ _0);
-
-                ~CXXDefaultArgExpr();
-
-                property bool HasRewrittenInit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation UsedLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXDefaultInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXDefaultInitExpr(class ::CppSharp::CppParser::AST::CXXDefaultInitExpr* native);
-                CXXDefaultInitExpr(class ::CppSharp::CppParser::AST::CXXDefaultInitExpr* native, bool ownNativeInstance);
-                static CXXDefaultInitExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXDefaultInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXDefaultInitExpr();
-
-                CXXDefaultInitExpr(CppSharp::Parser::AST::CXXDefaultInitExpr^ _0);
-
-                ~CXXDefaultInitExpr();
-
-                property bool HasRewrittenInit
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation UsedLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXBindTemporaryExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXBindTemporaryExpr(class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr* native);
-                CXXBindTemporaryExpr(class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr* native, bool ownNativeInstance);
-                static CXXBindTemporaryExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXBindTemporaryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXBindTemporaryExpr();
-
-                CXXBindTemporaryExpr(CppSharp::Parser::AST::CXXBindTemporaryExpr^ _0);
-
-                ~CXXBindTemporaryExpr();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class CXXConstructExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class ConstructionKind
-                {
-                    Complete = 0,
-                    NonVirtualBase = 1,
-                    VirtualBase = 2,
-                    Delegating = 3
-                };
-
-                CXXConstructExpr(class ::CppSharp::CppParser::AST::CXXConstructExpr* native);
-                CXXConstructExpr(class ::CppSharp::CppParser::AST::CXXConstructExpr* native, bool ownNativeInstance);
-                static CXXConstructExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXConstructExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXConstructExpr();
-
-                CXXConstructExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                CXXConstructExpr(CppSharp::Parser::AST::CXXConstructExpr^ _0);
-
-                ~CXXConstructExpr();
-
-                property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
-                {
-                    ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
-                    void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool Elidable
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HadMultipleCandidates
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool ListInitialization
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool StdInitListInitialization
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool RequiresZeroInitialization
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsImmediateEscalating
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceRange^ ParenOrBraceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property unsigned int GetargumentsCount
-                {
-                    unsigned int get();
-                }
-
-                CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
-
-                void Addarguments(CppSharp::Parser::AST::Expr^ s);
-
-                void Cleararguments();
-
-                static operator CppSharp::Parser::AST::CXXConstructExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class CXXInheritedCtorInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXInheritedCtorInitExpr(class ::CppSharp::CppParser::AST::CXXInheritedCtorInitExpr* native);
-                CXXInheritedCtorInitExpr(class ::CppSharp::CppParser::AST::CXXInheritedCtorInitExpr* native, bool ownNativeInstance);
-                static CXXInheritedCtorInitExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXInheritedCtorInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXInheritedCtorInitExpr();
-
-                CXXInheritedCtorInitExpr(CppSharp::Parser::AST::CXXInheritedCtorInitExpr^ _0);
-
-                ~CXXInheritedCtorInitExpr();
-
-                property bool ConstructsVBase
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool InheritedFromVBase
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXFunctionalCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
-            {
-            public:
-
-                CXXFunctionalCastExpr(class ::CppSharp::CppParser::AST::CXXFunctionalCastExpr* native);
-                CXXFunctionalCastExpr(class ::CppSharp::CppParser::AST::CXXFunctionalCastExpr* native, bool ownNativeInstance);
-                static CXXFunctionalCastExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXFunctionalCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXFunctionalCastExpr();
-
-                CXXFunctionalCastExpr(CppSharp::Parser::AST::CXXFunctionalCastExpr^ _0);
-
-                ~CXXFunctionalCastExpr();
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsListInitialization
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXTemporaryObjectExpr : CppSharp::Parser::AST::CXXConstructExpr
-            {
-            public:
-
-                CXXTemporaryObjectExpr(class ::CppSharp::CppParser::AST::CXXTemporaryObjectExpr* native);
-                CXXTemporaryObjectExpr(class ::CppSharp::CppParser::AST::CXXTemporaryObjectExpr* native, bool ownNativeInstance);
-                static CXXTemporaryObjectExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXTemporaryObjectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXTemporaryObjectExpr();
-
-                CXXTemporaryObjectExpr(CppSharp::Parser::AST::CXXTemporaryObjectExpr^ _0);
-
-                ~CXXTemporaryObjectExpr();
-            };
-
-            public ref class LambdaExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                LambdaExpr(class ::CppSharp::CppParser::AST::LambdaExpr* native);
-                LambdaExpr(class ::CppSharp::CppParser::AST::LambdaExpr* native, bool ownNativeInstance);
-                static LambdaExpr^ __CreateInstance(::System::IntPtr native);
-                static LambdaExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                LambdaExpr();
-
-                LambdaExpr(CppSharp::Parser::AST::LambdaExpr^ _0);
-
-                ~LambdaExpr();
-
-                property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ CaptureInits
-                {
-                    ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
-                    void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
-                }
-
-                property CppSharp::Parser::SourceLocation CaptureDefaultLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int CaptureSize
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceRange^ IntroducerRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property CppSharp::Parser::AST::Method^ CallOperator
-                {
-                    CppSharp::Parser::AST::Method^ get();
-                    void set(CppSharp::Parser::AST::Method^);
-                }
-
-                property CppSharp::Parser::AST::FunctionTemplate^ DependentCallOperator
-                {
-                    CppSharp::Parser::AST::FunctionTemplate^ get();
-                    void set(CppSharp::Parser::AST::FunctionTemplate^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ TrailingRequiresClause
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool IsGenericLambda
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Stmt^ Body
-                {
-                    CppSharp::Parser::AST::Stmt^ get();
-                    void set(CppSharp::Parser::AST::Stmt^);
-                }
-
-                property bool IsMutable
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitParameters
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitResultType
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int GetcaptureInitsCount
-                {
-                    unsigned int get();
-                }
-
-                CppSharp::Parser::AST::Expr^ GetcaptureInits(unsigned int i);
-
-                void AddcaptureInits(CppSharp::Parser::AST::Expr^ s);
-
-                void ClearcaptureInits();
-            };
-
-            public ref class CXXScalarValueInitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXScalarValueInitExpr(class ::CppSharp::CppParser::AST::CXXScalarValueInitExpr* native);
-                CXXScalarValueInitExpr(class ::CppSharp::CppParser::AST::CXXScalarValueInitExpr* native, bool ownNativeInstance);
-                static CXXScalarValueInitExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXScalarValueInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXScalarValueInitExpr();
-
-                CXXScalarValueInitExpr(CppSharp::Parser::AST::CXXScalarValueInitExpr^ _0);
-
-                ~CXXScalarValueInitExpr();
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXNewExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                enum class InitializationStyle
-                {
-                    /// <summary>&gt;New-expression has no initializer as written.&gt;</summary>
-                    NoInit = 0,
-                    /// <summary>&gt;New-expression has a C++98 paren-delimited initializer.&gt;</summary>
-                    CallInit = 1,
-                    /// <summary>&gt;New-expression has a C++11 list-initializer.&gt;</summary>
-                    ListInit = 2
-                };
-
-                CXXNewExpr(class ::CppSharp::CppParser::AST::CXXNewExpr* native);
-                CXXNewExpr(class ::CppSharp::CppParser::AST::CXXNewExpr* native, bool ownNativeInstance);
-                static CXXNewExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXNewExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXNewExpr();
-
-                CXXNewExpr(CppSharp::Parser::AST::CXXNewExpr^ _0);
-
-                ~CXXNewExpr();
-
-                property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ PlacementArguments
-                {
-                    ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
-                    void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ AllocatedType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::AST::Function^ OperatorNew
-                {
-                    CppSharp::Parser::AST::Function^ get();
-                    void set(CppSharp::Parser::AST::Function^);
-                }
-
-                property CppSharp::Parser::AST::Function^ OperatorDelete
-                {
-                    CppSharp::Parser::AST::Function^ get();
-                    void set(CppSharp::Parser::AST::Function^);
-                }
-
-                property bool IsArray
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumPlacementArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsParenTypeId
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceRange^ TypeIdParens
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property bool IsGlobalNew
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasInitializer
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::CXXNewExpr::InitializationStyle initializationStyle
-                {
-                    CppSharp::Parser::AST::CXXNewExpr::InitializationStyle get();
-                    void set(CppSharp::Parser::AST::CXXNewExpr::InitializationStyle);
-                }
-
-                property CppSharp::Parser::AST::CXXConstructExpr^ ConstructExpr
-                {
-                    CppSharp::Parser::AST::CXXConstructExpr^ get();
-                    void set(CppSharp::Parser::AST::CXXConstructExpr^);
-                }
-
-                property CppSharp::Parser::SourceRange^ DirectInitRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property unsigned int GetplacementArgumentsCount
-                {
-                    unsigned int get();
-                }
-
-                CppSharp::Parser::AST::Expr^ GetplacementArguments(unsigned int i);
-
-                void AddplacementArguments(CppSharp::Parser::AST::Expr^ s);
-
-                void ClearplacementArguments();
-            };
-
-            public ref class CXXDeleteExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXDeleteExpr(class ::CppSharp::CppParser::AST::CXXDeleteExpr* native);
-                CXXDeleteExpr(class ::CppSharp::CppParser::AST::CXXDeleteExpr* native, bool ownNativeInstance);
-                static CXXDeleteExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXDeleteExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXDeleteExpr();
-
-                CXXDeleteExpr(CppSharp::Parser::AST::CXXDeleteExpr^ _0);
-
-                ~CXXDeleteExpr();
-
-                property bool IsGlobalDelete
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArrayForm
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArrayFormAsWritten
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Function^ OperatorDelete
-                {
-                    CppSharp::Parser::AST::Function^ get();
-                    void set(CppSharp::Parser::AST::Function^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ DestroyedType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-            };
-
-            public ref class CXXPseudoDestructorExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXPseudoDestructorExpr(class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr* native);
-                CXXPseudoDestructorExpr(class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr* native, bool ownNativeInstance);
-                static CXXPseudoDestructorExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXPseudoDestructorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXPseudoDestructorExpr();
-
-                CXXPseudoDestructorExpr(CppSharp::Parser::AST::CXXPseudoDestructorExpr^ _0);
-
-                ~CXXPseudoDestructorExpr();
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool HasQualifier
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ColonColonLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation TildeLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ DestroyedType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::SourceLocation DestroyedTypeLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class TypeTraitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                TypeTraitExpr(class ::CppSharp::CppParser::AST::TypeTraitExpr* native);
-                TypeTraitExpr(class ::CppSharp::CppParser::AST::TypeTraitExpr* native, bool ownNativeInstance);
-                static TypeTraitExpr^ __CreateInstance(::System::IntPtr native);
-                static TypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                TypeTraitExpr();
-
-                TypeTraitExpr(CppSharp::Parser::AST::TypeTraitExpr^ _0);
-
-                ~TypeTraitExpr();
-
-                property bool Value
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class ArrayTypeTraitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ArrayTypeTraitExpr(class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr* native);
-                ArrayTypeTraitExpr(class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr* native, bool ownNativeInstance);
-                static ArrayTypeTraitExpr^ __CreateInstance(::System::IntPtr native);
-                static ArrayTypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ArrayTypeTraitExpr();
-
-                ArrayTypeTraitExpr(CppSharp::Parser::AST::ArrayTypeTraitExpr^ _0);
-
-                ~ArrayTypeTraitExpr();
-
-                property CppSharp::Parser::AST::QualifiedType^ QueriedType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property unsigned long long Value
-                {
-                    unsigned long long get();
-                    void set(unsigned long long);
-                }
-
-                property CppSharp::Parser::AST::Expr^ DimensionExpression
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class ExpressionTraitExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ExpressionTraitExpr(class ::CppSharp::CppParser::AST::ExpressionTraitExpr* native);
-                ExpressionTraitExpr(class ::CppSharp::CppParser::AST::ExpressionTraitExpr* native, bool ownNativeInstance);
-                static ExpressionTraitExpr^ __CreateInstance(::System::IntPtr native);
-                static ExpressionTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ExpressionTraitExpr();
-
-                ExpressionTraitExpr(CppSharp::Parser::AST::ExpressionTraitExpr^ _0);
-
-                ~ExpressionTraitExpr();
-
-                property CppSharp::Parser::AST::Expr^ QueriedExpression
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool Value
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class OverloadExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                ref class FindResult : ICppInstance
-                {
-                public:
-
-                    property class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* NativePtr;
-                    property ::System::IntPtr __Instance
-                    {
-                        virtual ::System::IntPtr get();
-                        virtual void set(::System::IntPtr instance);
-                    }
-
-                    FindResult(class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* native);
-                    FindResult(class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* native, bool ownNativeInstance);
-                    static FindResult^ __CreateInstance(::System::IntPtr native);
-                    static FindResult^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                    FindResult();
-
-                    FindResult(CppSharp::Parser::AST::OverloadExpr::FindResult^ _0);
-
-                    ~FindResult();
-
-                protected:
-
-                    bool __ownsNativeInstance;
-                };
-
-                OverloadExpr(class ::CppSharp::CppParser::AST::OverloadExpr* native);
-                OverloadExpr(class ::CppSharp::CppParser::AST::OverloadExpr* native, bool ownNativeInstance);
-                static OverloadExpr^ __CreateInstance(::System::IntPtr native);
-                static OverloadExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                OverloadExpr();
-
-                OverloadExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                OverloadExpr(CppSharp::Parser::AST::OverloadExpr^ _0);
-
-                ~OverloadExpr();
-
-                property unsigned int NumDecls
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation NameLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation TemplateKeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasTemplateKeyword
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitTemplateArgs
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumTemplateArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                static operator CppSharp::Parser::AST::OverloadExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class UnresolvedLookupExpr : CppSharp::Parser::AST::OverloadExpr
-            {
-            public:
-
-                UnresolvedLookupExpr(class ::CppSharp::CppParser::AST::UnresolvedLookupExpr* native);
-                UnresolvedLookupExpr(class ::CppSharp::CppParser::AST::UnresolvedLookupExpr* native, bool ownNativeInstance);
-                static UnresolvedLookupExpr^ __CreateInstance(::System::IntPtr native);
-                static UnresolvedLookupExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                UnresolvedLookupExpr();
-
-                UnresolvedLookupExpr(CppSharp::Parser::AST::UnresolvedLookupExpr^ _0);
-
-                ~UnresolvedLookupExpr();
-
-                property bool RequiresADL
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsOverloaded
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class DependentScopeDeclRefExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                DependentScopeDeclRefExpr(class ::CppSharp::CppParser::AST::DependentScopeDeclRefExpr* native);
-                DependentScopeDeclRefExpr(class ::CppSharp::CppParser::AST::DependentScopeDeclRefExpr* native, bool ownNativeInstance);
-                static DependentScopeDeclRefExpr^ __CreateInstance(::System::IntPtr native);
-                static DependentScopeDeclRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                DependentScopeDeclRefExpr();
-
-                DependentScopeDeclRefExpr(CppSharp::Parser::AST::DependentScopeDeclRefExpr^ _0);
-
-                ~DependentScopeDeclRefExpr();
-
-                property CppSharp::Parser::SourceLocation Location
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation TemplateKeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasTemplateKeyword
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitTemplateArgs
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumTemplateArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class ExprWithCleanups : CppSharp::Parser::AST::FullExpr
-            {
-            public:
-
-                ExprWithCleanups(class ::CppSharp::CppParser::AST::ExprWithCleanups* native);
-                ExprWithCleanups(class ::CppSharp::CppParser::AST::ExprWithCleanups* native, bool ownNativeInstance);
-                static ExprWithCleanups^ __CreateInstance(::System::IntPtr native);
-                static ExprWithCleanups^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                ExprWithCleanups();
-
-                ExprWithCleanups(CppSharp::Parser::AST::ExprWithCleanups^ _0);
-
-                ~ExprWithCleanups();
-
-                property unsigned int NumObjects
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool CleanupsHaveSideEffects
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXUnresolvedConstructExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXUnresolvedConstructExpr(class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr* native);
-                CXXUnresolvedConstructExpr(class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr* native, bool ownNativeInstance);
-                static CXXUnresolvedConstructExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXUnresolvedConstructExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXUnresolvedConstructExpr();
-
-                CXXUnresolvedConstructExpr(CppSharp::Parser::AST::CXXUnresolvedConstructExpr^ _0);
-
-                ~CXXUnresolvedConstructExpr();
-
-                property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
-                {
-                    ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
-                    void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ TypeAsWritten
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool IsListInitialization
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property unsigned int GetargumentsCount
-                {
-                    unsigned int get();
-                }
-
-                CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
-
-                void Addarguments(CppSharp::Parser::AST::Expr^ s);
-
-                void Cleararguments();
-            };
-
-            public ref class CXXDependentScopeMemberExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXDependentScopeMemberExpr(class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr* native);
-                CXXDependentScopeMemberExpr(class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr* native, bool ownNativeInstance);
-                static CXXDependentScopeMemberExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXDependentScopeMemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXDependentScopeMemberExpr();
-
-                CXXDependentScopeMemberExpr(CppSharp::Parser::AST::CXXDependentScopeMemberExpr^ _0);
-
-                ~CXXDependentScopeMemberExpr();
-
-                property bool IsImplicitAccess
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Base
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ BaseType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property bool IsArrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::Declaration^ FirstQualifierFoundInScope
-                {
-                    CppSharp::Parser::AST::Declaration^ get();
-                    void set(CppSharp::Parser::AST::Declaration^);
-                }
-
-                property CppSharp::Parser::SourceLocation MemberLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation TemplateKeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation LAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RAngleLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property bool HasTemplateKeyword
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool HasExplicitTemplateArgs
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property unsigned int NumTemplateArgs
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class UnresolvedMemberExpr : CppSharp::Parser::AST::OverloadExpr
-            {
-            public:
-
-                UnresolvedMemberExpr(class ::CppSharp::CppParser::AST::UnresolvedMemberExpr* native);
-                UnresolvedMemberExpr(class ::CppSharp::CppParser::AST::UnresolvedMemberExpr* native, bool ownNativeInstance);
-                static UnresolvedMemberExpr^ __CreateInstance(::System::IntPtr native);
-                static UnresolvedMemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                UnresolvedMemberExpr();
-
-                UnresolvedMemberExpr(CppSharp::Parser::AST::UnresolvedMemberExpr^ _0);
-
-                ~UnresolvedMemberExpr();
-
-                property bool IsImplicitAccess
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::QualifiedType^ BaseType
-                {
-                    CppSharp::Parser::AST::QualifiedType^ get();
-                    void set(CppSharp::Parser::AST::QualifiedType^);
-                }
-
-                property bool HasUnresolvedUsing
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsArrow
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation MemberLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation ExprLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CXXNoexceptExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                CXXNoexceptExpr(class ::CppSharp::CppParser::AST::CXXNoexceptExpr* native);
-                CXXNoexceptExpr(class ::CppSharp::CppParser::AST::CXXNoexceptExpr* native, bool ownNativeInstance);
-                static CXXNoexceptExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXNoexceptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXNoexceptExpr();
-
-                CXXNoexceptExpr(CppSharp::Parser::AST::CXXNoexceptExpr^ _0);
-
-                ~CXXNoexceptExpr();
-
-                property CppSharp::Parser::AST::Expr^ Operand
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property bool Value
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class PackExpansionExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                PackExpansionExpr(class ::CppSharp::CppParser::AST::PackExpansionExpr* native);
-                PackExpansionExpr(class ::CppSharp::CppParser::AST::PackExpansionExpr* native, bool ownNativeInstance);
-                static PackExpansionExpr^ __CreateInstance(::System::IntPtr native);
-                static PackExpansionExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                PackExpansionExpr();
-
-                PackExpansionExpr(CppSharp::Parser::AST::PackExpansionExpr^ _0);
-
-                ~PackExpansionExpr();
-
-                property CppSharp::Parser::SourceLocation EllipsisLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class SizeOfPackExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                SizeOfPackExpr(class ::CppSharp::CppParser::AST::SizeOfPackExpr* native);
-                SizeOfPackExpr(class ::CppSharp::CppParser::AST::SizeOfPackExpr* native, bool ownNativeInstance);
-                static SizeOfPackExpr^ __CreateInstance(::System::IntPtr native);
-                static SizeOfPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                SizeOfPackExpr();
-
-                SizeOfPackExpr(CppSharp::Parser::AST::SizeOfPackExpr^ _0);
-
-                ~SizeOfPackExpr();
-
-                property CppSharp::Parser::SourceLocation OperatorLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation PackLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::Declaration^ Pack
-                {
-                    CppSharp::Parser::AST::Declaration^ get();
-                    void set(CppSharp::Parser::AST::Declaration^);
-                }
-
-                property unsigned int PackLength
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsPartiallySubstituted
-                {
-                    bool get();
-                    void set(bool);
-                }
+            AllowUndefinedBehavior = 1,
+            /// <summary>Allow any unmodeled side effect.</summary>
+            AllowSideEffects = 2
+        };
+
+        enum class ConstantExprKind
+        {
+            /// <summary>
+            /// <para><para>An integer constant expression (an array bound, enumerator, case value,</para></para>
+            /// <para><para>bit-field width, or similar) or similar.</para></para>
+            /// </summary>
+            Normal = 0,
+            /// <summary>
+            /// <para><para>A non-class template argument. Such a value is only used for mangling,</para></para>
+            /// <para><para>not for code generation, so can refer to dllimported functions.</para></para>
+            /// </summary>
+            NonClassTemplateArgument = 1,
+            /// <summary>A class template argument. Such a value is used for code generation.</summary>
+            ClassTemplateArgument = 2,
+            /// <summary>
+            /// <para><para>An immediate invocation. The destruction of the end result of this</para></para>
+            /// <para><para>evaluation is not part of the evaluation, but all other temporaries</para></para>
+            /// <para><para>are destroyed.</para></para>
+            /// </summary>
+            ImmediateInvocation = 3,
+            /// <summary>
+            /// <para><para>The initializer of an object with static storage duration. The object</para></para>
+            /// <para><para>is not destroyed, and undefined behavior is folded through like</para></para>
+            /// <para><para>isConstantInitializer allows.</para></para>
+            /// </summary>
+            Initializer = 4
+        };
+
+        /// <summary>
+        /// <para><para>Enumeration used to describe the kind of Null pointer constant</para></para>
+        /// <para><para>returned from </para></para>
+        /// </summary>
+        enum class NullPointerConstantKind
+        {
+            /// <summary>Expression is not a Null pointer constant.</summary>
+            NotNull = 0,
+            /// <summary>
+            /// <para><para>Expression is a Null pointer constant built from a zero integer</para></para>
+            /// <para><para>expression that is not a simple, possibly parenthesized, zero literal.</para></para>
+            /// <para><para>C++ Core Issue 903 will classify these expressions as &quot;not pointers&quot;</para></para>
+            /// <para><para>once it is adopted.</para></para>
+            /// <para><para>http://www.open-std.org/jtc1/sc22/wg21/docs/cwg_active.html#903</para></para>
+            /// </summary>
+            ZeroExpression = 1,
+            /// <summary>Expression is a Null pointer constant built from a literal zero.</summary>
+            ZeroLiteral = 2,
+            /// <summary>Expression is a C++11 nullptr.</summary>
+            CXX11_nullptr = 3,
+            /// <summary>Expression is a GNU-style __null constant.</summary>
+            GNUNull = 4
+        };
+
+        /// <summary>Enumeration used to describe how should cope with value-dependent expressions.</summary>
+        enum class NullPointerConstantValueDependence
+        {
+            /// <summary>Specifies that the expression should never be value-dependent.</summary>
+            NeverValueDependent = 0,
+            /// <summary>
+            /// <para><para>Specifies that a value-dependent expression of integral or</para></para>
+            /// <para><para>dependent type should be considered a null pointer constant.</para></para>
+            /// </summary>
+            ValueDependentIsNull = 1,
+            /// <summary>
+            /// <para><para>Specifies that a value-dependent expression should be considered</para></para>
+            /// <para><para>to never be a null pointer constant.</para></para>
+            /// </summary>
+            ValueDependentIsNotNull = 2
+        };
+
+        ref class Classification : ICppInstance
+        {
+        public:
+
+            /// <summary>The various classification results. Most of these mean prvalue.</summary>
+            enum class Kinds
+            {
+                LValue = 0,
+                XValue = 1,
+                Function = 2,
+                Void = 3,
+                AddressableVoid = 4,
+                DuplicateVectorComponents = 5,
+                DuplicateMatrixComponents = 6,
+                MemberFunction = 7,
+                SubObjCPropertySetting = 8,
+                ClassTemporary = 9,
+                ArrayTemporary = 10,
+                ObjCMessageRValue = 11,
+                PRValue = 12
+            };
+
+            /// <summary>The results of modification testing.</summary>
+            enum class ModifiableType
+            {
+                Untested = 0,
+                Modifiable = 1,
+                RValue = 2,
+                Function = 3,
+                LValueCast = 4,
+                NoSetterProperty = 5,
+                ConstQualified = 6,
+                ConstQualifiedField = 7,
+                ConstAddrSpace = 8,
+                ArrayType = 9,
+                IncompleteType = 10
             };
 
-            public ref class SubstNonTypeTemplateParmExpr : CppSharp::Parser::AST::Expr
+            property class ::CppSharp::CppParser::AST::Expr::Classification* NativePtr;
+            property ::System::IntPtr __Instance
             {
-            public:
+                virtual ::System::IntPtr get();
+                virtual void set(::System::IntPtr instance);
+            }
 
-                SubstNonTypeTemplateParmExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr* native);
-                SubstNonTypeTemplateParmExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr* native, bool ownNativeInstance);
-                static SubstNonTypeTemplateParmExpr^ __CreateInstance(::System::IntPtr native);
-                static SubstNonTypeTemplateParmExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                SubstNonTypeTemplateParmExpr();
+            Classification(class ::CppSharp::CppParser::AST::Expr::Classification* native);
+            Classification(class ::CppSharp::CppParser::AST::Expr::Classification* native, bool ownNativeInstance);
+            static Classification^ __CreateInstance(::System::IntPtr native);
+            static Classification^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+            Classification();
 
-                SubstNonTypeTemplateParmExpr(CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr^ _0);
+            Classification(CppSharp::Parser::AST::Expr::Classification^ _0);
 
-                ~SubstNonTypeTemplateParmExpr();
-
-                property CppSharp::Parser::SourceLocation NameLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Replacement
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Declaration^ AssociatedDecl
-                {
-                    CppSharp::Parser::AST::Declaration^ get();
-                    void set(CppSharp::Parser::AST::Declaration^);
-                }
-
-                property unsigned int Index
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsReferenceParameter
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class SubstNonTypeTemplateParmPackExpr : CppSharp::Parser::AST::Expr
-            {
-            public:
-
-                SubstNonTypeTemplateParmPackExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr* native);
-                SubstNonTypeTemplateParmPackExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr* native, bool ownNativeInstance);
-                static SubstNonTypeTemplateParmPackExpr^ __CreateInstance(::System::IntPtr native);
-                static SubstNonTypeTemplateParmPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                SubstNonTypeTemplateParmPackExpr();
-
-                SubstNonTypeTemplateParmPackExpr(CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr^ _0);
-
-                ~SubstNonTypeTemplateParmPackExpr();
-
-                property CppSharp::Parser::AST::Declaration^ AssociatedDecl
-                {
-                    CppSharp::Parser::AST::Declaration^ get();
-                    void set(CppSharp::Parser::AST::Declaration^);
-                }
-
-                property unsigned int Index
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property CppSharp::Parser::SourceLocation ParameterPackLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::TemplateArgument^ ArgumentPack
-                {
-                    CppSharp::Parser::AST::TemplateArgument^ get();
-                    void set(CppSharp::Parser::AST::TemplateArgument^);
-                }
-            };
+            ~Classification();
 
-            public ref class FunctionParmPackExpr : CppSharp::Parser::AST::Expr
+            property CppSharp::Parser::AST::Expr::Classification::Kinds Kind
             {
-            public:
+                CppSharp::Parser::AST::Expr::Classification::Kinds get();
+                void set(CppSharp::Parser::AST::Expr::Classification::Kinds);
+            }
 
-                FunctionParmPackExpr(class ::CppSharp::CppParser::AST::FunctionParmPackExpr* native);
-                FunctionParmPackExpr(class ::CppSharp::CppParser::AST::FunctionParmPackExpr* native, bool ownNativeInstance);
-                static FunctionParmPackExpr^ __CreateInstance(::System::IntPtr native);
-                static FunctionParmPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                FunctionParmPackExpr();
-
-                FunctionParmPackExpr(CppSharp::Parser::AST::FunctionParmPackExpr^ _0);
-
-                ~FunctionParmPackExpr();
-
-                property CppSharp::Parser::SourceLocation ParameterPackLocation
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property unsigned int NumExpansions
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-            };
-
-            public ref class MaterializeTemporaryExpr : CppSharp::Parser::AST::Expr
+            property CppSharp::Parser::AST::Expr::Classification::ModifiableType Modifiable
             {
-            public:
-
-                MaterializeTemporaryExpr(class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr* native);
-                MaterializeTemporaryExpr(class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr* native, bool ownNativeInstance);
-                static MaterializeTemporaryExpr^ __CreateInstance(::System::IntPtr native);
-                static MaterializeTemporaryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                MaterializeTemporaryExpr();
-
-                MaterializeTemporaryExpr(CppSharp::Parser::AST::MaterializeTemporaryExpr^ _0);
+                CppSharp::Parser::AST::Expr::Classification::ModifiableType get();
+                void set(CppSharp::Parser::AST::Expr::Classification::ModifiableType);
+            }
 
-                ~MaterializeTemporaryExpr();
-
-                property CppSharp::Parser::AST::Expr^ SubExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property unsigned int ManglingNumber
-                {
-                    unsigned int get();
-                    void set(unsigned int);
-                }
-
-                property bool IsBoundToLvalueReference
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class CXXFoldExpr : CppSharp::Parser::AST::Expr
+            property bool IsLValue
             {
-            public:
-
-                enum class SubExpr
-                {
-                    Callee = 0,
-                    LHS = 1,
-                    RHS = 2,
-                    Count = 3
-                };
-
-                CXXFoldExpr(class ::CppSharp::CppParser::AST::CXXFoldExpr* native);
-                CXXFoldExpr(class ::CppSharp::CppParser::AST::CXXFoldExpr* native, bool ownNativeInstance);
-                static CXXFoldExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXFoldExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXFoldExpr();
-
-                CXXFoldExpr(CppSharp::Parser::AST::CXXFoldExpr^ _0);
+                bool get();
+                void set(bool);
+            }
 
-                ~CXXFoldExpr();
-
-                property CppSharp::Parser::AST::UnresolvedLookupExpr^ Callee
-                {
-                    CppSharp::Parser::AST::UnresolvedLookupExpr^ get();
-                    void set(CppSharp::Parser::AST::UnresolvedLookupExpr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ LHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ RHS
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property bool IsRightFold
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property bool IsLeftFold
-                {
-                    bool get();
-                    void set(bool);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Pattern
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Init
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation LParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation RParenLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceLocation EllipsisLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::AST::BinaryOperatorKind Operator
-                {
-                    CppSharp::Parser::AST::BinaryOperatorKind get();
-                    void set(CppSharp::Parser::AST::BinaryOperatorKind);
-                }
-            };
-
-            public ref class CXXParenListInitExpr : CppSharp::Parser::AST::Expr
+            property bool IsXValue
             {
-            public:
-
-                CXXParenListInitExpr(class ::CppSharp::CppParser::AST::CXXParenListInitExpr* native);
-                CXXParenListInitExpr(class ::CppSharp::CppParser::AST::CXXParenListInitExpr* native, bool ownNativeInstance);
-                static CXXParenListInitExpr^ __CreateInstance(::System::IntPtr native);
-                static CXXParenListInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CXXParenListInitExpr();
-
-                CXXParenListInitExpr(CppSharp::Parser::AST::CXXParenListInitExpr^ _0);
-
-                ~CXXParenListInitExpr();
+                bool get();
+                void set(bool);
+            }
 
-                property CppSharp::Parser::SourceLocation InitLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-
-                property CppSharp::Parser::SourceRange^ SourceRange
-                {
-                    CppSharp::Parser::SourceRange^ get();
-                    void set(CppSharp::Parser::SourceRange^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ArrayFiller
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-            };
-
-            public ref class CoroutineSuspendExpr : CppSharp::Parser::AST::Expr
+            property bool IsGLValue
             {
-            public:
-
-                enum class SubExpr
-                {
-                    Operand = 0,
-                    Common = 1,
-                    Ready = 2,
-                    Suspend = 3,
-                    Resume = 4,
-                    Count = 5
-                };
-
-                CoroutineSuspendExpr(class ::CppSharp::CppParser::AST::CoroutineSuspendExpr* native);
-                CoroutineSuspendExpr(class ::CppSharp::CppParser::AST::CoroutineSuspendExpr* native, bool ownNativeInstance);
-                static CoroutineSuspendExpr^ __CreateInstance(::System::IntPtr native);
-                static CoroutineSuspendExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CoroutineSuspendExpr();
-
-                CoroutineSuspendExpr(CppSharp::Parser::AST::StmtClass klass);
-
-                CoroutineSuspendExpr(CppSharp::Parser::AST::CoroutineSuspendExpr^ _0);
-
-                ~CoroutineSuspendExpr();
-
-                property CppSharp::Parser::AST::Expr^ CommonExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::OpaqueValueExpr^ OpaqueValue
-                {
-                    CppSharp::Parser::AST::OpaqueValueExpr^ get();
-                    void set(CppSharp::Parser::AST::OpaqueValueExpr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ReadyExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ SuspendExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ ResumeExpr
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::Expr^ Operand
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::SourceLocation KeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
+                bool get();
+                void set(bool);
+            }
 
-                static operator CppSharp::Parser::AST::CoroutineSuspendExpr^(CppSharp::Parser::AST::StmtClass klass);
-            };
-
-            public ref class CoawaitExpr : CppSharp::Parser::AST::CoroutineSuspendExpr
+            property bool IsPRValue
             {
-            public:
-
-                CoawaitExpr(class ::CppSharp::CppParser::AST::CoawaitExpr* native);
-                CoawaitExpr(class ::CppSharp::CppParser::AST::CoawaitExpr* native, bool ownNativeInstance);
-                static CoawaitExpr^ __CreateInstance(::System::IntPtr native);
-                static CoawaitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CoawaitExpr();
-
-                CoawaitExpr(CppSharp::Parser::AST::CoawaitExpr^ _0);
+                bool get();
+                void set(bool);
+            }
 
-                ~CoawaitExpr();
-
-                property bool IsImplicit
-                {
-                    bool get();
-                    void set(bool);
-                }
-            };
-
-            public ref class DependentCoawaitExpr : CppSharp::Parser::AST::Expr
+            property bool IsRValue
             {
-            public:
-
-                DependentCoawaitExpr(class ::CppSharp::CppParser::AST::DependentCoawaitExpr* native);
-                DependentCoawaitExpr(class ::CppSharp::CppParser::AST::DependentCoawaitExpr* native, bool ownNativeInstance);
-                static DependentCoawaitExpr^ __CreateInstance(::System::IntPtr native);
-                static DependentCoawaitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                DependentCoawaitExpr();
+                bool get();
+                void set(bool);
+            }
 
-                DependentCoawaitExpr(CppSharp::Parser::AST::DependentCoawaitExpr^ _0);
-
-                ~DependentCoawaitExpr();
-
-                property CppSharp::Parser::AST::Expr^ Operand
-                {
-                    CppSharp::Parser::AST::Expr^ get();
-                    void set(CppSharp::Parser::AST::Expr^);
-                }
-
-                property CppSharp::Parser::AST::UnresolvedLookupExpr^ OperatorCoawaitLookup
-                {
-                    CppSharp::Parser::AST::UnresolvedLookupExpr^ get();
-                    void set(CppSharp::Parser::AST::UnresolvedLookupExpr^);
-                }
-
-                property CppSharp::Parser::SourceLocation KeywordLoc
-                {
-                    CppSharp::Parser::SourceLocation get();
-                    void set(CppSharp::Parser::SourceLocation);
-                }
-            };
-
-            public ref class CoyieldExpr : CppSharp::Parser::AST::CoroutineSuspendExpr
+            property bool IsModifiable
             {
-            public:
+                bool get();
+                void set(bool);
+            }
 
-                CoyieldExpr(class ::CppSharp::CppParser::AST::CoyieldExpr* native);
-                CoyieldExpr(class ::CppSharp::CppParser::AST::CoyieldExpr* native, bool ownNativeInstance);
-                static CoyieldExpr^ __CreateInstance(::System::IntPtr native);
-                static CoyieldExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                CoyieldExpr();
+        protected:
 
-                CoyieldExpr(CppSharp::Parser::AST::CoyieldExpr^ _0);
+            bool __ownsNativeInstance;
+        };
 
-                ~CoyieldExpr();
-            };
+        Expr(class ::CppSharp::CppParser::AST::Expr* native);
+        Expr(class ::CppSharp::CppParser::AST::Expr* native, bool ownNativeInstance);
+        static Expr^ __CreateInstance(::System::IntPtr native);
+        static Expr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        Expr();
 
-            public ref class BuiltinBitCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
-            {
-            public:
+        Expr(CppSharp::Parser::AST::StmtClass klass);
 
-                BuiltinBitCastExpr(class ::CppSharp::CppParser::AST::BuiltinBitCastExpr* native);
-                BuiltinBitCastExpr(class ::CppSharp::CppParser::AST::BuiltinBitCastExpr* native, bool ownNativeInstance);
-                static BuiltinBitCastExpr^ __CreateInstance(::System::IntPtr native);
-                static BuiltinBitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
-                BuiltinBitCastExpr();
+        Expr(CppSharp::Parser::AST::Expr^ _0);
 
-                BuiltinBitCastExpr(CppSharp::Parser::AST::BuiltinBitCastExpr^ _0);
+        ~Expr();
 
-                ~BuiltinBitCastExpr();
-            };
+        property CppSharp::Parser::AST::ExprDependence Dependence
+        {
+            CppSharp::Parser::AST::ExprDependence get();
+            void set(CppSharp::Parser::AST::ExprDependence);
         }
-    }
+
+        property CppSharp::Parser::AST::QualifiedType^ Type
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property bool IsValueDependent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsTypeDependent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsInstantiationDependent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ContainsUnexpandedParameterPack
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ContainsErrors
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsReadIfDiscardedInCPlusPlus11
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsLValue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsPRValue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsXValue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsGLValue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsOrdinaryOrBitFieldObject
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool RefersToMatrixElement
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasPlaceholderType
+        {
+            bool get();
+            void set(bool);
+        }
+
+        static operator CppSharp::Parser::AST::Expr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class FullExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        FullExpr(class ::CppSharp::CppParser::AST::FullExpr* native);
+        FullExpr(class ::CppSharp::CppParser::AST::FullExpr* native, bool ownNativeInstance);
+        static FullExpr^ __CreateInstance(::System::IntPtr native);
+        static FullExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        FullExpr();
+
+        FullExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        FullExpr(CppSharp::Parser::AST::FullExpr^ _0);
+
+        ~FullExpr();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        static operator CppSharp::Parser::AST::FullExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class ConstantExpr : CppSharp::Parser::AST::FullExpr
+    {
+    public:
+
+        ConstantExpr(class ::CppSharp::CppParser::AST::ConstantExpr* native);
+        ConstantExpr(class ::CppSharp::CppParser::AST::ConstantExpr* native, bool ownNativeInstance);
+        static ConstantExpr^ __CreateInstance(::System::IntPtr native);
+        static ConstantExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ConstantExpr();
+
+        ConstantExpr(CppSharp::Parser::AST::ConstantExpr^ _0);
+
+        ~ConstantExpr();
+
+        property CppSharp::Parser::AST::ConstantResultStorageKind ResultStorageKind
+        {
+            CppSharp::Parser::AST::ConstantResultStorageKind get();
+            void set(CppSharp::Parser::AST::ConstantResultStorageKind);
+        }
+
+        property bool IsImmediateInvocation
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasAPValueResult
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class OpaqueValueExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        OpaqueValueExpr(class ::CppSharp::CppParser::AST::OpaqueValueExpr* native);
+        OpaqueValueExpr(class ::CppSharp::CppParser::AST::OpaqueValueExpr* native, bool ownNativeInstance);
+        static OpaqueValueExpr^ __CreateInstance(::System::IntPtr native);
+        static OpaqueValueExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        OpaqueValueExpr();
+
+        OpaqueValueExpr(CppSharp::Parser::AST::OpaqueValueExpr^ _0);
+
+        ~OpaqueValueExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SourceExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool IsUnique
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class DeclRefExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        DeclRefExpr(class ::CppSharp::CppParser::AST::DeclRefExpr* native);
+        DeclRefExpr(class ::CppSharp::CppParser::AST::DeclRefExpr* native, bool ownNativeInstance);
+        static DeclRefExpr^ __CreateInstance(::System::IntPtr native);
+        static DeclRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DeclRefExpr();
+
+        DeclRefExpr(CppSharp::Parser::AST::DeclRefExpr^ _0);
+
+        ~DeclRefExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasQualifier
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasTemplateKWAndArgsInfo
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation TemplateKeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasTemplateKeyword
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitTemplateArgs
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool HadMultipleCandidates
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::NonOdrUseReason IsNonOdrUse
+        {
+            CppSharp::Parser::AST::NonOdrUseReason get();
+            void set(CppSharp::Parser::AST::NonOdrUseReason);
+        }
+
+        property bool RefersToEnclosingVariableOrCapture
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsImmediateEscalating
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsCapturedByCopyInLambdaWithExplicitObjectParameter
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class IntegerLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        IntegerLiteral(class ::CppSharp::CppParser::AST::IntegerLiteral* native);
+        IntegerLiteral(class ::CppSharp::CppParser::AST::IntegerLiteral* native, bool ownNativeInstance);
+        static IntegerLiteral^ __CreateInstance(::System::IntPtr native);
+        static IntegerLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        IntegerLiteral();
+
+        IntegerLiteral(CppSharp::Parser::AST::IntegerLiteral^ _0);
+
+        ~IntegerLiteral();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned long long Value
+        {
+            unsigned long long get();
+            void set(unsigned long long);
+        }
+    };
+
+    public ref class FixedPointLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        FixedPointLiteral(class ::CppSharp::CppParser::AST::FixedPointLiteral* native);
+        FixedPointLiteral(class ::CppSharp::CppParser::AST::FixedPointLiteral* native, bool ownNativeInstance);
+        static FixedPointLiteral^ __CreateInstance(::System::IntPtr native);
+        static FixedPointLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        FixedPointLiteral();
+
+        FixedPointLiteral(CppSharp::Parser::AST::FixedPointLiteral^ _0);
+
+        ~FixedPointLiteral();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int Scale
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class CharacterLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CharacterLiteral(class ::CppSharp::CppParser::AST::CharacterLiteral* native);
+        CharacterLiteral(class ::CppSharp::CppParser::AST::CharacterLiteral* native, bool ownNativeInstance);
+        static CharacterLiteral^ __CreateInstance(::System::IntPtr native);
+        static CharacterLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CharacterLiteral();
+
+        CharacterLiteral(CppSharp::Parser::AST::CharacterLiteral^ _0);
+
+        ~CharacterLiteral();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::CharacterLiteralKind Kind
+        {
+            CppSharp::Parser::AST::CharacterLiteralKind get();
+            void set(CppSharp::Parser::AST::CharacterLiteralKind);
+        }
+
+        property unsigned int Value
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class FloatingLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        FloatingLiteral(class ::CppSharp::CppParser::AST::FloatingLiteral* native);
+        FloatingLiteral(class ::CppSharp::CppParser::AST::FloatingLiteral* native, bool ownNativeInstance);
+        static FloatingLiteral^ __CreateInstance(::System::IntPtr native);
+        static FloatingLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        FloatingLiteral();
+
+        FloatingLiteral(CppSharp::Parser::AST::FloatingLiteral^ _0);
+
+        ~FloatingLiteral();
+
+        property CppSharp::Parser::AST::FloatSemantics RawSemantics
+        {
+            CppSharp::Parser::AST::FloatSemantics get();
+            void set(CppSharp::Parser::AST::FloatSemantics);
+        }
+
+        property bool Exact
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property double ValueAsApproximateDouble
+        {
+            double get();
+            void set(double);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ImaginaryLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ImaginaryLiteral(class ::CppSharp::CppParser::AST::ImaginaryLiteral* native);
+        ImaginaryLiteral(class ::CppSharp::CppParser::AST::ImaginaryLiteral* native, bool ownNativeInstance);
+        static ImaginaryLiteral^ __CreateInstance(::System::IntPtr native);
+        static ImaginaryLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ImaginaryLiteral();
+
+        ImaginaryLiteral(CppSharp::Parser::AST::ImaginaryLiteral^ _0);
+
+        ~ImaginaryLiteral();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class StringLiteral : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        StringLiteral(class ::CppSharp::CppParser::AST::StringLiteral* native);
+        StringLiteral(class ::CppSharp::CppParser::AST::StringLiteral* native, bool ownNativeInstance);
+        static StringLiteral^ __CreateInstance(::System::IntPtr native);
+        static StringLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        StringLiteral();
+
+        StringLiteral(CppSharp::Parser::AST::StringLiteral^ _0);
+
+        ~StringLiteral();
+
+        property ::System::String^ String
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property ::System::String^ Bytes
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property unsigned int ByteLength
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int Length
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int CharByteWidth
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsOrdinary
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsWide
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsUTF8
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsUTF16
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsUTF32
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsUnevaluated
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsPascal
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ContainsNonAscii
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ContainsNonAsciiOrNull
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumConcatenated
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class PredefinedExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        PredefinedExpr(class ::CppSharp::CppParser::AST::PredefinedExpr* native);
+        PredefinedExpr(class ::CppSharp::CppParser::AST::PredefinedExpr* native, bool ownNativeInstance);
+        static PredefinedExpr^ __CreateInstance(::System::IntPtr native);
+        static PredefinedExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        PredefinedExpr();
+
+        PredefinedExpr(CppSharp::Parser::AST::PredefinedExpr^ _0);
+
+        ~PredefinedExpr();
+
+        property CppSharp::Parser::AST::PredefinedIdentKind IdentKind
+        {
+            CppSharp::Parser::AST::PredefinedIdentKind get();
+            void set(CppSharp::Parser::AST::PredefinedIdentKind);
+        }
+
+        property bool IsTransparent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property ::System::String^ IdentKindName
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+    };
+
+    public ref class OpenACCAsteriskSizeExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        OpenACCAsteriskSizeExpr(class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr* native);
+        OpenACCAsteriskSizeExpr(class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr* native, bool ownNativeInstance);
+        static OpenACCAsteriskSizeExpr^ __CreateInstance(::System::IntPtr native);
+        static OpenACCAsteriskSizeExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        OpenACCAsteriskSizeExpr();
+
+        OpenACCAsteriskSizeExpr(CppSharp::Parser::AST::OpenACCAsteriskSizeExpr^ _0);
+
+        ~OpenACCAsteriskSizeExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class SYCLUniqueStableNameExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        SYCLUniqueStableNameExpr(class ::CppSharp::CppParser::AST::SYCLUniqueStableNameExpr* native);
+        SYCLUniqueStableNameExpr(class ::CppSharp::CppParser::AST::SYCLUniqueStableNameExpr* native, bool ownNativeInstance);
+        static SYCLUniqueStableNameExpr^ __CreateInstance(::System::IntPtr native);
+        static SYCLUniqueStableNameExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SYCLUniqueStableNameExpr();
+
+        SYCLUniqueStableNameExpr(CppSharp::Parser::AST::SYCLUniqueStableNameExpr^ _0);
+
+        ~SYCLUniqueStableNameExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ParenExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ParenExpr(class ::CppSharp::CppParser::AST::ParenExpr* native);
+        ParenExpr(class ::CppSharp::CppParser::AST::ParenExpr* native, bool ownNativeInstance);
+        static ParenExpr^ __CreateInstance(::System::IntPtr native);
+        static ParenExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ParenExpr();
+
+        ParenExpr(CppSharp::Parser::AST::ParenExpr^ _0);
+
+        ~ParenExpr();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation LParen
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParen
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsProducedByFoldExpansion
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class UnaryOperator : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        UnaryOperator(class ::CppSharp::CppParser::AST::UnaryOperator* native);
+        UnaryOperator(class ::CppSharp::CppParser::AST::UnaryOperator* native, bool ownNativeInstance);
+        static UnaryOperator^ __CreateInstance(::System::IntPtr native);
+        static UnaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        UnaryOperator();
+
+        UnaryOperator(CppSharp::Parser::AST::UnaryOperator^ _0);
+
+        ~UnaryOperator();
+
+        property CppSharp::Parser::AST::UnaryOperatorKind Opcode
+        {
+            CppSharp::Parser::AST::UnaryOperatorKind get();
+            void set(CppSharp::Parser::AST::UnaryOperatorKind);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool CanOverflow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsPrefix
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsPostfix
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsIncrementOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsDecrementOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsIncrementDecrementOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArithmeticOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasStoredFPFeatures
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class OffsetOfExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        OffsetOfExpr(class ::CppSharp::CppParser::AST::OffsetOfExpr* native);
+        OffsetOfExpr(class ::CppSharp::CppParser::AST::OffsetOfExpr* native, bool ownNativeInstance);
+        static OffsetOfExpr^ __CreateInstance(::System::IntPtr native);
+        static OffsetOfExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        OffsetOfExpr();
+
+        OffsetOfExpr(CppSharp::Parser::AST::OffsetOfExpr^ _0);
+
+        ~OffsetOfExpr();
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumComponents
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int NumExpressions
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class UnaryExprOrTypeTraitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        UnaryExprOrTypeTraitExpr(class ::CppSharp::CppParser::AST::UnaryExprOrTypeTraitExpr* native);
+        UnaryExprOrTypeTraitExpr(class ::CppSharp::CppParser::AST::UnaryExprOrTypeTraitExpr* native, bool ownNativeInstance);
+        static UnaryExprOrTypeTraitExpr^ __CreateInstance(::System::IntPtr native);
+        static UnaryExprOrTypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        UnaryExprOrTypeTraitExpr();
+
+        UnaryExprOrTypeTraitExpr(CppSharp::Parser::AST::UnaryExprOrTypeTraitExpr^ _0);
+
+        ~UnaryExprOrTypeTraitExpr();
+
+        property CppSharp::Parser::AST::UnaryExprOrTypeTrait Kind
+        {
+            CppSharp::Parser::AST::UnaryExprOrTypeTrait get();
+            void set(CppSharp::Parser::AST::UnaryExprOrTypeTrait);
+        }
+
+        property bool IsArgumentType
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ ArgumentType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ TypeOfArgument
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ArraySubscriptExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ArraySubscriptExpr(class ::CppSharp::CppParser::AST::ArraySubscriptExpr* native);
+        ArraySubscriptExpr(class ::CppSharp::CppParser::AST::ArraySubscriptExpr* native, bool ownNativeInstance);
+        static ArraySubscriptExpr^ __CreateInstance(::System::IntPtr native);
+        static ArraySubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ArraySubscriptExpr();
+
+        ArraySubscriptExpr(CppSharp::Parser::AST::ArraySubscriptExpr^ _0);
+
+        ~ArraySubscriptExpr();
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation RBracketLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class MatrixSingleSubscriptExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MatrixSingleSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr* native);
+        MatrixSingleSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr* native, bool ownNativeInstance);
+        static MatrixSingleSubscriptExpr^ __CreateInstance(::System::IntPtr native);
+        static MatrixSingleSubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MatrixSingleSubscriptExpr();
+
+        MatrixSingleSubscriptExpr(CppSharp::Parser::AST::MatrixSingleSubscriptExpr^ _0);
+
+        ~MatrixSingleSubscriptExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RowIdx
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RBracketLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class MatrixSubscriptExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MatrixSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSubscriptExpr* native);
+        MatrixSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSubscriptExpr* native, bool ownNativeInstance);
+        static MatrixSubscriptExpr^ __CreateInstance(::System::IntPtr native);
+        static MatrixSubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MatrixSubscriptExpr();
+
+        MatrixSubscriptExpr(CppSharp::Parser::AST::MatrixSubscriptExpr^ _0);
+
+        ~MatrixSubscriptExpr();
+
+        property bool IsIncomplete
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RowIdx
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ColumnIdx
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RBracketLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CallExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class ADLCallKind : unsigned char
+        {
+            NotADL = 0,
+            UsesADL = 1
+        };
+
+        CallExpr(class ::CppSharp::CppParser::AST::CallExpr* native);
+        CallExpr(class ::CppSharp::CppParser::AST::CallExpr* native, bool ownNativeInstance);
+        static CallExpr^ __CreateInstance(::System::IntPtr native);
+        static CallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CallExpr();
+
+        CallExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        CallExpr(CppSharp::Parser::AST::CallExpr^ _0);
+
+        ~CallExpr();
+
+        property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
+        {
+            ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
+            void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Callee
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::CallExpr::ADLCallKind aDLCallKind
+        {
+            CppSharp::Parser::AST::CallExpr::ADLCallKind get();
+            void set(CppSharp::Parser::AST::CallExpr::ADLCallKind);
+        }
+
+        property bool UsesADL
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasStoredFPFeatures
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool UsesMemberSyntax
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool CoroElideSafe
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int BuiltinCallee
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsCallToStdMove
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int GetargumentsCount
+        {
+            unsigned int get();
+        }
+
+        CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
+
+        void Addarguments(CppSharp::Parser::AST::Expr^ s);
+
+        void Cleararguments();
+
+        static operator CppSharp::Parser::AST::CallExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class MemberExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MemberExpr(class ::CppSharp::CppParser::AST::MemberExpr* native);
+        MemberExpr(class ::CppSharp::CppParser::AST::MemberExpr* native, bool ownNativeInstance);
+        static MemberExpr^ __CreateInstance(::System::IntPtr native);
+        static MemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MemberExpr();
+
+        MemberExpr(CppSharp::Parser::AST::MemberExpr^ _0);
+
+        ~MemberExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool HasQualifier
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation TemplateKeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasTemplateKeyword
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitTemplateArgs
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool Arrow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation MemberLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsImplicitAccess
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HadMultipleCandidates
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::NonOdrUseReason IsNonOdrUse
+        {
+            CppSharp::Parser::AST::NonOdrUseReason get();
+            void set(CppSharp::Parser::AST::NonOdrUseReason);
+        }
+    };
+
+    public ref class CompoundLiteralExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CompoundLiteralExpr(class ::CppSharp::CppParser::AST::CompoundLiteralExpr* native);
+        CompoundLiteralExpr(class ::CppSharp::CppParser::AST::CompoundLiteralExpr* native, bool ownNativeInstance);
+        static CompoundLiteralExpr^ __CreateInstance(::System::IntPtr native);
+        static CompoundLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CompoundLiteralExpr();
+
+        CompoundLiteralExpr(CppSharp::Parser::AST::CompoundLiteralExpr^ _0);
+
+        ~CompoundLiteralExpr();
+
+        property CppSharp::Parser::AST::Expr^ Initializer
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool FileScope
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasStaticStorage
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CastExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CastExpr(class ::CppSharp::CppParser::AST::CastExpr* native);
+        CastExpr(class ::CppSharp::CppParser::AST::CastExpr* native, bool ownNativeInstance);
+        static CastExpr^ __CreateInstance(::System::IntPtr native);
+        static CastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CastExpr();
+
+        CastExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        CastExpr(CppSharp::Parser::AST::CastExpr^ _0);
+
+        ~CastExpr();
+
+        property CppSharp::Parser::AST::CastKind CastKind
+        {
+            CppSharp::Parser::AST::CastKind get();
+            void set(CppSharp::Parser::AST::CastKind);
+        }
+
+        property ::System::String^ CastKindName
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Declaration^ ConversionFunction
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property bool PathEmpty
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int PathSize
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool HasStoredFPFeatures
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ChangesVolatileQualification
+        {
+            bool get();
+            void set(bool);
+        }
+
+        static operator CppSharp::Parser::AST::CastExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class ImplicitCastExpr : CppSharp::Parser::AST::CastExpr
+    {
+    public:
+
+        enum class OnStack_t
+        {
+            OnStack = 0
+        };
+
+        ImplicitCastExpr(class ::CppSharp::CppParser::AST::ImplicitCastExpr* native);
+        ImplicitCastExpr(class ::CppSharp::CppParser::AST::ImplicitCastExpr* native, bool ownNativeInstance);
+        static ImplicitCastExpr^ __CreateInstance(::System::IntPtr native);
+        static ImplicitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ImplicitCastExpr();
+
+        ImplicitCastExpr(CppSharp::Parser::AST::ImplicitCastExpr^ _0);
+
+        ~ImplicitCastExpr();
+
+        property bool IsPartOfExplicitCast
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class ExplicitCastExpr : CppSharp::Parser::AST::CastExpr
+    {
+    public:
+
+        ExplicitCastExpr(class ::CppSharp::CppParser::AST::ExplicitCastExpr* native);
+        ExplicitCastExpr(class ::CppSharp::CppParser::AST::ExplicitCastExpr* native, bool ownNativeInstance);
+        static ExplicitCastExpr^ __CreateInstance(::System::IntPtr native);
+        static ExplicitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ExplicitCastExpr();
+
+        ExplicitCastExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        ExplicitCastExpr(CppSharp::Parser::AST::ExplicitCastExpr^ _0);
+
+        ~ExplicitCastExpr();
+
+        property CppSharp::Parser::AST::QualifiedType^ TypeAsWritten
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        static operator CppSharp::Parser::AST::ExplicitCastExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class CStyleCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
+    {
+    public:
+
+        CStyleCastExpr(class ::CppSharp::CppParser::AST::CStyleCastExpr* native);
+        CStyleCastExpr(class ::CppSharp::CppParser::AST::CStyleCastExpr* native, bool ownNativeInstance);
+        static CStyleCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CStyleCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CStyleCastExpr();
+
+        CStyleCastExpr(CppSharp::Parser::AST::CStyleCastExpr^ _0);
+
+        ~CStyleCastExpr();
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class BinaryOperator : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        BinaryOperator(class ::CppSharp::CppParser::AST::BinaryOperator* native);
+        BinaryOperator(class ::CppSharp::CppParser::AST::BinaryOperator* native, bool ownNativeInstance);
+        static BinaryOperator^ __CreateInstance(::System::IntPtr native);
+        static BinaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        BinaryOperator();
+
+        BinaryOperator(CppSharp::Parser::AST::StmtClass klass);
+
+        BinaryOperator(CppSharp::Parser::AST::BinaryOperator^ _0);
+
+        ~BinaryOperator();
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::BinaryOperatorKind Opcode
+        {
+            CppSharp::Parser::AST::BinaryOperatorKind get();
+            void set(CppSharp::Parser::AST::BinaryOperatorKind);
+        }
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property ::System::String^ OpcodeStr
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property bool IsPtrMemOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsMultiplicativeOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsAdditiveOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsShiftOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsBitwiseOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsRelationalOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsEqualityOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsComparisonOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsCommaOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsLogicalOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsAssignmentOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsCompoundAssignmentOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsShiftAssignOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasStoredFPFeatures
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExcludedOverflowPattern
+        {
+            bool get();
+            void set(bool);
+        }
+
+        static operator CppSharp::Parser::AST::BinaryOperator^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class CompoundAssignOperator : CppSharp::Parser::AST::BinaryOperator
+    {
+    public:
+
+        CompoundAssignOperator(class ::CppSharp::CppParser::AST::CompoundAssignOperator* native);
+        CompoundAssignOperator(class ::CppSharp::CppParser::AST::CompoundAssignOperator* native, bool ownNativeInstance);
+        static CompoundAssignOperator^ __CreateInstance(::System::IntPtr native);
+        static CompoundAssignOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CompoundAssignOperator();
+
+        CompoundAssignOperator(CppSharp::Parser::AST::CompoundAssignOperator^ _0);
+
+        ~CompoundAssignOperator();
+
+        property CppSharp::Parser::AST::QualifiedType^ ComputationLHSType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ ComputationResultType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+    };
+
+    public ref class AbstractConditionalOperator : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        AbstractConditionalOperator(class ::CppSharp::CppParser::AST::AbstractConditionalOperator* native);
+        AbstractConditionalOperator(class ::CppSharp::CppParser::AST::AbstractConditionalOperator* native, bool ownNativeInstance);
+        static AbstractConditionalOperator^ __CreateInstance(::System::IntPtr native);
+        static AbstractConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        AbstractConditionalOperator();
+
+        AbstractConditionalOperator(CppSharp::Parser::AST::StmtClass klass);
+
+        AbstractConditionalOperator(CppSharp::Parser::AST::AbstractConditionalOperator^ _0);
+
+        ~AbstractConditionalOperator();
+
+        property CppSharp::Parser::AST::Expr^ Cond
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ TrueExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ FalseExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation QuestionLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ColonLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        static operator CppSharp::Parser::AST::AbstractConditionalOperator^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class ConditionalOperator : CppSharp::Parser::AST::AbstractConditionalOperator
+    {
+    public:
+
+        ConditionalOperator(class ::CppSharp::CppParser::AST::ConditionalOperator* native);
+        ConditionalOperator(class ::CppSharp::CppParser::AST::ConditionalOperator* native, bool ownNativeInstance);
+        static ConditionalOperator^ __CreateInstance(::System::IntPtr native);
+        static ConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ConditionalOperator();
+
+        ConditionalOperator(CppSharp::Parser::AST::ConditionalOperator^ _0);
+
+        ~ConditionalOperator();
+
+        property CppSharp::Parser::AST::Expr^ Cond
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ TrueExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ FalseExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class BinaryConditionalOperator : CppSharp::Parser::AST::AbstractConditionalOperator
+    {
+    public:
+
+        BinaryConditionalOperator(class ::CppSharp::CppParser::AST::BinaryConditionalOperator* native);
+        BinaryConditionalOperator(class ::CppSharp::CppParser::AST::BinaryConditionalOperator* native, bool ownNativeInstance);
+        static BinaryConditionalOperator^ __CreateInstance(::System::IntPtr native);
+        static BinaryConditionalOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        BinaryConditionalOperator();
+
+        BinaryConditionalOperator(CppSharp::Parser::AST::BinaryConditionalOperator^ _0);
+
+        ~BinaryConditionalOperator();
+
+        property CppSharp::Parser::AST::Expr^ Common
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::OpaqueValueExpr^ OpaqueValue
+        {
+            CppSharp::Parser::AST::OpaqueValueExpr^ get();
+            void set(CppSharp::Parser::AST::OpaqueValueExpr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Cond
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ TrueExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ FalseExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class AddrLabelExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        AddrLabelExpr(class ::CppSharp::CppParser::AST::AddrLabelExpr* native);
+        AddrLabelExpr(class ::CppSharp::CppParser::AST::AddrLabelExpr* native, bool ownNativeInstance);
+        static AddrLabelExpr^ __CreateInstance(::System::IntPtr native);
+        static AddrLabelExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        AddrLabelExpr();
+
+        AddrLabelExpr(CppSharp::Parser::AST::AddrLabelExpr^ _0);
+
+        ~AddrLabelExpr();
+
+        property CppSharp::Parser::SourceLocation AmpAmpLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LabelLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class StmtExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        StmtExpr(class ::CppSharp::CppParser::AST::StmtExpr* native);
+        StmtExpr(class ::CppSharp::CppParser::AST::StmtExpr* native, bool ownNativeInstance);
+        static StmtExpr^ __CreateInstance(::System::IntPtr native);
+        static StmtExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        StmtExpr();
+
+        StmtExpr(CppSharp::Parser::AST::StmtExpr^ _0);
+
+        ~StmtExpr();
+
+        property CppSharp::Parser::AST::CompoundStmt^ SubStmt
+        {
+            CppSharp::Parser::AST::CompoundStmt^ get();
+            void set(CppSharp::Parser::AST::CompoundStmt^);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int TemplateDepth
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class ShuffleVectorExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ShuffleVectorExpr(class ::CppSharp::CppParser::AST::ShuffleVectorExpr* native);
+        ShuffleVectorExpr(class ::CppSharp::CppParser::AST::ShuffleVectorExpr* native, bool ownNativeInstance);
+        static ShuffleVectorExpr^ __CreateInstance(::System::IntPtr native);
+        static ShuffleVectorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ShuffleVectorExpr();
+
+        ShuffleVectorExpr(CppSharp::Parser::AST::ShuffleVectorExpr^ _0);
+
+        ~ShuffleVectorExpr();
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumSubExprs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class ConvertVectorExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ConvertVectorExpr(class ::CppSharp::CppParser::AST::ConvertVectorExpr* native);
+        ConvertVectorExpr(class ::CppSharp::CppParser::AST::ConvertVectorExpr* native, bool ownNativeInstance);
+        static ConvertVectorExpr^ __CreateInstance(::System::IntPtr native);
+        static ConvertVectorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ConvertVectorExpr();
+
+        ConvertVectorExpr(CppSharp::Parser::AST::ConvertVectorExpr^ _0);
+
+        ~ConvertVectorExpr();
+
+        property bool HasStoredFPFeatures
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SrcExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ChooseExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ChooseExpr(class ::CppSharp::CppParser::AST::ChooseExpr* native);
+        ChooseExpr(class ::CppSharp::CppParser::AST::ChooseExpr* native, bool ownNativeInstance);
+        static ChooseExpr^ __CreateInstance(::System::IntPtr native);
+        static ChooseExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ChooseExpr();
+
+        ChooseExpr(CppSharp::Parser::AST::ChooseExpr^ _0);
+
+        ~ChooseExpr();
+
+        property bool IsConditionTrue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsConditionDependent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ChosenSubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Cond
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class GNUNullExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        GNUNullExpr(class ::CppSharp::CppParser::AST::GNUNullExpr* native);
+        GNUNullExpr(class ::CppSharp::CppParser::AST::GNUNullExpr* native, bool ownNativeInstance);
+        static GNUNullExpr^ __CreateInstance(::System::IntPtr native);
+        static GNUNullExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        GNUNullExpr();
+
+        GNUNullExpr(CppSharp::Parser::AST::GNUNullExpr^ _0);
+
+        ~GNUNullExpr();
+
+        property CppSharp::Parser::SourceLocation TokenLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class VAArgExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class VarArgKind
+        {
+            Std = 0,
+            MS = 1,
+            ZOS = 2
+        };
+
+        VAArgExpr(class ::CppSharp::CppParser::AST::VAArgExpr* native);
+        VAArgExpr(class ::CppSharp::CppParser::AST::VAArgExpr* native, bool ownNativeInstance);
+        static VAArgExpr^ __CreateInstance(::System::IntPtr native);
+        static VAArgExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        VAArgExpr();
+
+        VAArgExpr(CppSharp::Parser::AST::VAArgExpr^ _0);
+
+        ~VAArgExpr();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::VAArgExpr::VarArgKind VarargABI
+        {
+            CppSharp::Parser::AST::VAArgExpr::VarArgKind get();
+            void set(CppSharp::Parser::AST::VAArgExpr::VarArgKind);
+        }
+
+        property bool IsMicrosoftABI
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsZOSABI
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class SourceLocExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        SourceLocExpr(class ::CppSharp::CppParser::AST::SourceLocExpr* native);
+        SourceLocExpr(class ::CppSharp::CppParser::AST::SourceLocExpr* native, bool ownNativeInstance);
+        static SourceLocExpr^ __CreateInstance(::System::IntPtr native);
+        static SourceLocExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SourceLocExpr();
+
+        SourceLocExpr(CppSharp::Parser::AST::SourceLocExpr^ _0);
+
+        ~SourceLocExpr();
+
+        property ::System::String^ BuiltinStr
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property CppSharp::Parser::AST::SourceLocIdentKind IdentKind
+        {
+            CppSharp::Parser::AST::SourceLocIdentKind get();
+            void set(CppSharp::Parser::AST::SourceLocIdentKind);
+        }
+
+        property bool IsIntType
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class EmbedExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        EmbedExpr(class ::CppSharp::CppParser::AST::EmbedExpr* native);
+        EmbedExpr(class ::CppSharp::CppParser::AST::EmbedExpr* native, bool ownNativeInstance);
+        static EmbedExpr^ __CreateInstance(::System::IntPtr native);
+        static EmbedExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        EmbedExpr();
+
+        EmbedExpr(CppSharp::Parser::AST::EmbedExpr^ _0);
+
+        ~EmbedExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property ::System::String^ FileName
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property unsigned int StartingElementPos
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int DataElementCount
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class InitListExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        InitListExpr(class ::CppSharp::CppParser::AST::InitListExpr* native);
+        InitListExpr(class ::CppSharp::CppParser::AST::InitListExpr* native, bool ownNativeInstance);
+        static InitListExpr^ __CreateInstance(::System::IntPtr native);
+        static InitListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        InitListExpr();
+
+        InitListExpr(CppSharp::Parser::AST::InitListExpr^ _0);
+
+        ~InitListExpr();
+
+        property unsigned int NumInits
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int NumInitsWithEmbedExpanded
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool HasZeroInits
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasOneInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ArrayFiller
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool HasArrayFiller
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasDesignatedInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsExplicit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsStringLiteralInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsTransparent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation LBraceLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RBraceLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsSemanticForm
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::InitListExpr^ SemanticForm
+        {
+            CppSharp::Parser::AST::InitListExpr^ get();
+            void set(CppSharp::Parser::AST::InitListExpr^);
+        }
+
+        property bool IsSyntacticForm
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::InitListExpr^ SyntacticForm
+        {
+            CppSharp::Parser::AST::InitListExpr^ get();
+            void set(CppSharp::Parser::AST::InitListExpr^);
+        }
+    };
+
+    public ref class DesignatedInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ref class Designator : ICppInstance
+        {
+        public:
+
+            /// <summary>The kind of designator this describes.</summary>
+            enum class DesignatorKind
+            {
+                FieldDesignator = 0,
+                ArrayDesignator = 1,
+                ArrayRangeDesignator = 2
+            };
+
+            ref class FieldDesignatorInfo : ICppInstance
+            {
+            public:
+
+                property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* NativePtr;
+                property ::System::IntPtr __Instance
+                {
+                    virtual ::System::IntPtr get();
+                    virtual void set(::System::IntPtr instance);
+                }
+
+                FieldDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* native);
+                FieldDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* native, bool ownNativeInstance);
+                static FieldDesignatorInfo^ __CreateInstance(::System::IntPtr native);
+                static FieldDesignatorInfo^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+                FieldDesignatorInfo();
+
+                FieldDesignatorInfo(CppSharp::Parser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo^ _0);
+
+                ~FieldDesignatorInfo();
+
+            protected:
+
+                bool __ownsNativeInstance;
+            };
+
+            ref class ArrayOrRangeDesignatorInfo : ICppInstance
+            {
+            public:
+
+                property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* NativePtr;
+                property ::System::IntPtr __Instance
+                {
+                    virtual ::System::IntPtr get();
+                    virtual void set(::System::IntPtr instance);
+                }
+
+                ArrayOrRangeDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* native);
+                ArrayOrRangeDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo* native, bool ownNativeInstance);
+                static ArrayOrRangeDesignatorInfo^ __CreateInstance(::System::IntPtr native);
+                static ArrayOrRangeDesignatorInfo^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+                ArrayOrRangeDesignatorInfo();
+
+                ArrayOrRangeDesignatorInfo(CppSharp::Parser::AST::DesignatedInitExpr::Designator::ArrayOrRangeDesignatorInfo^ _0);
+
+                ~ArrayOrRangeDesignatorInfo();
+
+            protected:
+
+                bool __ownsNativeInstance;
+            };
+
+            property class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* NativePtr;
+            property ::System::IntPtr __Instance
+            {
+                virtual ::System::IntPtr get();
+                virtual void set(::System::IntPtr instance);
+            }
+
+            Designator(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* native);
+            Designator(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator* native, bool ownNativeInstance);
+            static Designator^ __CreateInstance(::System::IntPtr native);
+            static Designator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+            Designator();
+
+            Designator(CppSharp::Parser::AST::DesignatedInitExpr::Designator^ _0);
+
+            ~Designator();
+
+            property bool IsFieldDesignator
+            {
+                bool get();
+                void set(bool);
+            }
+
+            property bool IsArrayDesignator
+            {
+                bool get();
+                void set(bool);
+            }
+
+            property bool IsArrayRangeDesignator
+            {
+                bool get();
+                void set(bool);
+            }
+
+            property CppSharp::Parser::AST::Field^ FieldDecl
+            {
+                CppSharp::Parser::AST::Field^ get();
+                void set(CppSharp::Parser::AST::Field^);
+            }
+
+            property CppSharp::Parser::SourceLocation DotLoc
+            {
+                CppSharp::Parser::SourceLocation get();
+                void set(CppSharp::Parser::SourceLocation);
+            }
+
+            property CppSharp::Parser::SourceLocation FieldLoc
+            {
+                CppSharp::Parser::SourceLocation get();
+                void set(CppSharp::Parser::SourceLocation);
+            }
+
+            property unsigned int ArrayIndex
+            {
+                unsigned int get();
+                void set(unsigned int);
+            }
+
+            property CppSharp::Parser::SourceLocation LBracketLoc
+            {
+                CppSharp::Parser::SourceLocation get();
+                void set(CppSharp::Parser::SourceLocation);
+            }
+
+            property CppSharp::Parser::SourceLocation EllipsisLoc
+            {
+                CppSharp::Parser::SourceLocation get();
+                void set(CppSharp::Parser::SourceLocation);
+            }
+
+            property CppSharp::Parser::SourceLocation RBracketLoc
+            {
+                CppSharp::Parser::SourceLocation get();
+                void set(CppSharp::Parser::SourceLocation);
+            }
+
+            property CppSharp::Parser::SourceRange^ SourceRange
+            {
+                CppSharp::Parser::SourceRange^ get();
+                void set(CppSharp::Parser::SourceRange^);
+            }
+
+        protected:
+
+            bool __ownsNativeInstance;
+        };
+
+        DesignatedInitExpr(class ::CppSharp::CppParser::AST::DesignatedInitExpr* native);
+        DesignatedInitExpr(class ::CppSharp::CppParser::AST::DesignatedInitExpr* native, bool ownNativeInstance);
+        static DesignatedInitExpr^ __CreateInstance(::System::IntPtr native);
+        static DesignatedInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DesignatedInitExpr();
+
+        DesignatedInitExpr(CppSharp::Parser::AST::DesignatedInitExpr^ _0);
+
+        ~DesignatedInitExpr();
+
+        property unsigned int Size
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation EqualOrColonLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsDirectInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool UsesGNUSyntax
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Init
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property unsigned int NumSubExprs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceRange^ DesignatorsSourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+    };
+
+    public ref class NoInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        NoInitExpr(class ::CppSharp::CppParser::AST::NoInitExpr* native);
+        NoInitExpr(class ::CppSharp::CppParser::AST::NoInitExpr* native, bool ownNativeInstance);
+        static NoInitExpr^ __CreateInstance(::System::IntPtr native);
+        static NoInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        NoInitExpr();
+
+        NoInitExpr(CppSharp::Parser::AST::NoInitExpr^ _0);
+
+        ~NoInitExpr();
+    };
+
+    public ref class DesignatedInitUpdateExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        DesignatedInitUpdateExpr(class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr* native);
+        DesignatedInitUpdateExpr(class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr* native, bool ownNativeInstance);
+        static DesignatedInitUpdateExpr^ __CreateInstance(::System::IntPtr native);
+        static DesignatedInitUpdateExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DesignatedInitUpdateExpr();
+
+        DesignatedInitUpdateExpr(CppSharp::Parser::AST::DesignatedInitUpdateExpr^ _0);
+
+        ~DesignatedInitUpdateExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::InitListExpr^ Updater
+        {
+            CppSharp::Parser::AST::InitListExpr^ get();
+            void set(CppSharp::Parser::AST::InitListExpr^);
+        }
+    };
+
+    public ref class ArrayInitLoopExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ArrayInitLoopExpr(class ::CppSharp::CppParser::AST::ArrayInitLoopExpr* native);
+        ArrayInitLoopExpr(class ::CppSharp::CppParser::AST::ArrayInitLoopExpr* native, bool ownNativeInstance);
+        static ArrayInitLoopExpr^ __CreateInstance(::System::IntPtr native);
+        static ArrayInitLoopExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ArrayInitLoopExpr();
+
+        ArrayInitLoopExpr(CppSharp::Parser::AST::ArrayInitLoopExpr^ _0);
+
+        ~ArrayInitLoopExpr();
+
+        property CppSharp::Parser::AST::OpaqueValueExpr^ CommonExpr
+        {
+            CppSharp::Parser::AST::OpaqueValueExpr^ get();
+            void set(CppSharp::Parser::AST::OpaqueValueExpr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class ArrayInitIndexExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ArrayInitIndexExpr(class ::CppSharp::CppParser::AST::ArrayInitIndexExpr* native);
+        ArrayInitIndexExpr(class ::CppSharp::CppParser::AST::ArrayInitIndexExpr* native, bool ownNativeInstance);
+        static ArrayInitIndexExpr^ __CreateInstance(::System::IntPtr native);
+        static ArrayInitIndexExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ArrayInitIndexExpr();
+
+        ArrayInitIndexExpr(CppSharp::Parser::AST::ArrayInitIndexExpr^ _0);
+
+        ~ArrayInitIndexExpr();
+    };
+
+    public ref class ImplicitValueInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ImplicitValueInitExpr(class ::CppSharp::CppParser::AST::ImplicitValueInitExpr* native);
+        ImplicitValueInitExpr(class ::CppSharp::CppParser::AST::ImplicitValueInitExpr* native, bool ownNativeInstance);
+        static ImplicitValueInitExpr^ __CreateInstance(::System::IntPtr native);
+        static ImplicitValueInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ImplicitValueInitExpr();
+
+        ImplicitValueInitExpr(CppSharp::Parser::AST::ImplicitValueInitExpr^ _0);
+
+        ~ImplicitValueInitExpr();
+    };
+
+    public ref class ParenListExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ParenListExpr(class ::CppSharp::CppParser::AST::ParenListExpr* native);
+        ParenListExpr(class ::CppSharp::CppParser::AST::ParenListExpr* native, bool ownNativeInstance);
+        static ParenListExpr^ __CreateInstance(::System::IntPtr native);
+        static ParenListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ParenListExpr();
+
+        ParenListExpr(CppSharp::Parser::AST::ParenListExpr^ _0);
+
+        ~ParenListExpr();
+
+        property unsigned int NumExprs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class GenericSelectionExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        GenericSelectionExpr(class ::CppSharp::CppParser::AST::GenericSelectionExpr* native);
+        GenericSelectionExpr(class ::CppSharp::CppParser::AST::GenericSelectionExpr* native, bool ownNativeInstance);
+        static GenericSelectionExpr^ __CreateInstance(::System::IntPtr native);
+        static GenericSelectionExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        GenericSelectionExpr();
+
+        GenericSelectionExpr(CppSharp::Parser::AST::GenericSelectionExpr^ _0);
+
+        ~GenericSelectionExpr();
+
+        property unsigned int NumAssocs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int ResultIndex
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsResultDependent
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsExprPredicate
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsTypePredicate
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation GenericLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation DefaultLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ExtVectorElementExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ExtVectorElementExpr(class ::CppSharp::CppParser::AST::ExtVectorElementExpr* native);
+        ExtVectorElementExpr(class ::CppSharp::CppParser::AST::ExtVectorElementExpr* native, bool ownNativeInstance);
+        static ExtVectorElementExpr^ __CreateInstance(::System::IntPtr native);
+        static ExtVectorElementExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ExtVectorElementExpr();
+
+        ExtVectorElementExpr(CppSharp::Parser::AST::ExtVectorElementExpr^ _0);
+
+        ~ExtVectorElementExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation AccessorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumElements
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool ContainsDuplicateElements
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArrow
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class MatrixElementExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MatrixElementExpr(class ::CppSharp::CppParser::AST::MatrixElementExpr* native);
+        MatrixElementExpr(class ::CppSharp::CppParser::AST::MatrixElementExpr* native, bool ownNativeInstance);
+        static MatrixElementExpr^ __CreateInstance(::System::IntPtr native);
+        static MatrixElementExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MatrixElementExpr();
+
+        MatrixElementExpr(CppSharp::Parser::AST::MatrixElementExpr^ _0);
+
+        ~MatrixElementExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation AccessorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumElements
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool ContainsDuplicateElements
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class BlockExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        BlockExpr(class ::CppSharp::CppParser::AST::BlockExpr* native);
+        BlockExpr(class ::CppSharp::CppParser::AST::BlockExpr* native, bool ownNativeInstance);
+        static BlockExpr^ __CreateInstance(::System::IntPtr native);
+        static BlockExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        BlockExpr();
+
+        BlockExpr(CppSharp::Parser::AST::BlockExpr^ _0);
+
+        ~BlockExpr();
+
+        property CppSharp::Parser::SourceLocation CaretLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class AsTypeExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        AsTypeExpr(class ::CppSharp::CppParser::AST::AsTypeExpr* native);
+        AsTypeExpr(class ::CppSharp::CppParser::AST::AsTypeExpr* native, bool ownNativeInstance);
+        static AsTypeExpr^ __CreateInstance(::System::IntPtr native);
+        static AsTypeExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        AsTypeExpr();
+
+        AsTypeExpr(CppSharp::Parser::AST::AsTypeExpr^ _0);
+
+        ~AsTypeExpr();
+
+        property CppSharp::Parser::AST::Expr^ SrcExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class PseudoObjectExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        PseudoObjectExpr(class ::CppSharp::CppParser::AST::PseudoObjectExpr* native);
+        PseudoObjectExpr(class ::CppSharp::CppParser::AST::PseudoObjectExpr* native, bool ownNativeInstance);
+        static PseudoObjectExpr^ __CreateInstance(::System::IntPtr native);
+        static PseudoObjectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        PseudoObjectExpr();
+
+        PseudoObjectExpr(CppSharp::Parser::AST::PseudoObjectExpr^ _0);
+
+        ~PseudoObjectExpr();
+
+        property unsigned int ResultExprIndex
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int NumSemanticExprs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class AtomicExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class AtomicOp
+        {
+            AtomicAddFetch = 0,
+            AtomicAndFetch = 1,
+            AtomicClear = 2,
+            AtomicCompareExchange = 3,
+            AtomicCompareExchangeN = 4,
+            AtomicExchange = 5,
+            AtomicExchangeN = 6,
+            AtomicFetchAdd = 7,
+            AtomicFetchAnd = 8,
+            AtomicFetchFmaximum = 9,
+            AtomicFetchFmaximumNum = 10,
+            AtomicFetchFminimum = 11,
+            AtomicFetchFminimumNum = 12,
+            AtomicFetchMax = 13,
+            AtomicFetchMin = 14,
+            AtomicFetchNand = 15,
+            AtomicFetchOr = 16,
+            AtomicFetchSub = 17,
+            AtomicFetchUdec = 18,
+            AtomicFetchUinc = 19,
+            AtomicFetchXor = 20,
+            AtomicLoad = 21,
+            AtomicLoadN = 22,
+            AtomicMaxFetch = 23,
+            AtomicMinFetch = 24,
+            AtomicNandFetch = 25,
+            AtomicOrFetch = 26,
+            AtomicStore = 27,
+            AtomicStoreN = 28,
+            AtomicSubFetch = 29,
+            AtomicTestAndSet = 30,
+            AtomicXorFetch = 31,
+            C11AtomicCompareExchangeStrong = 32,
+            C11AtomicCompareExchangeWeak = 33,
+            C11AtomicExchange = 34,
+            C11AtomicFetchAdd = 35,
+            C11AtomicFetchAnd = 36,
+            C11AtomicFetchMax = 37,
+            C11AtomicFetchMin = 38,
+            C11AtomicFetchNand = 39,
+            C11AtomicFetchOr = 40,
+            C11AtomicFetchSub = 41,
+            C11AtomicFetchXor = 42,
+            C11AtomicInit = 43,
+            C11AtomicLoad = 44,
+            C11AtomicStore = 45,
+            HipAtomicCompareExchangeStrong = 46,
+            HipAtomicCompareExchangeWeak = 47,
+            HipAtomicExchange = 48,
+            HipAtomicFetchAdd = 49,
+            HipAtomicFetchAnd = 50,
+            HipAtomicFetchMax = 51,
+            HipAtomicFetchMin = 52,
+            HipAtomicFetchOr = 53,
+            HipAtomicFetchSub = 54,
+            HipAtomicFetchXor = 55,
+            HipAtomicLoad = 56,
+            HipAtomicStore = 57,
+            OpenclAtomicCompareExchangeStrong = 58,
+            OpenclAtomicCompareExchangeWeak = 59,
+            OpenclAtomicExchange = 60,
+            OpenclAtomicFetchAdd = 61,
+            OpenclAtomicFetchAnd = 62,
+            OpenclAtomicFetchMax = 63,
+            OpenclAtomicFetchMin = 64,
+            OpenclAtomicFetchOr = 65,
+            OpenclAtomicFetchSub = 66,
+            OpenclAtomicFetchXor = 67,
+            OpenclAtomicInit = 68,
+            OpenclAtomicLoad = 69,
+            OpenclAtomicStore = 70,
+            ScopedAtomicAddFetch = 71,
+            ScopedAtomicAndFetch = 72,
+            ScopedAtomicCompareExchange = 73,
+            ScopedAtomicCompareExchangeN = 74,
+            ScopedAtomicExchange = 75,
+            ScopedAtomicExchangeN = 76,
+            ScopedAtomicFetchAdd = 77,
+            ScopedAtomicFetchAnd = 78,
+            ScopedAtomicFetchFmaximum = 79,
+            ScopedAtomicFetchFmaximumNum = 80,
+            ScopedAtomicFetchFminimum = 81,
+            ScopedAtomicFetchFminimumNum = 82,
+            ScopedAtomicFetchMax = 83,
+            ScopedAtomicFetchMin = 84,
+            ScopedAtomicFetchNand = 85,
+            ScopedAtomicFetchOr = 86,
+            ScopedAtomicFetchSub = 87,
+            ScopedAtomicFetchXor = 88,
+            ScopedAtomicLoad = 89,
+            ScopedAtomicLoadN = 90,
+            ScopedAtomicMaxFetch = 91,
+            ScopedAtomicMinFetch = 92,
+            ScopedAtomicNandFetch = 93,
+            ScopedAtomicOrFetch = 94,
+            ScopedAtomicStore = 95,
+            ScopedAtomicStoreN = 96,
+            ScopedAtomicSubFetch = 97,
+            ScopedAtomicFetchUdec = 98,
+            ScopedAtomicFetchUinc = 99,
+            ScopedAtomicXorFetch = 100
+        };
+
+        AtomicExpr(class ::CppSharp::CppParser::AST::AtomicExpr* native);
+        AtomicExpr(class ::CppSharp::CppParser::AST::AtomicExpr* native, bool ownNativeInstance);
+        static AtomicExpr^ __CreateInstance(::System::IntPtr native);
+        static AtomicExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        AtomicExpr();
+
+        AtomicExpr(CppSharp::Parser::AST::AtomicExpr^ _0);
+
+        ~AtomicExpr();
+
+        property CppSharp::Parser::AST::Expr^ Ptr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Order
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Scope
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Val1
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ OrderFail
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Val2
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Weak
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ ValueType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::AtomicExpr::AtomicOp Op
+        {
+            CppSharp::Parser::AST::AtomicExpr::AtomicOp get();
+            void set(CppSharp::Parser::AST::AtomicExpr::AtomicOp);
+        }
+
+        property ::System::String^ OpAsString
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property unsigned int NumSubExprs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsVolatile
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsCmpXChg
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasVal1Operand
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsOpenCL
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsHIP
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ThreadPrivateMemoryAtomicsAreUndefined
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation BuiltinLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class ArraySectionExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class ArraySectionType
+        {
+            OMPArraySection = 0,
+            OpenACCArraySection = 1
+        };
+
+        ArraySectionExpr(class ::CppSharp::CppParser::AST::ArraySectionExpr* native);
+        ArraySectionExpr(class ::CppSharp::CppParser::AST::ArraySectionExpr* native, bool ownNativeInstance);
+        static ArraySectionExpr^ __CreateInstance(::System::IntPtr native);
+        static ArraySectionExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ArraySectionExpr();
+
+        ArraySectionExpr(CppSharp::Parser::AST::ArraySectionExpr^ _0);
+
+        ~ArraySectionExpr();
+
+        property CppSharp::Parser::AST::QualifiedType^ ElementType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ BaseType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property bool IsOMPArraySection
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsOpenACCArraySection
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation ColonLocFirst
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ColonLocSecond
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RBracketLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class HLSLOutArgExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        HLSLOutArgExpr(class ::CppSharp::CppParser::AST::HLSLOutArgExpr* native);
+        HLSLOutArgExpr(class ::CppSharp::CppParser::AST::HLSLOutArgExpr* native, bool ownNativeInstance);
+        static HLSLOutArgExpr^ __CreateInstance(::System::IntPtr native);
+        static HLSLOutArgExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        HLSLOutArgExpr();
+
+        HLSLOutArgExpr(CppSharp::Parser::AST::HLSLOutArgExpr^ _0);
+
+        ~HLSLOutArgExpr();
+
+        property bool IsInOut
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class RecoveryExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        RecoveryExpr(class ::CppSharp::CppParser::AST::RecoveryExpr* native);
+        RecoveryExpr(class ::CppSharp::CppParser::AST::RecoveryExpr* native, bool ownNativeInstance);
+        static RecoveryExpr^ __CreateInstance(::System::IntPtr native);
+        static RecoveryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        RecoveryExpr();
+
+        RecoveryExpr(CppSharp::Parser::AST::RecoveryExpr^ _0);
+
+        ~RecoveryExpr();
+    };
+
+    public ref class CXXOperatorCallExpr : CppSharp::Parser::AST::CallExpr
+    {
+    public:
+
+        CXXOperatorCallExpr(class ::CppSharp::CppParser::AST::CXXOperatorCallExpr* native);
+        CXXOperatorCallExpr(class ::CppSharp::CppParser::AST::CXXOperatorCallExpr* native, bool ownNativeInstance);
+        static CXXOperatorCallExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXOperatorCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXOperatorCallExpr();
+
+        CXXOperatorCallExpr(CppSharp::Parser::AST::CXXOperatorCallExpr^ _0);
+
+        ~CXXOperatorCallExpr();
+
+        property CppSharp::Parser::AST::OverloadedOperatorKind Operator
+        {
+            CppSharp::Parser::AST::OverloadedOperatorKind get();
+            void set(CppSharp::Parser::AST::OverloadedOperatorKind);
+        }
+
+        property bool IsAssignmentOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsComparisonOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsReversed
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsInfixBinaryOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+    };
+
+    public ref class CXXMemberCallExpr : CppSharp::Parser::AST::CallExpr
+    {
+    public:
+
+        CXXMemberCallExpr(class ::CppSharp::CppParser::AST::CXXMemberCallExpr* native);
+        CXXMemberCallExpr(class ::CppSharp::CppParser::AST::CXXMemberCallExpr* native, bool ownNativeInstance);
+        static CXXMemberCallExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXMemberCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXMemberCallExpr();
+
+        CXXMemberCallExpr(CppSharp::Parser::AST::CXXMemberCallExpr^ _0);
+
+        ~CXXMemberCallExpr();
+
+        property CppSharp::Parser::AST::Expr^ ImplicitObjectArgument
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ ObjectType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::Method^ MethodDecl
+        {
+            CppSharp::Parser::AST::Method^ get();
+            void set(CppSharp::Parser::AST::Method^);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CUDAKernelCallExpr : CppSharp::Parser::AST::CallExpr
+    {
+    public:
+
+        CUDAKernelCallExpr(class ::CppSharp::CppParser::AST::CUDAKernelCallExpr* native);
+        CUDAKernelCallExpr(class ::CppSharp::CppParser::AST::CUDAKernelCallExpr* native, bool ownNativeInstance);
+        static CUDAKernelCallExpr^ __CreateInstance(::System::IntPtr native);
+        static CUDAKernelCallExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CUDAKernelCallExpr();
+
+        CUDAKernelCallExpr(CppSharp::Parser::AST::CUDAKernelCallExpr^ _0);
+
+        ~CUDAKernelCallExpr();
+    };
+
+    public ref class CXXRewrittenBinaryOperator : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXRewrittenBinaryOperator(class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator* native);
+        CXXRewrittenBinaryOperator(class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator* native, bool ownNativeInstance);
+        static CXXRewrittenBinaryOperator^ __CreateInstance(::System::IntPtr native);
+        static CXXRewrittenBinaryOperator^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXRewrittenBinaryOperator();
+
+        CXXRewrittenBinaryOperator(CppSharp::Parser::AST::CXXRewrittenBinaryOperator^ _0);
+
+        ~CXXRewrittenBinaryOperator();
+
+        property bool IsReversed
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::BinaryOperatorKind Operator
+        {
+            CppSharp::Parser::AST::BinaryOperatorKind get();
+            void set(CppSharp::Parser::AST::BinaryOperatorKind);
+        }
+
+        property CppSharp::Parser::AST::BinaryOperatorKind Opcode
+        {
+            CppSharp::Parser::AST::BinaryOperatorKind get();
+            void set(CppSharp::Parser::AST::BinaryOperatorKind);
+        }
+
+        property ::System::String^ OpcodeStr
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property bool IsComparisonOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsAssignmentOp
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+    };
+
+    public ref class CXXNamedCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
+    {
+    public:
+
+        CXXNamedCastExpr(class ::CppSharp::CppParser::AST::CXXNamedCastExpr* native);
+        CXXNamedCastExpr(class ::CppSharp::CppParser::AST::CXXNamedCastExpr* native, bool ownNativeInstance);
+        static CXXNamedCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXNamedCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXNamedCastExpr();
+
+        CXXNamedCastExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        CXXNamedCastExpr(CppSharp::Parser::AST::CXXNamedCastExpr^ _0);
+
+        ~CXXNamedCastExpr();
+
+        property ::System::String^ CastName
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceRange^ AngleBrackets
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        static operator CppSharp::Parser::AST::CXXNamedCastExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class CXXStaticCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
+    {
+    public:
+
+        CXXStaticCastExpr(class ::CppSharp::CppParser::AST::CXXStaticCastExpr* native);
+        CXXStaticCastExpr(class ::CppSharp::CppParser::AST::CXXStaticCastExpr* native, bool ownNativeInstance);
+        static CXXStaticCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXStaticCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXStaticCastExpr();
+
+        CXXStaticCastExpr(CppSharp::Parser::AST::CXXStaticCastExpr^ _0);
+
+        ~CXXStaticCastExpr();
+    };
+
+    public ref class CXXDynamicCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
+    {
+    public:
+
+        CXXDynamicCastExpr(class ::CppSharp::CppParser::AST::CXXDynamicCastExpr* native);
+        CXXDynamicCastExpr(class ::CppSharp::CppParser::AST::CXXDynamicCastExpr* native, bool ownNativeInstance);
+        static CXXDynamicCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXDynamicCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXDynamicCastExpr();
+
+        CXXDynamicCastExpr(CppSharp::Parser::AST::CXXDynamicCastExpr^ _0);
+
+        ~CXXDynamicCastExpr();
+
+        property bool IsAlwaysNull
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXReinterpretCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
+    {
+    public:
+
+        CXXReinterpretCastExpr(class ::CppSharp::CppParser::AST::CXXReinterpretCastExpr* native);
+        CXXReinterpretCastExpr(class ::CppSharp::CppParser::AST::CXXReinterpretCastExpr* native, bool ownNativeInstance);
+        static CXXReinterpretCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXReinterpretCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXReinterpretCastExpr();
+
+        CXXReinterpretCastExpr(CppSharp::Parser::AST::CXXReinterpretCastExpr^ _0);
+
+        ~CXXReinterpretCastExpr();
+    };
+
+    public ref class CXXConstCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
+    {
+    public:
+
+        CXXConstCastExpr(class ::CppSharp::CppParser::AST::CXXConstCastExpr* native);
+        CXXConstCastExpr(class ::CppSharp::CppParser::AST::CXXConstCastExpr* native, bool ownNativeInstance);
+        static CXXConstCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXConstCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXConstCastExpr();
+
+        CXXConstCastExpr(CppSharp::Parser::AST::CXXConstCastExpr^ _0);
+
+        ~CXXConstCastExpr();
+    };
+
+    public ref class CXXAddrspaceCastExpr : CppSharp::Parser::AST::CXXNamedCastExpr
+    {
+    public:
+
+        CXXAddrspaceCastExpr(class ::CppSharp::CppParser::AST::CXXAddrspaceCastExpr* native);
+        CXXAddrspaceCastExpr(class ::CppSharp::CppParser::AST::CXXAddrspaceCastExpr* native, bool ownNativeInstance);
+        static CXXAddrspaceCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXAddrspaceCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXAddrspaceCastExpr();
+
+        CXXAddrspaceCastExpr(CppSharp::Parser::AST::CXXAddrspaceCastExpr^ _0);
+
+        ~CXXAddrspaceCastExpr();
+    };
+
+    public ref class UserDefinedLiteral : CppSharp::Parser::AST::CallExpr
+    {
+    public:
+
+        /// <summary>The kind of literal operator which is invoked.</summary>
+        enum class LiteralOperatorKind
+        {
+            /// <summary>Raw form: operator &quot;&quot;X (const char *)</summary>
+            Raw = 0,
+            /// <summary>Raw form: operator &quot;&quot;X...&gt;()</summary>
+            Template = 1,
+            /// <summary>operator &quot;&quot;X (unsigned long long)</summary>
+            Integer = 2,
+            /// <summary>operator &quot;&quot;X (long double)</summary>
+            Floating = 3,
+            /// <summary>operator &quot;&quot;X (const CharT *, size_t)</summary>
+            String = 4,
+            /// <summary>operator &quot;&quot;X (CharT)</summary>
+            Character = 5
+        };
+
+        UserDefinedLiteral(class ::CppSharp::CppParser::AST::UserDefinedLiteral* native);
+        UserDefinedLiteral(class ::CppSharp::CppParser::AST::UserDefinedLiteral* native, bool ownNativeInstance);
+        static UserDefinedLiteral^ __CreateInstance(::System::IntPtr native);
+        static UserDefinedLiteral^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        UserDefinedLiteral();
+
+        UserDefinedLiteral(CppSharp::Parser::AST::UserDefinedLiteral^ _0);
+
+        ~UserDefinedLiteral();
+
+        property CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind literalOperatorKind
+        {
+            CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind get();
+            void set(CppSharp::Parser::AST::UserDefinedLiteral::LiteralOperatorKind);
+        }
+
+        property CppSharp::Parser::SourceLocation UDSuffixLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXBoolLiteralExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXBoolLiteralExpr(class ::CppSharp::CppParser::AST::CXXBoolLiteralExpr* native);
+        CXXBoolLiteralExpr(class ::CppSharp::CppParser::AST::CXXBoolLiteralExpr* native, bool ownNativeInstance);
+        static CXXBoolLiteralExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXBoolLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXBoolLiteralExpr();
+
+        CXXBoolLiteralExpr(CppSharp::Parser::AST::CXXBoolLiteralExpr^ _0);
+
+        ~CXXBoolLiteralExpr();
+
+        property bool Value
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXNullPtrLiteralExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXNullPtrLiteralExpr(class ::CppSharp::CppParser::AST::CXXNullPtrLiteralExpr* native);
+        CXXNullPtrLiteralExpr(class ::CppSharp::CppParser::AST::CXXNullPtrLiteralExpr* native, bool ownNativeInstance);
+        static CXXNullPtrLiteralExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXNullPtrLiteralExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXNullPtrLiteralExpr();
+
+        CXXNullPtrLiteralExpr(CppSharp::Parser::AST::CXXNullPtrLiteralExpr^ _0);
+
+        ~CXXNullPtrLiteralExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXStdInitializerListExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXStdInitializerListExpr(class ::CppSharp::CppParser::AST::CXXStdInitializerListExpr* native);
+        CXXStdInitializerListExpr(class ::CppSharp::CppParser::AST::CXXStdInitializerListExpr* native, bool ownNativeInstance);
+        static CXXStdInitializerListExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXStdInitializerListExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXStdInitializerListExpr();
+
+        CXXStdInitializerListExpr(CppSharp::Parser::AST::CXXStdInitializerListExpr^ _0);
+
+        ~CXXStdInitializerListExpr();
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+    };
+
+    public ref class CXXTypeidExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXTypeidExpr(class ::CppSharp::CppParser::AST::CXXTypeidExpr* native);
+        CXXTypeidExpr(class ::CppSharp::CppParser::AST::CXXTypeidExpr* native, bool ownNativeInstance);
+        static CXXTypeidExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXTypeidExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXTypeidExpr();
+
+        CXXTypeidExpr(CppSharp::Parser::AST::CXXTypeidExpr^ _0);
+
+        ~CXXTypeidExpr();
+
+        property bool IsPotentiallyEvaluated
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsTypeOperand
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ExprOperand
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property bool HasNullCheck
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class MSPropertyRefExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MSPropertyRefExpr(class ::CppSharp::CppParser::AST::MSPropertyRefExpr* native);
+        MSPropertyRefExpr(class ::CppSharp::CppParser::AST::MSPropertyRefExpr* native, bool ownNativeInstance);
+        static MSPropertyRefExpr^ __CreateInstance(::System::IntPtr native);
+        static MSPropertyRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MSPropertyRefExpr();
+
+        MSPropertyRefExpr(CppSharp::Parser::AST::MSPropertyRefExpr^ _0);
+
+        ~MSPropertyRefExpr();
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property bool IsImplicitAccess
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ BaseExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool IsArrow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation MemberLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class MSPropertySubscriptExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MSPropertySubscriptExpr(class ::CppSharp::CppParser::AST::MSPropertySubscriptExpr* native);
+        MSPropertySubscriptExpr(class ::CppSharp::CppParser::AST::MSPropertySubscriptExpr* native, bool ownNativeInstance);
+        static MSPropertySubscriptExpr^ __CreateInstance(::System::IntPtr native);
+        static MSPropertySubscriptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MSPropertySubscriptExpr();
+
+        MSPropertySubscriptExpr(CppSharp::Parser::AST::MSPropertySubscriptExpr^ _0);
+
+        ~MSPropertySubscriptExpr();
+
+        property CppSharp::Parser::SourceLocation RBracketLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXUuidofExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXUuidofExpr(class ::CppSharp::CppParser::AST::CXXUuidofExpr* native);
+        CXXUuidofExpr(class ::CppSharp::CppParser::AST::CXXUuidofExpr* native, bool ownNativeInstance);
+        static CXXUuidofExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXUuidofExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXUuidofExpr();
+
+        CXXUuidofExpr(CppSharp::Parser::AST::CXXUuidofExpr^ _0);
+
+        ~CXXUuidofExpr();
+
+        property bool IsTypeOperand
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ExprOperand
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property ::System::String^ GuidDecl
+        {
+            ::System::String^ get();
+            void set(::System::String^);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+    };
+
+    public ref class CXXThisExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXThisExpr(class ::CppSharp::CppParser::AST::CXXThisExpr* native);
+        CXXThisExpr(class ::CppSharp::CppParser::AST::CXXThisExpr* native, bool ownNativeInstance);
+        static CXXThisExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXThisExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXThisExpr();
+
+        CXXThisExpr(CppSharp::Parser::AST::CXXThisExpr^ _0);
+
+        ~CXXThisExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool Implicit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool CapturedByCopyInLambdaWithExplicitObjectParameter
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXThrowExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXThrowExpr(class ::CppSharp::CppParser::AST::CXXThrowExpr* native);
+        CXXThrowExpr(class ::CppSharp::CppParser::AST::CXXThrowExpr* native, bool ownNativeInstance);
+        static CXXThrowExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXThrowExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXThrowExpr();
+
+        CXXThrowExpr(CppSharp::Parser::AST::CXXThrowExpr^ _0);
+
+        ~CXXThrowExpr();
+
+        property CppSharp::Parser::SourceLocation ThrowLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsThrownVariableInScope
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXDefaultArgExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXDefaultArgExpr(class ::CppSharp::CppParser::AST::CXXDefaultArgExpr* native);
+        CXXDefaultArgExpr(class ::CppSharp::CppParser::AST::CXXDefaultArgExpr* native, bool ownNativeInstance);
+        static CXXDefaultArgExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXDefaultArgExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXDefaultArgExpr();
+
+        CXXDefaultArgExpr(CppSharp::Parser::AST::CXXDefaultArgExpr^ _0);
+
+        ~CXXDefaultArgExpr();
+
+        property bool HasRewrittenInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation UsedLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXDefaultInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXDefaultInitExpr(class ::CppSharp::CppParser::AST::CXXDefaultInitExpr* native);
+        CXXDefaultInitExpr(class ::CppSharp::CppParser::AST::CXXDefaultInitExpr* native, bool ownNativeInstance);
+        static CXXDefaultInitExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXDefaultInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXDefaultInitExpr();
+
+        CXXDefaultInitExpr(CppSharp::Parser::AST::CXXDefaultInitExpr^ _0);
+
+        ~CXXDefaultInitExpr();
+
+        property bool HasRewrittenInit
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation UsedLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXBindTemporaryExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXBindTemporaryExpr(class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr* native);
+        CXXBindTemporaryExpr(class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr* native, bool ownNativeInstance);
+        static CXXBindTemporaryExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXBindTemporaryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXBindTemporaryExpr();
+
+        CXXBindTemporaryExpr(CppSharp::Parser::AST::CXXBindTemporaryExpr^ _0);
+
+        ~CXXBindTemporaryExpr();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class CXXConstructExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXConstructExpr(class ::CppSharp::CppParser::AST::CXXConstructExpr* native);
+        CXXConstructExpr(class ::CppSharp::CppParser::AST::CXXConstructExpr* native, bool ownNativeInstance);
+        static CXXConstructExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXConstructExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXConstructExpr();
+
+        CXXConstructExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        CXXConstructExpr(CppSharp::Parser::AST::CXXConstructExpr^ _0);
+
+        ~CXXConstructExpr();
+
+        property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
+        {
+            ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
+            void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool Elidable
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HadMultipleCandidates
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ListInitialization
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool StdInitListInitialization
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool RequiresZeroInitialization
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsImmediateEscalating
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceRange^ ParenOrBraceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property unsigned int GetargumentsCount
+        {
+            unsigned int get();
+        }
+
+        CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
+
+        void Addarguments(CppSharp::Parser::AST::Expr^ s);
+
+        void Cleararguments();
+
+        static operator CppSharp::Parser::AST::CXXConstructExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class CXXInheritedCtorInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXInheritedCtorInitExpr(class ::CppSharp::CppParser::AST::CXXInheritedCtorInitExpr* native);
+        CXXInheritedCtorInitExpr(class ::CppSharp::CppParser::AST::CXXInheritedCtorInitExpr* native, bool ownNativeInstance);
+        static CXXInheritedCtorInitExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXInheritedCtorInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXInheritedCtorInitExpr();
+
+        CXXInheritedCtorInitExpr(CppSharp::Parser::AST::CXXInheritedCtorInitExpr^ _0);
+
+        ~CXXInheritedCtorInitExpr();
+
+        property bool ConstructsVBase
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool InheritedFromVBase
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXFunctionalCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
+    {
+    public:
+
+        CXXFunctionalCastExpr(class ::CppSharp::CppParser::AST::CXXFunctionalCastExpr* native);
+        CXXFunctionalCastExpr(class ::CppSharp::CppParser::AST::CXXFunctionalCastExpr* native, bool ownNativeInstance);
+        static CXXFunctionalCastExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXFunctionalCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXFunctionalCastExpr();
+
+        CXXFunctionalCastExpr(CppSharp::Parser::AST::CXXFunctionalCastExpr^ _0);
+
+        ~CXXFunctionalCastExpr();
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsListInitialization
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXTemporaryObjectExpr : CppSharp::Parser::AST::CXXConstructExpr
+    {
+    public:
+
+        CXXTemporaryObjectExpr(class ::CppSharp::CppParser::AST::CXXTemporaryObjectExpr* native);
+        CXXTemporaryObjectExpr(class ::CppSharp::CppParser::AST::CXXTemporaryObjectExpr* native, bool ownNativeInstance);
+        static CXXTemporaryObjectExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXTemporaryObjectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXTemporaryObjectExpr();
+
+        CXXTemporaryObjectExpr(CppSharp::Parser::AST::CXXTemporaryObjectExpr^ _0);
+
+        ~CXXTemporaryObjectExpr();
+    };
+
+    public ref class LambdaExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        LambdaExpr(class ::CppSharp::CppParser::AST::LambdaExpr* native);
+        LambdaExpr(class ::CppSharp::CppParser::AST::LambdaExpr* native, bool ownNativeInstance);
+        static LambdaExpr^ __CreateInstance(::System::IntPtr native);
+        static LambdaExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        LambdaExpr();
+
+        LambdaExpr(CppSharp::Parser::AST::LambdaExpr^ _0);
+
+        ~LambdaExpr();
+
+        property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ CaptureInits
+        {
+            ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
+            void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
+        }
+
+        property CppSharp::Parser::SourceLocation CaptureDefaultLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int CaptureSize
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceRange^ IntroducerRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property CppSharp::Parser::AST::Method^ CallOperator
+        {
+            CppSharp::Parser::AST::Method^ get();
+            void set(CppSharp::Parser::AST::Method^);
+        }
+
+        property bool IsGenericLambda
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Stmt^ Body
+        {
+            CppSharp::Parser::AST::Stmt^ get();
+            void set(CppSharp::Parser::AST::Stmt^);
+        }
+
+        property bool IsMutable
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitParameters
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitResultType
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int GetcaptureInitsCount
+        {
+            unsigned int get();
+        }
+
+        CppSharp::Parser::AST::Expr^ GetcaptureInits(unsigned int i);
+
+        void AddcaptureInits(CppSharp::Parser::AST::Expr^ s);
+
+        void ClearcaptureInits();
+    };
+
+    public ref class CXXScalarValueInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXScalarValueInitExpr(class ::CppSharp::CppParser::AST::CXXScalarValueInitExpr* native);
+        CXXScalarValueInitExpr(class ::CppSharp::CppParser::AST::CXXScalarValueInitExpr* native, bool ownNativeInstance);
+        static CXXScalarValueInitExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXScalarValueInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXScalarValueInitExpr();
+
+        CXXScalarValueInitExpr(CppSharp::Parser::AST::CXXScalarValueInitExpr^ _0);
+
+        ~CXXScalarValueInitExpr();
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXNewExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXNewExpr(class ::CppSharp::CppParser::AST::CXXNewExpr* native);
+        CXXNewExpr(class ::CppSharp::CppParser::AST::CXXNewExpr* native, bool ownNativeInstance);
+        static CXXNewExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXNewExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXNewExpr();
+
+        CXXNewExpr(CppSharp::Parser::AST::CXXNewExpr^ _0);
+
+        ~CXXNewExpr();
+
+        property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ PlacementArguments
+        {
+            ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
+            void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ AllocatedType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::AST::Function^ OperatorNew
+        {
+            CppSharp::Parser::AST::Function^ get();
+            void set(CppSharp::Parser::AST::Function^);
+        }
+
+        property CppSharp::Parser::AST::Function^ OperatorDelete
+        {
+            CppSharp::Parser::AST::Function^ get();
+            void set(CppSharp::Parser::AST::Function^);
+        }
+
+        property bool IsArray
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumPlacementArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int NumImplicitArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsParenTypeId
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceRange^ TypeIdParens
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property bool IsGlobalNew
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasInitializer
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::CXXNewInitializationStyle InitializationStyle
+        {
+            CppSharp::Parser::AST::CXXNewInitializationStyle get();
+            void set(CppSharp::Parser::AST::CXXNewInitializationStyle);
+        }
+
+        property CppSharp::Parser::AST::CXXConstructExpr^ ConstructExpr
+        {
+            CppSharp::Parser::AST::CXXConstructExpr^ get();
+            void set(CppSharp::Parser::AST::CXXConstructExpr^);
+        }
+
+        property CppSharp::Parser::SourceRange^ DirectInitRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property unsigned int GetplacementArgumentsCount
+        {
+            unsigned int get();
+        }
+
+        CppSharp::Parser::AST::Expr^ GetplacementArguments(unsigned int i);
+
+        void AddplacementArguments(CppSharp::Parser::AST::Expr^ s);
+
+        void ClearplacementArguments();
+    };
+
+    public ref class CXXDeleteExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXDeleteExpr(class ::CppSharp::CppParser::AST::CXXDeleteExpr* native);
+        CXXDeleteExpr(class ::CppSharp::CppParser::AST::CXXDeleteExpr* native, bool ownNativeInstance);
+        static CXXDeleteExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXDeleteExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXDeleteExpr();
+
+        CXXDeleteExpr(CppSharp::Parser::AST::CXXDeleteExpr^ _0);
+
+        ~CXXDeleteExpr();
+
+        property bool IsGlobalDelete
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArrayForm
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArrayFormAsWritten
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Function^ OperatorDelete
+        {
+            CppSharp::Parser::AST::Function^ get();
+            void set(CppSharp::Parser::AST::Function^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ DestroyedType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+    };
+
+    public ref class CXXPseudoDestructorExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXPseudoDestructorExpr(class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr* native);
+        CXXPseudoDestructorExpr(class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr* native, bool ownNativeInstance);
+        static CXXPseudoDestructorExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXPseudoDestructorExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXPseudoDestructorExpr();
+
+        CXXPseudoDestructorExpr(CppSharp::Parser::AST::CXXPseudoDestructorExpr^ _0);
+
+        ~CXXPseudoDestructorExpr();
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool HasQualifier
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArrow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ColonColonLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation TildeLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ DestroyedType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::SourceLocation DestroyedTypeLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class TypeTraitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        TypeTraitExpr(class ::CppSharp::CppParser::AST::TypeTraitExpr* native);
+        TypeTraitExpr(class ::CppSharp::CppParser::AST::TypeTraitExpr* native, bool ownNativeInstance);
+        static TypeTraitExpr^ __CreateInstance(::System::IntPtr native);
+        static TypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        TypeTraitExpr();
+
+        TypeTraitExpr(CppSharp::Parser::AST::TypeTraitExpr^ _0);
+
+        ~TypeTraitExpr();
+
+        property bool IsStoredAsBoolean
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsStoredAsComparisonResult
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool BoolValue
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class ArrayTypeTraitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ArrayTypeTraitExpr(class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr* native);
+        ArrayTypeTraitExpr(class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr* native, bool ownNativeInstance);
+        static ArrayTypeTraitExpr^ __CreateInstance(::System::IntPtr native);
+        static ArrayTypeTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ArrayTypeTraitExpr();
+
+        ArrayTypeTraitExpr(CppSharp::Parser::AST::ArrayTypeTraitExpr^ _0);
+
+        ~ArrayTypeTraitExpr();
+
+        property CppSharp::Parser::AST::QualifiedType^ QueriedType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property unsigned long long Value
+        {
+            unsigned long long get();
+            void set(unsigned long long);
+        }
+
+        property CppSharp::Parser::AST::Expr^ DimensionExpression
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class ExpressionTraitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ExpressionTraitExpr(class ::CppSharp::CppParser::AST::ExpressionTraitExpr* native);
+        ExpressionTraitExpr(class ::CppSharp::CppParser::AST::ExpressionTraitExpr* native, bool ownNativeInstance);
+        static ExpressionTraitExpr^ __CreateInstance(::System::IntPtr native);
+        static ExpressionTraitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ExpressionTraitExpr();
+
+        ExpressionTraitExpr(CppSharp::Parser::AST::ExpressionTraitExpr^ _0);
+
+        ~ExpressionTraitExpr();
+
+        property CppSharp::Parser::AST::Expr^ QueriedExpression
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool Value
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class OverloadExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        ref class FindResult : ICppInstance
+        {
+        public:
+
+            property class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* NativePtr;
+            property ::System::IntPtr __Instance
+            {
+                virtual ::System::IntPtr get();
+                virtual void set(::System::IntPtr instance);
+            }
+
+            FindResult(class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* native);
+            FindResult(class ::CppSharp::CppParser::AST::OverloadExpr::FindResult* native, bool ownNativeInstance);
+            static FindResult^ __CreateInstance(::System::IntPtr native);
+            static FindResult^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+            FindResult();
+
+            FindResult(CppSharp::Parser::AST::OverloadExpr::FindResult^ _0);
+
+            ~FindResult();
+
+        protected:
+
+            bool __ownsNativeInstance;
+        };
+
+        OverloadExpr(class ::CppSharp::CppParser::AST::OverloadExpr* native);
+        OverloadExpr(class ::CppSharp::CppParser::AST::OverloadExpr* native, bool ownNativeInstance);
+        static OverloadExpr^ __CreateInstance(::System::IntPtr native);
+        static OverloadExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        OverloadExpr();
+
+        OverloadExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        OverloadExpr(CppSharp::Parser::AST::OverloadExpr^ _0);
+
+        ~OverloadExpr();
+
+        property unsigned int NumDecls
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property CppSharp::Parser::SourceLocation NameLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation TemplateKeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasTemplateKeyword
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitTemplateArgs
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        static operator CppSharp::Parser::AST::OverloadExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class UnresolvedLookupExpr : CppSharp::Parser::AST::OverloadExpr
+    {
+    public:
+
+        UnresolvedLookupExpr(class ::CppSharp::CppParser::AST::UnresolvedLookupExpr* native);
+        UnresolvedLookupExpr(class ::CppSharp::CppParser::AST::UnresolvedLookupExpr* native, bool ownNativeInstance);
+        static UnresolvedLookupExpr^ __CreateInstance(::System::IntPtr native);
+        static UnresolvedLookupExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        UnresolvedLookupExpr();
+
+        UnresolvedLookupExpr(CppSharp::Parser::AST::UnresolvedLookupExpr^ _0);
+
+        ~UnresolvedLookupExpr();
+
+        property bool RequiresADL
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class DependentTemplateIdExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        DependentTemplateIdExpr(class ::CppSharp::CppParser::AST::DependentTemplateIdExpr* native);
+        DependentTemplateIdExpr(class ::CppSharp::CppParser::AST::DependentTemplateIdExpr* native, bool ownNativeInstance);
+        static DependentTemplateIdExpr^ __CreateInstance(::System::IntPtr native);
+        static DependentTemplateIdExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DependentTemplateIdExpr();
+
+        DependentTemplateIdExpr(CppSharp::Parser::AST::DependentTemplateIdExpr^ _0);
+
+        ~DependentTemplateIdExpr();
+
+        property CppSharp::Parser::SourceLocation NameLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsConceptReference
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class DependentScopeDeclRefExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        DependentScopeDeclRefExpr(class ::CppSharp::CppParser::AST::DependentScopeDeclRefExpr* native);
+        DependentScopeDeclRefExpr(class ::CppSharp::CppParser::AST::DependentScopeDeclRefExpr* native, bool ownNativeInstance);
+        static DependentScopeDeclRefExpr^ __CreateInstance(::System::IntPtr native);
+        static DependentScopeDeclRefExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DependentScopeDeclRefExpr();
+
+        DependentScopeDeclRefExpr(CppSharp::Parser::AST::DependentScopeDeclRefExpr^ _0);
+
+        ~DependentScopeDeclRefExpr();
+
+        property CppSharp::Parser::SourceLocation Location
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation TemplateKeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasTemplateKeyword
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitTemplateArgs
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class ExprWithCleanups : CppSharp::Parser::AST::FullExpr
+    {
+    public:
+
+        ExprWithCleanups(class ::CppSharp::CppParser::AST::ExprWithCleanups* native);
+        ExprWithCleanups(class ::CppSharp::CppParser::AST::ExprWithCleanups* native, bool ownNativeInstance);
+        static ExprWithCleanups^ __CreateInstance(::System::IntPtr native);
+        static ExprWithCleanups^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        ExprWithCleanups();
+
+        ExprWithCleanups(CppSharp::Parser::AST::ExprWithCleanups^ _0);
+
+        ~ExprWithCleanups();
+
+        property unsigned int NumObjects
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool CleanupsHaveSideEffects
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXUnresolvedConstructExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXUnresolvedConstructExpr(class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr* native);
+        CXXUnresolvedConstructExpr(class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr* native, bool ownNativeInstance);
+        static CXXUnresolvedConstructExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXUnresolvedConstructExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXUnresolvedConstructExpr();
+
+        CXXUnresolvedConstructExpr(CppSharp::Parser::AST::CXXUnresolvedConstructExpr^ _0);
+
+        ~CXXUnresolvedConstructExpr();
+
+        property ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ Arguments
+        {
+            ::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ get();
+            void set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ TypeAsWritten
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool IsListInitialization
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property unsigned int GetargumentsCount
+        {
+            unsigned int get();
+        }
+
+        CppSharp::Parser::AST::Expr^ Getarguments(unsigned int i);
+
+        void Addarguments(CppSharp::Parser::AST::Expr^ s);
+
+        void Cleararguments();
+    };
+
+    public ref class CXXDependentScopeMemberExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXDependentScopeMemberExpr(class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr* native);
+        CXXDependentScopeMemberExpr(class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr* native, bool ownNativeInstance);
+        static CXXDependentScopeMemberExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXDependentScopeMemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXDependentScopeMemberExpr();
+
+        CXXDependentScopeMemberExpr(CppSharp::Parser::AST::CXXDependentScopeMemberExpr^ _0);
+
+        ~CXXDependentScopeMemberExpr();
+
+        property bool IsImplicitAccess
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Base
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ BaseType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property bool IsArrow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::Declaration^ FirstQualifierFoundInScope
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property CppSharp::Parser::SourceLocation MemberLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation TemplateKeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation LAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RAngleLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property bool HasTemplateKeyword
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool HasExplicitTemplateArgs
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property unsigned int NumTemplateArgs
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class UnresolvedMemberExpr : CppSharp::Parser::AST::OverloadExpr
+    {
+    public:
+
+        UnresolvedMemberExpr(class ::CppSharp::CppParser::AST::UnresolvedMemberExpr* native);
+        UnresolvedMemberExpr(class ::CppSharp::CppParser::AST::UnresolvedMemberExpr* native, bool ownNativeInstance);
+        static UnresolvedMemberExpr^ __CreateInstance(::System::IntPtr native);
+        static UnresolvedMemberExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        UnresolvedMemberExpr();
+
+        UnresolvedMemberExpr(CppSharp::Parser::AST::UnresolvedMemberExpr^ _0);
+
+        ~UnresolvedMemberExpr();
+
+        property bool IsImplicitAccess
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ BaseType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+
+        property bool HasUnresolvedUsing
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsArrow
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation MemberLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation ExprLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CXXNoexceptExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXNoexceptExpr(class ::CppSharp::CppParser::AST::CXXNoexceptExpr* native);
+        CXXNoexceptExpr(class ::CppSharp::CppParser::AST::CXXNoexceptExpr* native, bool ownNativeInstance);
+        static CXXNoexceptExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXNoexceptExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXNoexceptExpr();
+
+        CXXNoexceptExpr(CppSharp::Parser::AST::CXXNoexceptExpr^ _0);
+
+        ~CXXNoexceptExpr();
+
+        property CppSharp::Parser::AST::Expr^ Operand
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property bool Value
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class PackExpansionExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        PackExpansionExpr(class ::CppSharp::CppParser::AST::PackExpansionExpr* native);
+        PackExpansionExpr(class ::CppSharp::CppParser::AST::PackExpansionExpr* native, bool ownNativeInstance);
+        static PackExpansionExpr^ __CreateInstance(::System::IntPtr native);
+        static PackExpansionExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        PackExpansionExpr();
+
+        PackExpansionExpr(CppSharp::Parser::AST::PackExpansionExpr^ _0);
+
+        ~PackExpansionExpr();
+
+        property CppSharp::Parser::SourceLocation EllipsisLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class SizeOfPackExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        SizeOfPackExpr(class ::CppSharp::CppParser::AST::SizeOfPackExpr* native);
+        SizeOfPackExpr(class ::CppSharp::CppParser::AST::SizeOfPackExpr* native, bool ownNativeInstance);
+        static SizeOfPackExpr^ __CreateInstance(::System::IntPtr native);
+        static SizeOfPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SizeOfPackExpr();
+
+        SizeOfPackExpr(CppSharp::Parser::AST::SizeOfPackExpr^ _0);
+
+        ~SizeOfPackExpr();
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation PackLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::Declaration^ Pack
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property unsigned int PackLength
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsPartiallySubstituted
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class PackIndexingExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        PackIndexingExpr(class ::CppSharp::CppParser::AST::PackIndexingExpr* native);
+        PackIndexingExpr(class ::CppSharp::CppParser::AST::PackIndexingExpr* native, bool ownNativeInstance);
+        static PackIndexingExpr^ __CreateInstance(::System::IntPtr native);
+        static PackIndexingExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        PackIndexingExpr();
+
+        PackIndexingExpr(CppSharp::Parser::AST::PackIndexingExpr^ _0);
+
+        ~PackIndexingExpr();
+
+        property bool IsFullySubstituted
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool ExpandsToEmptyPack
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation EllipsisLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation PackLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RSquareLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::Expr^ PackIdExpression
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Declaration^ PackDecl
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ IndexExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SelectedExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class SubstNonTypeTemplateParmExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        SubstNonTypeTemplateParmExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr* native);
+        SubstNonTypeTemplateParmExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr* native, bool ownNativeInstance);
+        static SubstNonTypeTemplateParmExpr^ __CreateInstance(::System::IntPtr native);
+        static SubstNonTypeTemplateParmExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SubstNonTypeTemplateParmExpr();
+
+        SubstNonTypeTemplateParmExpr(CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr^ _0);
+
+        ~SubstNonTypeTemplateParmExpr();
+
+        property CppSharp::Parser::SourceLocation NameLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Replacement
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Declaration^ AssociatedDecl
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property unsigned int Index
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool Final
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::QualifiedType^ ParameterType
+        {
+            CppSharp::Parser::AST::QualifiedType^ get();
+            void set(CppSharp::Parser::AST::QualifiedType^);
+        }
+    };
+
+    public ref class SubstNonTypeTemplateParmPackExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        SubstNonTypeTemplateParmPackExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr* native);
+        SubstNonTypeTemplateParmPackExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr* native, bool ownNativeInstance);
+        static SubstNonTypeTemplateParmPackExpr^ __CreateInstance(::System::IntPtr native);
+        static SubstNonTypeTemplateParmPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        SubstNonTypeTemplateParmPackExpr();
+
+        SubstNonTypeTemplateParmPackExpr(CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr^ _0);
+
+        ~SubstNonTypeTemplateParmPackExpr();
+
+        property CppSharp::Parser::AST::Declaration^ AssociatedDecl
+        {
+            CppSharp::Parser::AST::Declaration^ get();
+            void set(CppSharp::Parser::AST::Declaration^);
+        }
+
+        property unsigned int Index
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool Final
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::SourceLocation ParameterPackLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::TemplateArgument^ ArgumentPack
+        {
+            CppSharp::Parser::AST::TemplateArgument^ get();
+            void set(CppSharp::Parser::AST::TemplateArgument^);
+        }
+    };
+
+    public ref class FunctionParmPackExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        FunctionParmPackExpr(class ::CppSharp::CppParser::AST::FunctionParmPackExpr* native);
+        FunctionParmPackExpr(class ::CppSharp::CppParser::AST::FunctionParmPackExpr* native, bool ownNativeInstance);
+        static FunctionParmPackExpr^ __CreateInstance(::System::IntPtr native);
+        static FunctionParmPackExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        FunctionParmPackExpr();
+
+        FunctionParmPackExpr(CppSharp::Parser::AST::FunctionParmPackExpr^ _0);
+
+        ~FunctionParmPackExpr();
+
+        property CppSharp::Parser::SourceLocation ParameterPackLocation
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property unsigned int NumExpansions
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+    };
+
+    public ref class MaterializeTemporaryExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        MaterializeTemporaryExpr(class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr* native);
+        MaterializeTemporaryExpr(class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr* native, bool ownNativeInstance);
+        static MaterializeTemporaryExpr^ __CreateInstance(::System::IntPtr native);
+        static MaterializeTemporaryExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        MaterializeTemporaryExpr();
+
+        MaterializeTemporaryExpr(CppSharp::Parser::AST::MaterializeTemporaryExpr^ _0);
+
+        ~MaterializeTemporaryExpr();
+
+        property CppSharp::Parser::AST::Expr^ SubExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property unsigned int ManglingNumber
+        {
+            unsigned int get();
+            void set(unsigned int);
+        }
+
+        property bool IsBoundToLvalueReference
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class CXXFoldExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class SubExpr
+        {
+            Callee = 0,
+            LHS = 1,
+            RHS = 2,
+            Count = 3
+        };
+
+        CXXFoldExpr(class ::CppSharp::CppParser::AST::CXXFoldExpr* native);
+        CXXFoldExpr(class ::CppSharp::CppParser::AST::CXXFoldExpr* native, bool ownNativeInstance);
+        static CXXFoldExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXFoldExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXFoldExpr();
+
+        CXXFoldExpr(CppSharp::Parser::AST::CXXFoldExpr^ _0);
+
+        ~CXXFoldExpr();
+
+        property CppSharp::Parser::AST::UnresolvedLookupExpr^ Callee
+        {
+            CppSharp::Parser::AST::UnresolvedLookupExpr^ get();
+            void set(CppSharp::Parser::AST::UnresolvedLookupExpr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ LHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ RHS
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property bool IsRightFold
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property bool IsLeftFold
+        {
+            bool get();
+            void set(bool);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Pattern
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Init
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::SourceLocation LParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation RParenLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceLocation EllipsisLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::BinaryOperatorKind Operator
+        {
+            CppSharp::Parser::AST::BinaryOperatorKind get();
+            void set(CppSharp::Parser::AST::BinaryOperatorKind);
+        }
+    };
+
+    public ref class CXXParenListInitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXParenListInitExpr(class ::CppSharp::CppParser::AST::CXXParenListInitExpr* native);
+        CXXParenListInitExpr(class ::CppSharp::CppParser::AST::CXXParenListInitExpr* native, bool ownNativeInstance);
+        static CXXParenListInitExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXParenListInitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXParenListInitExpr();
+
+        CXXParenListInitExpr(CppSharp::Parser::AST::CXXParenListInitExpr^ _0);
+
+        ~CXXParenListInitExpr();
+
+        property CppSharp::Parser::SourceLocation InitLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::SourceRange^ SourceRange
+        {
+            CppSharp::Parser::SourceRange^ get();
+            void set(CppSharp::Parser::SourceRange^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ArrayFiller
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
+
+    public ref class CoroutineSuspendExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class SuspendReturnType
+        {
+            SuspendVoid = 0,
+            SuspendBool = 1,
+            SuspendHandle = 2
+        };
+
+        enum class SubExpr
+        {
+            Operand = 0,
+            Common = 1,
+            Ready = 2,
+            Suspend = 3,
+            Resume = 4,
+            Count = 5
+        };
+
+        CoroutineSuspendExpr(class ::CppSharp::CppParser::AST::CoroutineSuspendExpr* native);
+        CoroutineSuspendExpr(class ::CppSharp::CppParser::AST::CoroutineSuspendExpr* native, bool ownNativeInstance);
+        static CoroutineSuspendExpr^ __CreateInstance(::System::IntPtr native);
+        static CoroutineSuspendExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CoroutineSuspendExpr();
+
+        CoroutineSuspendExpr(CppSharp::Parser::AST::StmtClass klass);
+
+        CoroutineSuspendExpr(CppSharp::Parser::AST::CoroutineSuspendExpr^ _0);
+
+        ~CoroutineSuspendExpr();
+
+        property CppSharp::Parser::AST::Expr^ CommonExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::OpaqueValueExpr^ OpaqueValue
+        {
+            CppSharp::Parser::AST::OpaqueValueExpr^ get();
+            void set(CppSharp::Parser::AST::OpaqueValueExpr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ReadyExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ SuspendExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ ResumeExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ Operand
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType suspendReturnType
+        {
+            CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType get();
+            void set(CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType);
+        }
+
+        property CppSharp::Parser::SourceLocation KeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        static operator CppSharp::Parser::AST::CoroutineSuspendExpr^(CppSharp::Parser::AST::StmtClass klass);
+    };
+
+    public ref class CoawaitExpr : CppSharp::Parser::AST::CoroutineSuspendExpr
+    {
+    public:
+
+        CoawaitExpr(class ::CppSharp::CppParser::AST::CoawaitExpr* native);
+        CoawaitExpr(class ::CppSharp::CppParser::AST::CoawaitExpr* native, bool ownNativeInstance);
+        static CoawaitExpr^ __CreateInstance(::System::IntPtr native);
+        static CoawaitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CoawaitExpr();
+
+        CoawaitExpr(CppSharp::Parser::AST::CoawaitExpr^ _0);
+
+        ~CoawaitExpr();
+
+        property bool IsImplicit
+        {
+            bool get();
+            void set(bool);
+        }
+    };
+
+    public ref class DependentCoawaitExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        DependentCoawaitExpr(class ::CppSharp::CppParser::AST::DependentCoawaitExpr* native);
+        DependentCoawaitExpr(class ::CppSharp::CppParser::AST::DependentCoawaitExpr* native, bool ownNativeInstance);
+        static DependentCoawaitExpr^ __CreateInstance(::System::IntPtr native);
+        static DependentCoawaitExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        DependentCoawaitExpr();
+
+        DependentCoawaitExpr(CppSharp::Parser::AST::DependentCoawaitExpr^ _0);
+
+        ~DependentCoawaitExpr();
+
+        property CppSharp::Parser::AST::Expr^ Operand
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+
+        property CppSharp::Parser::AST::UnresolvedLookupExpr^ OperatorCoawaitLookup
+        {
+            CppSharp::Parser::AST::UnresolvedLookupExpr^ get();
+            void set(CppSharp::Parser::AST::UnresolvedLookupExpr^);
+        }
+
+        property CppSharp::Parser::SourceLocation KeywordLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+    };
+
+    public ref class CoyieldExpr : CppSharp::Parser::AST::CoroutineSuspendExpr
+    {
+    public:
+
+        CoyieldExpr(class ::CppSharp::CppParser::AST::CoyieldExpr* native);
+        CoyieldExpr(class ::CppSharp::CppParser::AST::CoyieldExpr* native, bool ownNativeInstance);
+        static CoyieldExpr^ __CreateInstance(::System::IntPtr native);
+        static CoyieldExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CoyieldExpr();
+
+        CoyieldExpr(CppSharp::Parser::AST::CoyieldExpr^ _0);
+
+        ~CoyieldExpr();
+    };
+
+    public ref class BuiltinBitCastExpr : CppSharp::Parser::AST::ExplicitCastExpr
+    {
+    public:
+
+        BuiltinBitCastExpr(class ::CppSharp::CppParser::AST::BuiltinBitCastExpr* native);
+        BuiltinBitCastExpr(class ::CppSharp::CppParser::AST::BuiltinBitCastExpr* native, bool ownNativeInstance);
+        static BuiltinBitCastExpr^ __CreateInstance(::System::IntPtr native);
+        static BuiltinBitCastExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        BuiltinBitCastExpr();
+
+        BuiltinBitCastExpr(CppSharp::Parser::AST::BuiltinBitCastExpr^ _0);
+
+        ~BuiltinBitCastExpr();
+    };
+
+    public ref class CXXReflectExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        CXXReflectExpr(class ::CppSharp::CppParser::AST::CXXReflectExpr* native);
+        CXXReflectExpr(class ::CppSharp::CppParser::AST::CXXReflectExpr* native, bool ownNativeInstance);
+        static CXXReflectExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXReflectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXReflectExpr();
+
+        CXXReflectExpr(CppSharp::Parser::AST::CXXReflectExpr^ _0);
+
+        ~CXXReflectExpr();
+
+        property CppSharp::Parser::SourceLocation OperatorLoc
+        {
+            CppSharp::Parser::SourceLocation get();
+            void set(CppSharp::Parser::SourceLocation);
+        }
+
+        property CppSharp::Parser::AST::ReflectionKind Kind
+        {
+            CppSharp::Parser::AST::ReflectionKind get();
+            void set(CppSharp::Parser::AST::ReflectionKind);
+        }
+    };
+
+    public ref class CXXExpansionSelectExpr : CppSharp::Parser::AST::Expr
+    {
+    public:
+
+        enum class SubExpr
+        {
+            RANGE = 0,
+            INDEX = 1,
+            COUNT = 2
+        };
+
+        CXXExpansionSelectExpr(class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr* native);
+        CXXExpansionSelectExpr(class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr* native, bool ownNativeInstance);
+        static CXXExpansionSelectExpr^ __CreateInstance(::System::IntPtr native);
+        static CXXExpansionSelectExpr^ __CreateInstance(::System::IntPtr native, bool __ownsNativeInstance);
+        CXXExpansionSelectExpr();
+
+        CXXExpansionSelectExpr(CppSharp::Parser::AST::CXXExpansionSelectExpr^ _0);
+
+        ~CXXExpansionSelectExpr();
+
+        property CppSharp::Parser::AST::InitListExpr^ RangeExpr
+        {
+            CppSharp::Parser::AST::InitListExpr^ get();
+            void set(CppSharp::Parser::AST::InitListExpr^);
+        }
+
+        property CppSharp::Parser::AST::Expr^ IndexExpr
+        {
+            CppSharp::Parser::AST::Expr^ get();
+            void set(CppSharp::Parser::AST::Expr^);
+        }
+    };
 }

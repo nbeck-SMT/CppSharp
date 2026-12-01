@@ -430,7 +430,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::FullExpr::SubExpr::get()
 
 void CppSharp::Parser::AST::FullExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::FullExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::FullExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ConstantExpr::ConstantExpr(class ::CppSharp::CppParser::AST::ConstantExpr* native)
@@ -474,14 +474,14 @@ CppSharp::Parser::AST::ConstantExpr::ConstantExpr(CppSharp::Parser::AST::Constan
     NativePtr = new class ::CppSharp::CppParser::AST::ConstantExpr(__arg0);
 }
 
-CppSharp::Parser::AST::ConstantExpr::ResultStorageKind CppSharp::Parser::AST::ConstantExpr::resultStorageKind::get()
+CppSharp::Parser::AST::ConstantResultStorageKind CppSharp::Parser::AST::ConstantExpr::ResultStorageKind::get()
 {
-    return (CppSharp::Parser::AST::ConstantExpr::ResultStorageKind)((class ::CppSharp::CppParser::AST::ConstantExpr*)NativePtr)->resultStorageKind;
+    return (CppSharp::Parser::AST::ConstantResultStorageKind)((class ::CppSharp::CppParser::AST::ConstantExpr*)NativePtr)->resultStorageKind;
 }
 
-void CppSharp::Parser::AST::ConstantExpr::resultStorageKind::set(CppSharp::Parser::AST::ConstantExpr::ResultStorageKind value)
+void CppSharp::Parser::AST::ConstantExpr::ResultStorageKind::set(CppSharp::Parser::AST::ConstantResultStorageKind value)
 {
-    ((class ::CppSharp::CppParser::AST::ConstantExpr*)NativePtr)->resultStorageKind = (enum ::CppSharp::CppParser::AST::ConstantExpr::ResultStorageKind)value;
+    ((class ::CppSharp::CppParser::AST::ConstantExpr*)NativePtr)->resultStorageKind = (enum ::CppSharp::CppParser::AST::ConstantResultStorageKind)value;
 }
 
 bool CppSharp::Parser::AST::ConstantExpr::IsImmediateInvocation::get()
@@ -576,7 +576,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::OpaqueValueExpr::SourceExpr:
 
 void CppSharp::Parser::AST::OpaqueValueExpr::SourceExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::OpaqueValueExpr*)NativePtr)->sourceExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::OpaqueValueExpr*)NativePtr)->sourceExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::OpaqueValueExpr::IsUnique::get()
@@ -768,6 +768,16 @@ void CppSharp::Parser::AST::DeclRefExpr::IsImmediateEscalating::set(bool value)
     ((class ::CppSharp::CppParser::AST::DeclRefExpr*)NativePtr)->isImmediateEscalating = value;
 }
 
+bool CppSharp::Parser::AST::DeclRefExpr::IsCapturedByCopyInLambdaWithExplicitObjectParameter::get()
+{
+    return ((class ::CppSharp::CppParser::AST::DeclRefExpr*)NativePtr)->isCapturedByCopyInLambdaWithExplicitObjectParameter;
+}
+
+void CppSharp::Parser::AST::DeclRefExpr::IsCapturedByCopyInLambdaWithExplicitObjectParameter::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::DeclRefExpr*)NativePtr)->isCapturedByCopyInLambdaWithExplicitObjectParameter = value;
+}
+
 CppSharp::Parser::AST::IntegerLiteral::IntegerLiteral(class ::CppSharp::CppParser::AST::IntegerLiteral* native)
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
 {
@@ -894,16 +904,6 @@ void CppSharp::Parser::AST::FixedPointLiteral::Scale::set(unsigned int value)
     ((class ::CppSharp::CppParser::AST::FixedPointLiteral*)NativePtr)->scale = value;
 }
 
-unsigned long long CppSharp::Parser::AST::FixedPointLiteral::Value::get()
-{
-    return ((class ::CppSharp::CppParser::AST::FixedPointLiteral*)NativePtr)->value;
-}
-
-void CppSharp::Parser::AST::FixedPointLiteral::Value::set(unsigned long long value)
-{
-    ((class ::CppSharp::CppParser::AST::FixedPointLiteral*)NativePtr)->value = value;
-}
-
 CppSharp::Parser::AST::CharacterLiteral::CharacterLiteral(class ::CppSharp::CppParser::AST::CharacterLiteral* native)
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
 {
@@ -957,14 +957,14 @@ void CppSharp::Parser::AST::CharacterLiteral::Location::set(CppSharp::Parser::So
     ((class ::CppSharp::CppParser::AST::CharacterLiteral*)NativePtr)->location = _marshal0;
 }
 
-CppSharp::Parser::AST::CharacterLiteral::CharacterKind CppSharp::Parser::AST::CharacterLiteral::Kind::get()
+CppSharp::Parser::AST::CharacterLiteralKind CppSharp::Parser::AST::CharacterLiteral::Kind::get()
 {
-    return (CppSharp::Parser::AST::CharacterLiteral::CharacterKind)((class ::CppSharp::CppParser::AST::CharacterLiteral*)NativePtr)->kind;
+    return (CppSharp::Parser::AST::CharacterLiteralKind)((class ::CppSharp::CppParser::AST::CharacterLiteral*)NativePtr)->kind;
 }
 
-void CppSharp::Parser::AST::CharacterLiteral::Kind::set(CppSharp::Parser::AST::CharacterLiteral::CharacterKind value)
+void CppSharp::Parser::AST::CharacterLiteral::Kind::set(CppSharp::Parser::AST::CharacterLiteralKind value)
 {
-    ((class ::CppSharp::CppParser::AST::CharacterLiteral*)NativePtr)->kind = (enum ::CppSharp::CppParser::AST::CharacterLiteral::CharacterKind)value;
+    ((class ::CppSharp::CppParser::AST::CharacterLiteral*)NativePtr)->kind = (enum ::CppSharp::CppParser::AST::CharacterLiteralKind)value;
 }
 
 unsigned int CppSharp::Parser::AST::CharacterLiteral::Value::get()
@@ -1108,7 +1108,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ImaginaryLiteral::SubExpr::g
 
 void CppSharp::Parser::AST::ImaginaryLiteral::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ImaginaryLiteral*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ImaginaryLiteral*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::StringLiteral::StringLiteral(class ::CppSharp::CppParser::AST::StringLiteral* native)
@@ -1206,16 +1206,6 @@ unsigned int CppSharp::Parser::AST::StringLiteral::CharByteWidth::get()
 void CppSharp::Parser::AST::StringLiteral::CharByteWidth::set(unsigned int value)
 {
     ((class ::CppSharp::CppParser::AST::StringLiteral*)NativePtr)->charByteWidth = value;
-}
-
-CppSharp::Parser::AST::StringLiteral::StringKind CppSharp::Parser::AST::StringLiteral::Kind::get()
-{
-    return (CppSharp::Parser::AST::StringLiteral::StringKind)((class ::CppSharp::CppParser::AST::StringLiteral*)NativePtr)->kind;
-}
-
-void CppSharp::Parser::AST::StringLiteral::Kind::set(CppSharp::Parser::AST::StringLiteral::StringKind value)
-{
-    ((class ::CppSharp::CppParser::AST::StringLiteral*)NativePtr)->kind = (enum ::CppSharp::CppParser::AST::StringLiteral::StringKind)value;
 }
 
 bool CppSharp::Parser::AST::StringLiteral::IsOrdinary::get()
@@ -1365,14 +1355,14 @@ CppSharp::Parser::AST::PredefinedExpr::PredefinedExpr(CppSharp::Parser::AST::Pre
     NativePtr = new class ::CppSharp::CppParser::AST::PredefinedExpr(__arg0);
 }
 
-CppSharp::Parser::AST::PredefinedExpr::IdentKind CppSharp::Parser::AST::PredefinedExpr::identKind::get()
+CppSharp::Parser::AST::PredefinedIdentKind CppSharp::Parser::AST::PredefinedExpr::IdentKind::get()
 {
-    return (CppSharp::Parser::AST::PredefinedExpr::IdentKind)((class ::CppSharp::CppParser::AST::PredefinedExpr*)NativePtr)->identKind;
+    return (CppSharp::Parser::AST::PredefinedIdentKind)((class ::CppSharp::CppParser::AST::PredefinedExpr*)NativePtr)->identKind;
 }
 
-void CppSharp::Parser::AST::PredefinedExpr::identKind::set(CppSharp::Parser::AST::PredefinedExpr::IdentKind value)
+void CppSharp::Parser::AST::PredefinedExpr::IdentKind::set(CppSharp::Parser::AST::PredefinedIdentKind value)
 {
-    ((class ::CppSharp::CppParser::AST::PredefinedExpr*)NativePtr)->identKind = (enum ::CppSharp::CppParser::AST::PredefinedExpr::IdentKind)value;
+    ((class ::CppSharp::CppParser::AST::PredefinedExpr*)NativePtr)->identKind = (enum ::CppSharp::CppParser::AST::PredefinedIdentKind)value;
 }
 
 bool CppSharp::Parser::AST::PredefinedExpr::IsTransparent::get()
@@ -1405,6 +1395,59 @@ void CppSharp::Parser::AST::PredefinedExpr::Location::set(CppSharp::Parser::Sour
 void CppSharp::Parser::AST::PredefinedExpr::IdentKindName::set(::System::String^ value)
 {
     ((class ::CppSharp::CppParser::AST::PredefinedExpr*)NativePtr)->identKindName = clix::marshalString<clix::E_UTF8>(value);
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::OpenACCAsteriskSizeExpr(class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr^ CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::OpenACCAsteriskSizeExpr((class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::OpenACCAsteriskSizeExpr(class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr^ CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::OpenACCAsteriskSizeExpr((class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::~OpenACCAsteriskSizeExpr()
+{
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::OpenACCAsteriskSizeExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr();
+}
+
+CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::OpenACCAsteriskSizeExpr(CppSharp::Parser::AST::OpenACCAsteriskSizeExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr(__arg0);
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::Location::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr*)NativePtr)->location);
+}
+
+void CppSharp::Parser::AST::OpenACCAsteriskSizeExpr::Location::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::OpenACCAsteriskSizeExpr*)NativePtr)->location = _marshal0;
 }
 
 CppSharp::Parser::AST::SYCLUniqueStableNameExpr::SYCLUniqueStableNameExpr(class ::CppSharp::CppParser::AST::SYCLUniqueStableNameExpr* native)
@@ -1532,7 +1575,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ParenExpr::SubExpr::get()
 
 void CppSharp::Parser::AST::ParenExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ParenExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ParenExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ParenExpr::LParen::get()
@@ -1557,6 +1600,16 @@ void CppSharp::Parser::AST::ParenExpr::RParen::set(CppSharp::Parser::SourceLocat
     auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
     _marshal0.ID = value.ID;
     ((class ::CppSharp::CppParser::AST::ParenExpr*)NativePtr)->rParen = _marshal0;
+}
+
+bool CppSharp::Parser::AST::ParenExpr::IsProducedByFoldExpansion::get()
+{
+    return ((class ::CppSharp::CppParser::AST::ParenExpr*)NativePtr)->isProducedByFoldExpansion;
+}
+
+void CppSharp::Parser::AST::ParenExpr::IsProducedByFoldExpansion::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::ParenExpr*)NativePtr)->isProducedByFoldExpansion = value;
 }
 
 CppSharp::Parser::AST::UnaryOperator::UnaryOperator(class ::CppSharp::CppParser::AST::UnaryOperator* native)
@@ -1617,7 +1670,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::UnaryOperator::SubExpr::get(
 
 void CppSharp::Parser::AST::UnaryOperator::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::UnaryOperator*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::UnaryOperator*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::UnaryOperator::OperatorLoc::get()
@@ -1966,7 +2019,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArraySubscriptExpr::LHS::get
 
 void CppSharp::Parser::AST::ArraySubscriptExpr::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ArraySubscriptExpr*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ArraySubscriptExpr*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArraySubscriptExpr::RHS::get()
@@ -1976,7 +2029,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArraySubscriptExpr::RHS::get
 
 void CppSharp::Parser::AST::ArraySubscriptExpr::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ArraySubscriptExpr*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ArraySubscriptExpr*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ArraySubscriptExpr::RBracketLoc::get()
@@ -2001,6 +2054,91 @@ void CppSharp::Parser::AST::ArraySubscriptExpr::ExprLoc::set(CppSharp::Parser::S
     auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
     _marshal0.ID = value.ID;
     ((class ::CppSharp::CppParser::AST::ArraySubscriptExpr*)NativePtr)->exprLoc = _marshal0;
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr::MatrixSingleSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr^ CppSharp::Parser::AST::MatrixSingleSubscriptExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::MatrixSingleSubscriptExpr((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr::MatrixSingleSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr^ CppSharp::Parser::AST::MatrixSingleSubscriptExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::MatrixSingleSubscriptExpr((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr::~MatrixSingleSubscriptExpr()
+{
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr::MatrixSingleSubscriptExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr();
+}
+
+CppSharp::Parser::AST::MatrixSingleSubscriptExpr::MatrixSingleSubscriptExpr(CppSharp::Parser::AST::MatrixSingleSubscriptExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr(__arg0);
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSingleSubscriptExpr::Base::get()
+{
+    return (((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->base == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->base);
+}
+
+void CppSharp::Parser::AST::MatrixSingleSubscriptExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSingleSubscriptExpr::RowIdx::get()
+{
+    return (((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->rowIdx == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->rowIdx);
+}
+
+void CppSharp::Parser::AST::MatrixSingleSubscriptExpr::RowIdx::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->rowIdx = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::MatrixSingleSubscriptExpr::ExprLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->exprLoc);
+}
+
+void CppSharp::Parser::AST::MatrixSingleSubscriptExpr::ExprLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->exprLoc = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::MatrixSingleSubscriptExpr::RBracketLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->rBracketLoc);
+}
+
+void CppSharp::Parser::AST::MatrixSingleSubscriptExpr::RBracketLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::MatrixSingleSubscriptExpr*)NativePtr)->rBracketLoc = _marshal0;
 }
 
 CppSharp::Parser::AST::MatrixSubscriptExpr::MatrixSubscriptExpr(class ::CppSharp::CppParser::AST::MatrixSubscriptExpr* native)
@@ -2061,7 +2199,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSubscriptExpr::Base::g
 
 void CppSharp::Parser::AST::MatrixSubscriptExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSubscriptExpr::RowIdx::get()
@@ -2071,7 +2209,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSubscriptExpr::RowIdx:
 
 void CppSharp::Parser::AST::MatrixSubscriptExpr::RowIdx::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->rowIdx = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->rowIdx = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSubscriptExpr::ColumnIdx::get()
@@ -2081,7 +2219,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixSubscriptExpr::ColumnI
 
 void CppSharp::Parser::AST::MatrixSubscriptExpr::ColumnIdx::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->columnIdx = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MatrixSubscriptExpr*)NativePtr)->columnIdx = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::MatrixSubscriptExpr::ExprLoc::get()
@@ -2164,7 +2302,7 @@ void CppSharp::Parser::AST::CallExpr::Addarguments(CppSharp::Parser::AST::Expr^ 
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->addarguments(__arg0);
 }
 
@@ -2205,10 +2343,12 @@ CppSharp::Parser::AST::CallExpr::operator CppSharp::Parser::AST::CallExpr^(CppSh
 
 void CppSharp::Parser::AST::CallExpr::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Expr*>();
     for each(CppSharp::Parser::AST::Expr^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->arguments = _tmpvalue;
@@ -2221,7 +2361,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CallExpr::Callee::get()
 
 void CppSharp::Parser::AST::CallExpr::Callee::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->callee = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->callee = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::CallExpr::ADLCallKind CppSharp::Parser::AST::CallExpr::aDLCallKind::get()
@@ -2252,6 +2392,26 @@ bool CppSharp::Parser::AST::CallExpr::HasStoredFPFeatures::get()
 void CppSharp::Parser::AST::CallExpr::HasStoredFPFeatures::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->hasStoredFPFeatures = value;
+}
+
+bool CppSharp::Parser::AST::CallExpr::UsesMemberSyntax::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->usesMemberSyntax;
+}
+
+void CppSharp::Parser::AST::CallExpr::UsesMemberSyntax::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->usesMemberSyntax = value;
+}
+
+bool CppSharp::Parser::AST::CallExpr::CoroElideSafe::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->coroElideSafe;
+}
+
+void CppSharp::Parser::AST::CallExpr::CoroElideSafe::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CallExpr*)NativePtr)->coroElideSafe = value;
 }
 
 unsigned int CppSharp::Parser::AST::CallExpr::NumArgs::get()
@@ -2350,7 +2510,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MemberExpr::Base::get()
 
 void CppSharp::Parser::AST::MemberExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MemberExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MemberExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::MemberExpr::HasQualifier::get()
@@ -2553,7 +2713,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CompoundLiteralExpr::Initial
 
 void CppSharp::Parser::AST::CompoundLiteralExpr::Initializer::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CompoundLiteralExpr*)NativePtr)->initializer = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CompoundLiteralExpr*)NativePtr)->initializer = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::CompoundLiteralExpr::FileScope::get()
@@ -2576,6 +2736,16 @@ void CppSharp::Parser::AST::CompoundLiteralExpr::LParenLoc::set(CppSharp::Parser
     auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
     _marshal0.ID = value.ID;
     ((class ::CppSharp::CppParser::AST::CompoundLiteralExpr*)NativePtr)->lParenLoc = _marshal0;
+}
+
+bool CppSharp::Parser::AST::CompoundLiteralExpr::HasStaticStorage::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CompoundLiteralExpr*)NativePtr)->hasStaticStorage;
+}
+
+void CppSharp::Parser::AST::CompoundLiteralExpr::HasStaticStorage::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CompoundLiteralExpr*)NativePtr)->hasStaticStorage = value;
 }
 
 CppSharp::Parser::AST::CastExpr::CastExpr(class ::CppSharp::CppParser::AST::CastExpr* native)
@@ -2663,7 +2833,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CastExpr::SubExpr::get()
 
 void CppSharp::Parser::AST::CastExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::CastExpr::ConversionFunction::get()
@@ -2673,7 +2843,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::CastExpr::ConversionF
 
 void CppSharp::Parser::AST::CastExpr::ConversionFunction::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->conversionFunction = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->conversionFunction = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::CastExpr::PathEmpty::get()
@@ -2704,6 +2874,16 @@ bool CppSharp::Parser::AST::CastExpr::HasStoredFPFeatures::get()
 void CppSharp::Parser::AST::CastExpr::HasStoredFPFeatures::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->hasStoredFPFeatures = value;
+}
+
+bool CppSharp::Parser::AST::CastExpr::ChangesVolatileQualification::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->changesVolatileQualification;
+}
+
+void CppSharp::Parser::AST::CastExpr::ChangesVolatileQualification::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CastExpr*)NativePtr)->changesVolatileQualification = value;
 }
 
 CppSharp::Parser::AST::ImplicitCastExpr::ImplicitCastExpr(class ::CppSharp::CppParser::AST::ImplicitCastExpr* native)
@@ -2995,7 +3175,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryOperator::LHS::get()
 
 void CppSharp::Parser::AST::BinaryOperator::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryOperator::RHS::get()
@@ -3005,7 +3185,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryOperator::RHS::get()
 
 void CppSharp::Parser::AST::BinaryOperator::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 ::System::String^ CppSharp::Parser::AST::BinaryOperator::OpcodeStr::get()
@@ -3158,6 +3338,16 @@ void CppSharp::Parser::AST::BinaryOperator::HasStoredFPFeatures::set(bool value)
     ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->hasStoredFPFeatures = value;
 }
 
+bool CppSharp::Parser::AST::BinaryOperator::HasExcludedOverflowPattern::get()
+{
+    return ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->hasExcludedOverflowPattern;
+}
+
+void CppSharp::Parser::AST::BinaryOperator::HasExcludedOverflowPattern::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::BinaryOperator*)NativePtr)->hasExcludedOverflowPattern = value;
+}
+
 CppSharp::Parser::AST::CompoundAssignOperator::CompoundAssignOperator(class ::CppSharp::CppParser::AST::CompoundAssignOperator* native)
     : CppSharp::Parser::AST::BinaryOperator((::CppSharp::CppParser::AST::BinaryOperator*)native)
 {
@@ -3293,7 +3483,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AbstractConditionalOperator:
 
 void CppSharp::Parser::AST::AbstractConditionalOperator::Cond::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->cond = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->cond = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AbstractConditionalOperator::TrueExpr::get()
@@ -3303,7 +3493,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AbstractConditionalOperator:
 
 void CppSharp::Parser::AST::AbstractConditionalOperator::TrueExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->trueExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->trueExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AbstractConditionalOperator::FalseExpr::get()
@@ -3313,7 +3503,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AbstractConditionalOperator:
 
 void CppSharp::Parser::AST::AbstractConditionalOperator::FalseExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->falseExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AbstractConditionalOperator*)NativePtr)->falseExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::AbstractConditionalOperator::QuestionLoc::get()
@@ -3388,7 +3578,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::Cond::g
 
 void CppSharp::Parser::AST::ConditionalOperator::Cond::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->cond = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->cond = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::TrueExpr::get()
@@ -3398,7 +3588,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::TrueExp
 
 void CppSharp::Parser::AST::ConditionalOperator::TrueExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->trueExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->trueExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::FalseExpr::get()
@@ -3408,7 +3598,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::FalseEx
 
 void CppSharp::Parser::AST::ConditionalOperator::FalseExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->falseExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->falseExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::LHS::get()
@@ -3418,7 +3608,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::LHS::ge
 
 void CppSharp::Parser::AST::ConditionalOperator::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::RHS::get()
@@ -3428,7 +3618,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConditionalOperator::RHS::ge
 
 void CppSharp::Parser::AST::ConditionalOperator::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConditionalOperator*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::BinaryConditionalOperator::BinaryConditionalOperator(class ::CppSharp::CppParser::AST::BinaryConditionalOperator* native)
@@ -3479,7 +3669,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::C
 
 void CppSharp::Parser::AST::BinaryConditionalOperator::Common::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->common = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->common = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::OpaqueValueExpr^ CppSharp::Parser::AST::BinaryConditionalOperator::OpaqueValue::get()
@@ -3489,7 +3679,7 @@ CppSharp::Parser::AST::OpaqueValueExpr^ CppSharp::Parser::AST::BinaryConditional
 
 void CppSharp::Parser::AST::BinaryConditionalOperator::OpaqueValue::set(CppSharp::Parser::AST::OpaqueValueExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->opaqueValue = (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->opaqueValue = value != nullptr ? (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::Cond::get()
@@ -3499,7 +3689,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::C
 
 void CppSharp::Parser::AST::BinaryConditionalOperator::Cond::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->cond = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->cond = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::TrueExpr::get()
@@ -3509,7 +3699,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::T
 
 void CppSharp::Parser::AST::BinaryConditionalOperator::TrueExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->trueExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->trueExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::FalseExpr::get()
@@ -3519,7 +3709,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::BinaryConditionalOperator::F
 
 void CppSharp::Parser::AST::BinaryConditionalOperator::FalseExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->falseExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BinaryConditionalOperator*)NativePtr)->falseExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::AddrLabelExpr::AddrLabelExpr(class ::CppSharp::CppParser::AST::AddrLabelExpr* native)
@@ -3635,7 +3825,7 @@ CppSharp::Parser::AST::CompoundStmt^ CppSharp::Parser::AST::StmtExpr::SubStmt::g
 
 void CppSharp::Parser::AST::StmtExpr::SubStmt::set(CppSharp::Parser::AST::CompoundStmt^ value)
 {
-    ((class ::CppSharp::CppParser::AST::StmtExpr*)NativePtr)->subStmt = (class ::CppSharp::CppParser::AST::CompoundStmt*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::StmtExpr*)NativePtr)->subStmt = value != nullptr ? (class ::CppSharp::CppParser::AST::CompoundStmt*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::StmtExpr::LParenLoc::get()
@@ -3788,6 +3978,16 @@ CppSharp::Parser::AST::ConvertVectorExpr::ConvertVectorExpr(CppSharp::Parser::AS
     NativePtr = new class ::CppSharp::CppParser::AST::ConvertVectorExpr(__arg0);
 }
 
+bool CppSharp::Parser::AST::ConvertVectorExpr::HasStoredFPFeatures::get()
+{
+    return ((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->hasStoredFPFeatures;
+}
+
+void CppSharp::Parser::AST::ConvertVectorExpr::HasStoredFPFeatures::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->hasStoredFPFeatures = value;
+}
+
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConvertVectorExpr::SrcExpr::get()
 {
     return (((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->srcExpr == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->srcExpr);
@@ -3795,7 +3995,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ConvertVectorExpr::SrcExpr::
 
 void CppSharp::Parser::AST::ConvertVectorExpr::SrcExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->srcExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ConvertVectorExpr*)NativePtr)->srcExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ConvertVectorExpr::BuiltinLoc::get()
@@ -3890,7 +4090,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::ChosenSubExpr::g
 
 void CppSharp::Parser::AST::ChooseExpr::ChosenSubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->chosenSubExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->chosenSubExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::Cond::get()
@@ -3900,7 +4100,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::Cond::get()
 
 void CppSharp::Parser::AST::ChooseExpr::Cond::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->cond = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->cond = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::LHS::get()
@@ -3910,7 +4110,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::LHS::get()
 
 void CppSharp::Parser::AST::ChooseExpr::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::RHS::get()
@@ -3920,7 +4120,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ChooseExpr::RHS::get()
 
 void CppSharp::Parser::AST::ChooseExpr::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ChooseExpr*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ChooseExpr::BuiltinLoc::get()
@@ -4048,7 +4248,17 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::VAArgExpr::SubExpr::get()
 
 void CppSharp::Parser::AST::VAArgExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::VAArgExpr::VarArgKind CppSharp::Parser::AST::VAArgExpr::VarargABI::get()
+{
+    return (CppSharp::Parser::AST::VAArgExpr::VarArgKind)((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->varargABI;
+}
+
+void CppSharp::Parser::AST::VAArgExpr::VarargABI::set(CppSharp::Parser::AST::VAArgExpr::VarArgKind value)
+{
+    ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->varargABI = (enum ::CppSharp::CppParser::AST::VAArgExpr::VarArgKind)value;
 }
 
 bool CppSharp::Parser::AST::VAArgExpr::IsMicrosoftABI::get()
@@ -4059,6 +4269,16 @@ bool CppSharp::Parser::AST::VAArgExpr::IsMicrosoftABI::get()
 void CppSharp::Parser::AST::VAArgExpr::IsMicrosoftABI::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->isMicrosoftABI = value;
+}
+
+bool CppSharp::Parser::AST::VAArgExpr::IsZOSABI::get()
+{
+    return ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->isZOSABI;
+}
+
+void CppSharp::Parser::AST::VAArgExpr::IsZOSABI::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::VAArgExpr*)NativePtr)->isZOSABI = value;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::VAArgExpr::BuiltinLoc::get()
@@ -4142,14 +4362,14 @@ void CppSharp::Parser::AST::SourceLocExpr::BuiltinStr::set(::System::String^ val
     ((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->builtinStr = clix::marshalString<clix::E_UTF8>(value);
 }
 
-CppSharp::Parser::AST::SourceLocExpr::IdentKind CppSharp::Parser::AST::SourceLocExpr::identKind::get()
+CppSharp::Parser::AST::SourceLocIdentKind CppSharp::Parser::AST::SourceLocExpr::IdentKind::get()
 {
-    return (CppSharp::Parser::AST::SourceLocExpr::IdentKind)((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->identKind;
+    return (CppSharp::Parser::AST::SourceLocIdentKind)((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->identKind;
 }
 
-void CppSharp::Parser::AST::SourceLocExpr::identKind::set(CppSharp::Parser::AST::SourceLocExpr::IdentKind value)
+void CppSharp::Parser::AST::SourceLocExpr::IdentKind::set(CppSharp::Parser::AST::SourceLocIdentKind value)
 {
-    ((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->identKind = (enum ::CppSharp::CppParser::AST::SourceLocExpr::IdentKind)value;
+    ((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->identKind = (enum ::CppSharp::CppParser::AST::SourceLocIdentKind)value;
 }
 
 bool CppSharp::Parser::AST::SourceLocExpr::IsIntType::get()
@@ -4172,6 +4392,95 @@ void CppSharp::Parser::AST::SourceLocExpr::Location::set(CppSharp::Parser::Sourc
     auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
     _marshal0.ID = value.ID;
     ((class ::CppSharp::CppParser::AST::SourceLocExpr*)NativePtr)->location = _marshal0;
+}
+
+CppSharp::Parser::AST::EmbedExpr::EmbedExpr(class ::CppSharp::CppParser::AST::EmbedExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::EmbedExpr^ CppSharp::Parser::AST::EmbedExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::EmbedExpr((class ::CppSharp::CppParser::AST::EmbedExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::EmbedExpr::EmbedExpr(class ::CppSharp::CppParser::AST::EmbedExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::EmbedExpr^ CppSharp::Parser::AST::EmbedExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::EmbedExpr((class ::CppSharp::CppParser::AST::EmbedExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::EmbedExpr::~EmbedExpr()
+{
+    if (NativePtr)
+    {
+        auto __nativePtr = NativePtr;
+        NativePtr = 0;
+        delete (class ::CppSharp::CppParser::AST::EmbedExpr*) __nativePtr;
+    }
+}
+
+CppSharp::Parser::AST::EmbedExpr::EmbedExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::EmbedExpr();
+}
+
+CppSharp::Parser::AST::EmbedExpr::EmbedExpr(CppSharp::Parser::AST::EmbedExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::EmbedExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::EmbedExpr(__arg0);
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::EmbedExpr::Location::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->location);
+}
+
+void CppSharp::Parser::AST::EmbedExpr::Location::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->location = _marshal0;
+}
+
+::System::String^ CppSharp::Parser::AST::EmbedExpr::FileName::get()
+{
+    return clix::marshalString<clix::E_UTF8>(((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->fileName);
+}
+
+void CppSharp::Parser::AST::EmbedExpr::FileName::set(::System::String^ value)
+{
+    ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->fileName = clix::marshalString<clix::E_UTF8>(value);
+}
+
+unsigned int CppSharp::Parser::AST::EmbedExpr::StartingElementPos::get()
+{
+    return ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->startingElementPos;
+}
+
+void CppSharp::Parser::AST::EmbedExpr::StartingElementPos::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->startingElementPos = value;
+}
+
+unsigned int CppSharp::Parser::AST::EmbedExpr::DataElementCount::get()
+{
+    return ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->dataElementCount;
+}
+
+void CppSharp::Parser::AST::EmbedExpr::DataElementCount::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::EmbedExpr*)NativePtr)->dataElementCount = (::size_t)value;
 }
 
 CppSharp::Parser::AST::InitListExpr::InitListExpr(class ::CppSharp::CppParser::AST::InitListExpr* native)
@@ -4225,6 +4534,36 @@ void CppSharp::Parser::AST::InitListExpr::NumInits::set(unsigned int value)
     ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->numInits = value;
 }
 
+unsigned int CppSharp::Parser::AST::InitListExpr::NumInitsWithEmbedExpanded::get()
+{
+    return ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->numInitsWithEmbedExpanded;
+}
+
+void CppSharp::Parser::AST::InitListExpr::NumInitsWithEmbedExpanded::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->numInitsWithEmbedExpanded = value;
+}
+
+bool CppSharp::Parser::AST::InitListExpr::HasZeroInits::get()
+{
+    return ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->hasZeroInits;
+}
+
+void CppSharp::Parser::AST::InitListExpr::HasZeroInits::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->hasZeroInits = value;
+}
+
+bool CppSharp::Parser::AST::InitListExpr::HasOneInit::get()
+{
+    return ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->hasOneInit;
+}
+
+void CppSharp::Parser::AST::InitListExpr::HasOneInit::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->hasOneInit = value;
+}
+
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::InitListExpr::ArrayFiller::get()
 {
     return (((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->arrayFiller == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->arrayFiller);
@@ -4232,7 +4571,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::InitListExpr::ArrayFiller::g
 
 void CppSharp::Parser::AST::InitListExpr::ArrayFiller::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->arrayFiller = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->arrayFiller = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::InitListExpr::HasArrayFiller::get()
@@ -4326,7 +4665,7 @@ CppSharp::Parser::AST::InitListExpr^ CppSharp::Parser::AST::InitListExpr::Semant
 
 void CppSharp::Parser::AST::InitListExpr::SemanticForm::set(CppSharp::Parser::AST::InitListExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->semanticForm = (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->semanticForm = value != nullptr ? (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::InitListExpr::IsSyntacticForm::get()
@@ -4346,7 +4685,7 @@ CppSharp::Parser::AST::InitListExpr^ CppSharp::Parser::AST::InitListExpr::Syntac
 
 void CppSharp::Parser::AST::InitListExpr::SyntacticForm::set(CppSharp::Parser::AST::InitListExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->syntacticForm = (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::InitListExpr*)NativePtr)->syntacticForm = value != nullptr ? (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo::FieldDesignatorInfo(class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator::FieldDesignatorInfo* native)
@@ -4540,7 +4879,7 @@ CppSharp::Parser::AST::Field^ CppSharp::Parser::AST::DesignatedInitExpr::Designa
 
 void CppSharp::Parser::AST::DesignatedInitExpr::Designator::FieldDecl::set(CppSharp::Parser::AST::Field^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator*)NativePtr)->fieldDecl = (class ::CppSharp::CppParser::AST::Field*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DesignatedInitExpr::Designator*)NativePtr)->fieldDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Field*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::DesignatedInitExpr::Designator::DotLoc::get()
@@ -4715,7 +5054,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::DesignatedInitExpr::Init::ge
 
 void CppSharp::Parser::AST::DesignatedInitExpr::Init::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DesignatedInitExpr*)NativePtr)->init = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DesignatedInitExpr*)NativePtr)->init = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::DesignatedInitExpr::NumSubExprs::get()
@@ -4829,7 +5168,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::DesignatedInitUpdateExpr::Ba
 
 void CppSharp::Parser::AST::DesignatedInitUpdateExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::InitListExpr^ CppSharp::Parser::AST::DesignatedInitUpdateExpr::Updater::get()
@@ -4839,7 +5178,7 @@ CppSharp::Parser::AST::InitListExpr^ CppSharp::Parser::AST::DesignatedInitUpdate
 
 void CppSharp::Parser::AST::DesignatedInitUpdateExpr::Updater::set(CppSharp::Parser::AST::InitListExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr*)NativePtr)->updater = (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DesignatedInitUpdateExpr*)NativePtr)->updater = value != nullptr ? (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ArrayInitLoopExpr::ArrayInitLoopExpr(class ::CppSharp::CppParser::AST::ArrayInitLoopExpr* native)
@@ -4890,7 +5229,7 @@ CppSharp::Parser::AST::OpaqueValueExpr^ CppSharp::Parser::AST::ArrayInitLoopExpr
 
 void CppSharp::Parser::AST::ArrayInitLoopExpr::CommonExpr::set(CppSharp::Parser::AST::OpaqueValueExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ArrayInitLoopExpr*)NativePtr)->commonExpr = (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ArrayInitLoopExpr*)NativePtr)->commonExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArrayInitLoopExpr::SubExpr::get()
@@ -4900,7 +5239,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArrayInitLoopExpr::SubExpr::
 
 void CppSharp::Parser::AST::ArrayInitLoopExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ArrayInitLoopExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ArrayInitLoopExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ArrayInitIndexExpr::ArrayInitIndexExpr(class ::CppSharp::CppParser::AST::ArrayInitIndexExpr* native)
@@ -5235,7 +5574,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ExtVectorElementExpr::Base::
 
 void CppSharp::Parser::AST::ExtVectorElementExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ExtVectorElementExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ExtVectorElementExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ExtVectorElementExpr::AccessorLoc::get()
@@ -5278,6 +5617,89 @@ bool CppSharp::Parser::AST::ExtVectorElementExpr::IsArrow::get()
 void CppSharp::Parser::AST::ExtVectorElementExpr::IsArrow::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::ExtVectorElementExpr*)NativePtr)->isArrow = value;
+}
+
+CppSharp::Parser::AST::MatrixElementExpr::MatrixElementExpr(class ::CppSharp::CppParser::AST::MatrixElementExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::MatrixElementExpr^ CppSharp::Parser::AST::MatrixElementExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::MatrixElementExpr((class ::CppSharp::CppParser::AST::MatrixElementExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::MatrixElementExpr::MatrixElementExpr(class ::CppSharp::CppParser::AST::MatrixElementExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::MatrixElementExpr^ CppSharp::Parser::AST::MatrixElementExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::MatrixElementExpr((class ::CppSharp::CppParser::AST::MatrixElementExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::MatrixElementExpr::~MatrixElementExpr()
+{
+}
+
+CppSharp::Parser::AST::MatrixElementExpr::MatrixElementExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::MatrixElementExpr();
+}
+
+CppSharp::Parser::AST::MatrixElementExpr::MatrixElementExpr(CppSharp::Parser::AST::MatrixElementExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::MatrixElementExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::MatrixElementExpr(__arg0);
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MatrixElementExpr::Base::get()
+{
+    return (((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->base == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->base);
+}
+
+void CppSharp::Parser::AST::MatrixElementExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::MatrixElementExpr::AccessorLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->accessorLoc);
+}
+
+void CppSharp::Parser::AST::MatrixElementExpr::AccessorLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->accessorLoc = _marshal0;
+}
+
+unsigned int CppSharp::Parser::AST::MatrixElementExpr::NumElements::get()
+{
+    return ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->numElements;
+}
+
+void CppSharp::Parser::AST::MatrixElementExpr::NumElements::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->numElements = value;
+}
+
+bool CppSharp::Parser::AST::MatrixElementExpr::ContainsDuplicateElements::get()
+{
+    return ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->containsDuplicateElements;
+}
+
+void CppSharp::Parser::AST::MatrixElementExpr::ContainsDuplicateElements::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::MatrixElementExpr*)NativePtr)->containsDuplicateElements = value;
 }
 
 CppSharp::Parser::AST::BlockExpr::BlockExpr(class ::CppSharp::CppParser::AST::BlockExpr* native)
@@ -5381,7 +5803,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AsTypeExpr::SrcExpr::get()
 
 void CppSharp::Parser::AST::AsTypeExpr::SrcExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AsTypeExpr*)NativePtr)->srcExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AsTypeExpr*)NativePtr)->srcExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::AsTypeExpr::BuiltinLoc::get()
@@ -5503,6 +5925,12 @@ CppSharp::Parser::AST::AtomicExpr^ CppSharp::Parser::AST::AtomicExpr::__CreateIn
 
 CppSharp::Parser::AST::AtomicExpr::~AtomicExpr()
 {
+    if (NativePtr)
+    {
+        auto __nativePtr = NativePtr;
+        NativePtr = 0;
+        delete (class ::CppSharp::CppParser::AST::AtomicExpr*) __nativePtr;
+    }
 }
 
 CppSharp::Parser::AST::AtomicExpr::AtomicExpr()
@@ -5529,7 +5957,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Ptr::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Ptr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->ptr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->ptr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Order::get()
@@ -5539,7 +5967,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Order::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Order::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->order = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->order = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Scope::get()
@@ -5549,7 +5977,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Scope::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Scope::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->scope = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->scope = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Val1::get()
@@ -5559,7 +5987,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Val1::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Val1::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->val1 = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->val1 = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::OrderFail::get()
@@ -5569,7 +5997,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::OrderFail::get()
 
 void CppSharp::Parser::AST::AtomicExpr::OrderFail::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->orderFail = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->orderFail = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Val2::get()
@@ -5579,7 +6007,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Val2::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Val2::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->val2 = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->val2 = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Weak::get()
@@ -5589,7 +6017,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::AtomicExpr::Weak::get()
 
 void CppSharp::Parser::AST::AtomicExpr::Weak::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->weak = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->weak = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::AtomicExpr::ValueType::get()
@@ -5612,6 +6040,16 @@ CppSharp::Parser::AST::AtomicExpr::AtomicOp CppSharp::Parser::AST::AtomicExpr::O
 void CppSharp::Parser::AST::AtomicExpr::Op::set(CppSharp::Parser::AST::AtomicExpr::AtomicOp value)
 {
     ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->op = (enum ::CppSharp::CppParser::AST::AtomicExpr::AtomicOp)value;
+}
+
+::System::String^ CppSharp::Parser::AST::AtomicExpr::OpAsString::get()
+{
+    return clix::marshalString<clix::E_UTF8>(((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->opAsString);
+}
+
+void CppSharp::Parser::AST::AtomicExpr::OpAsString::set(::System::String^ value)
+{
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->opAsString = clix::marshalString<clix::E_UTF8>(value);
 }
 
 unsigned int CppSharp::Parser::AST::AtomicExpr::NumSubExprs::get()
@@ -5644,6 +6082,16 @@ void CppSharp::Parser::AST::AtomicExpr::IsCmpXChg::set(bool value)
     ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->isCmpXChg = value;
 }
 
+bool CppSharp::Parser::AST::AtomicExpr::HasVal1Operand::get()
+{
+    return ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->hasVal1Operand;
+}
+
+void CppSharp::Parser::AST::AtomicExpr::HasVal1Operand::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->hasVal1Operand = value;
+}
+
 bool CppSharp::Parser::AST::AtomicExpr::IsOpenCL::get()
 {
     return ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->isOpenCL;
@@ -5652,6 +6100,26 @@ bool CppSharp::Parser::AST::AtomicExpr::IsOpenCL::get()
 void CppSharp::Parser::AST::AtomicExpr::IsOpenCL::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->isOpenCL = value;
+}
+
+bool CppSharp::Parser::AST::AtomicExpr::IsHIP::get()
+{
+    return ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->isHIP;
+}
+
+void CppSharp::Parser::AST::AtomicExpr::IsHIP::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->isHIP = value;
+}
+
+bool CppSharp::Parser::AST::AtomicExpr::ThreadPrivateMemoryAtomicsAreUndefined::get()
+{
+    return ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->threadPrivateMemoryAtomicsAreUndefined;
+}
+
+void CppSharp::Parser::AST::AtomicExpr::ThreadPrivateMemoryAtomicsAreUndefined::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->threadPrivateMemoryAtomicsAreUndefined = value;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::AtomicExpr::BuiltinLoc::get()
@@ -5678,45 +6146,188 @@ void CppSharp::Parser::AST::AtomicExpr::RParenLoc::set(CppSharp::Parser::SourceL
     ((class ::CppSharp::CppParser::AST::AtomicExpr*)NativePtr)->rParenLoc = _marshal0;
 }
 
-CppSharp::Parser::AST::TypoExpr::TypoExpr(class ::CppSharp::CppParser::AST::TypoExpr* native)
+CppSharp::Parser::AST::ArraySectionExpr::ArraySectionExpr(class ::CppSharp::CppParser::AST::ArraySectionExpr* native)
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
 {
 }
 
-CppSharp::Parser::AST::TypoExpr^ CppSharp::Parser::AST::TypoExpr::__CreateInstance(::System::IntPtr native)
+CppSharp::Parser::AST::ArraySectionExpr^ CppSharp::Parser::AST::ArraySectionExpr::__CreateInstance(::System::IntPtr native)
 {
-    return gcnew ::CppSharp::Parser::AST::TypoExpr((class ::CppSharp::CppParser::AST::TypoExpr*) native.ToPointer());
+    return gcnew ::CppSharp::Parser::AST::ArraySectionExpr((class ::CppSharp::CppParser::AST::ArraySectionExpr*) native.ToPointer());
 }
 
-CppSharp::Parser::AST::TypoExpr::TypoExpr(class ::CppSharp::CppParser::AST::TypoExpr* native, bool ownNativeInstance)
+CppSharp::Parser::AST::ArraySectionExpr::ArraySectionExpr(class ::CppSharp::CppParser::AST::ArraySectionExpr* native, bool ownNativeInstance)
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
 {
 }
 
-CppSharp::Parser::AST::TypoExpr^ CppSharp::Parser::AST::TypoExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+CppSharp::Parser::AST::ArraySectionExpr^ CppSharp::Parser::AST::ArraySectionExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
 {
-    return gcnew ::CppSharp::Parser::AST::TypoExpr((class ::CppSharp::CppParser::AST::TypoExpr*) native.ToPointer(), __ownsNativeInstance);
+    return gcnew ::CppSharp::Parser::AST::ArraySectionExpr((class ::CppSharp::CppParser::AST::ArraySectionExpr*) native.ToPointer(), __ownsNativeInstance);
 }
 
-CppSharp::Parser::AST::TypoExpr::~TypoExpr()
+CppSharp::Parser::AST::ArraySectionExpr::~ArraySectionExpr()
 {
 }
 
-CppSharp::Parser::AST::TypoExpr::TypoExpr()
+CppSharp::Parser::AST::ArraySectionExpr::ArraySectionExpr()
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
 {
     __ownsNativeInstance = true;
-    NativePtr = new class ::CppSharp::CppParser::AST::TypoExpr();
+    NativePtr = new class ::CppSharp::CppParser::AST::ArraySectionExpr();
 }
 
-CppSharp::Parser::AST::TypoExpr::TypoExpr(CppSharp::Parser::AST::TypoExpr^ _0)
+CppSharp::Parser::AST::ArraySectionExpr::ArraySectionExpr(CppSharp::Parser::AST::ArraySectionExpr^ _0)
     : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
 {
     __ownsNativeInstance = true;
     if (ReferenceEquals(_0, nullptr))
         throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
-    auto &__arg0 = *(class ::CppSharp::CppParser::AST::TypoExpr*)_0->NativePtr;
-    NativePtr = new class ::CppSharp::CppParser::AST::TypoExpr(__arg0);
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::ArraySectionExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::ArraySectionExpr(__arg0);
+}
+
+CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::ArraySectionExpr::ElementType::get()
+{
+    return (&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->elementType == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::QualifiedType((struct ::CppSharp::CppParser::AST::QualifiedType*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->elementType);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::ElementType::set(CppSharp::Parser::AST::QualifiedType^ value)
+{
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is passed by value.");
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->elementType = *(struct ::CppSharp::CppParser::AST::QualifiedType*)value->NativePtr;
+}
+
+CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::ArraySectionExpr::BaseType::get()
+{
+    return (&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->baseType == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::QualifiedType((struct ::CppSharp::CppParser::AST::QualifiedType*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->baseType);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::BaseType::set(CppSharp::Parser::AST::QualifiedType^ value)
+{
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is passed by value.");
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->baseType = *(struct ::CppSharp::CppParser::AST::QualifiedType*)value->NativePtr;
+}
+
+bool CppSharp::Parser::AST::ArraySectionExpr::IsOMPArraySection::get()
+{
+    return ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->isOMPArraySection;
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::IsOMPArraySection::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->isOMPArraySection = value;
+}
+
+bool CppSharp::Parser::AST::ArraySectionExpr::IsOpenACCArraySection::get()
+{
+    return ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->isOpenACCArraySection;
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::IsOpenACCArraySection::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->isOpenACCArraySection = value;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ArraySectionExpr::ColonLocFirst::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->colonLocFirst);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::ColonLocFirst::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->colonLocFirst = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ArraySectionExpr::ColonLocSecond::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->colonLocSecond);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::ColonLocSecond::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->colonLocSecond = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ArraySectionExpr::RBracketLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->rBracketLoc);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::RBracketLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->rBracketLoc = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::ArraySectionExpr::ExprLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->exprLoc);
+}
+
+void CppSharp::Parser::AST::ArraySectionExpr::ExprLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::ArraySectionExpr*)NativePtr)->exprLoc = _marshal0;
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr::HLSLOutArgExpr(class ::CppSharp::CppParser::AST::HLSLOutArgExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr^ CppSharp::Parser::AST::HLSLOutArgExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::HLSLOutArgExpr((class ::CppSharp::CppParser::AST::HLSLOutArgExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr::HLSLOutArgExpr(class ::CppSharp::CppParser::AST::HLSLOutArgExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr^ CppSharp::Parser::AST::HLSLOutArgExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::HLSLOutArgExpr((class ::CppSharp::CppParser::AST::HLSLOutArgExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr::~HLSLOutArgExpr()
+{
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr::HLSLOutArgExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::HLSLOutArgExpr();
+}
+
+CppSharp::Parser::AST::HLSLOutArgExpr::HLSLOutArgExpr(CppSharp::Parser::AST::HLSLOutArgExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::HLSLOutArgExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::HLSLOutArgExpr(__arg0);
+}
+
+bool CppSharp::Parser::AST::HLSLOutArgExpr::IsInOut::get()
+{
+    return ((class ::CppSharp::CppParser::AST::HLSLOutArgExpr*)NativePtr)->isInOut;
+}
+
+void CppSharp::Parser::AST::HLSLOutArgExpr::IsInOut::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::HLSLOutArgExpr*)NativePtr)->isInOut = value;
 }
 
 CppSharp::Parser::AST::RecoveryExpr::RecoveryExpr(class ::CppSharp::CppParser::AST::RecoveryExpr* native)
@@ -5837,6 +6448,16 @@ void CppSharp::Parser::AST::CXXOperatorCallExpr::IsComparisonOp::set(bool value)
     ((class ::CppSharp::CppParser::AST::CXXOperatorCallExpr*)NativePtr)->isComparisonOp = value;
 }
 
+bool CppSharp::Parser::AST::CXXOperatorCallExpr::IsReversed::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CXXOperatorCallExpr*)NativePtr)->isReversed;
+}
+
+void CppSharp::Parser::AST::CXXOperatorCallExpr::IsReversed::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXOperatorCallExpr*)NativePtr)->isReversed = value;
+}
+
 bool CppSharp::Parser::AST::CXXOperatorCallExpr::IsInfixBinaryOp::get()
 {
     return ((class ::CppSharp::CppParser::AST::CXXOperatorCallExpr*)NativePtr)->isInfixBinaryOp;
@@ -5937,7 +6558,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXMemberCallExpr::ImplicitO
 
 void CppSharp::Parser::AST::CXXMemberCallExpr::ImplicitObjectArgument::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXMemberCallExpr*)NativePtr)->implicitObjectArgument = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXMemberCallExpr*)NativePtr)->implicitObjectArgument = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::CXXMemberCallExpr::ObjectType::get()
@@ -5959,7 +6580,7 @@ CppSharp::Parser::AST::Method^ CppSharp::Parser::AST::CXXMemberCallExpr::MethodD
 
 void CppSharp::Parser::AST::CXXMemberCallExpr::MethodDecl::set(CppSharp::Parser::AST::Method^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXMemberCallExpr*)NativePtr)->methodDecl = (class ::CppSharp::CppParser::AST::Method*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXMemberCallExpr*)NativePtr)->methodDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Method*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CXXMemberCallExpr::ExprLoc::get()
@@ -6135,7 +6756,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXRewrittenBinaryOperator::
 
 void CppSharp::Parser::AST::CXXRewrittenBinaryOperator::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXRewrittenBinaryOperator::RHS::get()
@@ -6145,7 +6766,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXRewrittenBinaryOperator::
 
 void CppSharp::Parser::AST::CXXRewrittenBinaryOperator::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXRewrittenBinaryOperator*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CXXRewrittenBinaryOperator::OperatorLoc::get()
@@ -6809,7 +7430,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXTypeidExpr::ExprOperand::
 
 void CppSharp::Parser::AST::CXXTypeidExpr::ExprOperand::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXTypeidExpr*)NativePtr)->exprOperand = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXTypeidExpr*)NativePtr)->exprOperand = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceRange^ CppSharp::Parser::AST::CXXTypeidExpr::SourceRange::get()
@@ -6822,6 +7443,16 @@ void CppSharp::Parser::AST::CXXTypeidExpr::SourceRange::set(CppSharp::Parser::So
     if (ReferenceEquals(value, nullptr))
         throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is passed by value.");
     ((class ::CppSharp::CppParser::AST::CXXTypeidExpr*)NativePtr)->sourceRange = *(struct ::CppSharp::CppParser::SourceRange*)value->NativePtr;
+}
+
+bool CppSharp::Parser::AST::CXXTypeidExpr::HasNullCheck::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CXXTypeidExpr*)NativePtr)->hasNullCheck;
+}
+
+void CppSharp::Parser::AST::CXXTypeidExpr::HasNullCheck::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXTypeidExpr*)NativePtr)->hasNullCheck = value;
 }
 
 CppSharp::Parser::AST::MSPropertyRefExpr::MSPropertyRefExpr(class ::CppSharp::CppParser::AST::MSPropertyRefExpr* native)
@@ -6894,7 +7525,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MSPropertyRefExpr::BaseExpr:
 
 void CppSharp::Parser::AST::MSPropertyRefExpr::BaseExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MSPropertyRefExpr*)NativePtr)->baseExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MSPropertyRefExpr*)NativePtr)->baseExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::MSPropertyRefExpr::IsArrow::get()
@@ -7048,7 +7679,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXUuidofExpr::ExprOperand::
 
 void CppSharp::Parser::AST::CXXUuidofExpr::ExprOperand::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXUuidofExpr*)NativePtr)->exprOperand = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXUuidofExpr*)NativePtr)->exprOperand = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 ::System::String^ CppSharp::Parser::AST::CXXUuidofExpr::GuidDecl::get()
@@ -7134,6 +7765,16 @@ bool CppSharp::Parser::AST::CXXThisExpr::Implicit::get()
 void CppSharp::Parser::AST::CXXThisExpr::Implicit::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::CXXThisExpr*)NativePtr)->implicit = value;
+}
+
+bool CppSharp::Parser::AST::CXXThisExpr::CapturedByCopyInLambdaWithExplicitObjectParameter::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CXXThisExpr*)NativePtr)->capturedByCopyInLambdaWithExplicitObjectParameter;
+}
+
+void CppSharp::Parser::AST::CXXThisExpr::CapturedByCopyInLambdaWithExplicitObjectParameter::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXThisExpr*)NativePtr)->capturedByCopyInLambdaWithExplicitObjectParameter = value;
 }
 
 CppSharp::Parser::AST::CXXThrowExpr::CXXThrowExpr(class ::CppSharp::CppParser::AST::CXXThrowExpr* native)
@@ -7385,7 +8026,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXBindTemporaryExpr::SubExp
 
 void CppSharp::Parser::AST::CXXBindTemporaryExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXBindTemporaryExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::CXXConstructExpr::CXXConstructExpr(class ::CppSharp::CppParser::AST::CXXConstructExpr* native)
@@ -7444,7 +8085,7 @@ void CppSharp::Parser::AST::CXXConstructExpr::Addarguments(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CXXConstructExpr*)NativePtr)->addarguments(__arg0);
 }
 
@@ -7485,10 +8126,12 @@ CppSharp::Parser::AST::CXXConstructExpr::operator CppSharp::Parser::AST::CXXCons
 
 void CppSharp::Parser::AST::CXXConstructExpr::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Expr*>();
     for each(CppSharp::Parser::AST::Expr^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CXXConstructExpr*)NativePtr)->arguments = _tmpvalue;
@@ -7837,7 +8480,7 @@ void CppSharp::Parser::AST::LambdaExpr::AddcaptureInits(CppSharp::Parser::AST::E
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->addcapture_inits(__arg0);
 }
 
@@ -7870,10 +8513,12 @@ CppSharp::Parser::AST::LambdaExpr::LambdaExpr(CppSharp::Parser::AST::LambdaExpr^
 
 void CppSharp::Parser::AST::LambdaExpr::CaptureInits::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Expr*>();
     for each(CppSharp::Parser::AST::Expr^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->capture_inits = _tmpvalue;
@@ -7920,27 +8565,7 @@ CppSharp::Parser::AST::Method^ CppSharp::Parser::AST::LambdaExpr::CallOperator::
 
 void CppSharp::Parser::AST::LambdaExpr::CallOperator::set(CppSharp::Parser::AST::Method^ value)
 {
-    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->callOperator = (class ::CppSharp::CppParser::AST::Method*)value->NativePtr;
-}
-
-CppSharp::Parser::AST::FunctionTemplate^ CppSharp::Parser::AST::LambdaExpr::DependentCallOperator::get()
-{
-    return (((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->dependentCallOperator == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::FunctionTemplate((class ::CppSharp::CppParser::AST::FunctionTemplate*)((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->dependentCallOperator);
-}
-
-void CppSharp::Parser::AST::LambdaExpr::DependentCallOperator::set(CppSharp::Parser::AST::FunctionTemplate^ value)
-{
-    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->dependentCallOperator = (class ::CppSharp::CppParser::AST::FunctionTemplate*)value->NativePtr;
-}
-
-CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::LambdaExpr::TrailingRequiresClause::get()
-{
-    return (((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->trailingRequiresClause == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->trailingRequiresClause);
-}
-
-void CppSharp::Parser::AST::LambdaExpr::TrailingRequiresClause::set(CppSharp::Parser::AST::Expr^ value)
-{
-    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->trailingRequiresClause = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->callOperator = value != nullptr ? (class ::CppSharp::CppParser::AST::Method*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::LambdaExpr::IsGenericLambda::get()
@@ -7960,7 +8585,7 @@ CppSharp::Parser::AST::Stmt^ CppSharp::Parser::AST::LambdaExpr::Body::get()
 
 void CppSharp::Parser::AST::LambdaExpr::Body::set(CppSharp::Parser::AST::Stmt^ value)
 {
-    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->body = (class ::CppSharp::CppParser::AST::Stmt*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::LambdaExpr*)NativePtr)->body = value != nullptr ? (class ::CppSharp::CppParser::AST::Stmt*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::LambdaExpr::IsMutable::get()
@@ -8100,7 +8725,7 @@ void CppSharp::Parser::AST::CXXNewExpr::AddplacementArguments(CppSharp::Parser::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->addplacement_arguments(__arg0);
 }
 
@@ -8133,10 +8758,12 @@ CppSharp::Parser::AST::CXXNewExpr::CXXNewExpr(CppSharp::Parser::AST::CXXNewExpr^
 
 void CppSharp::Parser::AST::CXXNewExpr::PlacementArguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Expr*>();
     for each(CppSharp::Parser::AST::Expr^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->placement_arguments = _tmpvalue;
@@ -8161,7 +8788,7 @@ CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::CXXNewExpr::OperatorNew:
 
 void CppSharp::Parser::AST::CXXNewExpr::OperatorNew::set(CppSharp::Parser::AST::Function^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->operatorNew = (class ::CppSharp::CppParser::AST::Function*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->operatorNew = value != nullptr ? (class ::CppSharp::CppParser::AST::Function*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::CXXNewExpr::OperatorDelete::get()
@@ -8171,7 +8798,7 @@ CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::CXXNewExpr::OperatorDele
 
 void CppSharp::Parser::AST::CXXNewExpr::OperatorDelete::set(CppSharp::Parser::AST::Function^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->operatorDelete = (class ::CppSharp::CppParser::AST::Function*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->operatorDelete = value != nullptr ? (class ::CppSharp::CppParser::AST::Function*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::CXXNewExpr::IsArray::get()
@@ -8192,6 +8819,16 @@ unsigned int CppSharp::Parser::AST::CXXNewExpr::NumPlacementArgs::get()
 void CppSharp::Parser::AST::CXXNewExpr::NumPlacementArgs::set(unsigned int value)
 {
     ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->numPlacementArgs = value;
+}
+
+unsigned int CppSharp::Parser::AST::CXXNewExpr::NumImplicitArgs::get()
+{
+    return ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->numImplicitArgs;
+}
+
+void CppSharp::Parser::AST::CXXNewExpr::NumImplicitArgs::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->numImplicitArgs = value;
 }
 
 bool CppSharp::Parser::AST::CXXNewExpr::IsParenTypeId::get()
@@ -8236,14 +8873,14 @@ void CppSharp::Parser::AST::CXXNewExpr::HasInitializer::set(bool value)
     ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->hasInitializer = value;
 }
 
-CppSharp::Parser::AST::CXXNewExpr::InitializationStyle CppSharp::Parser::AST::CXXNewExpr::initializationStyle::get()
+CppSharp::Parser::AST::CXXNewInitializationStyle CppSharp::Parser::AST::CXXNewExpr::InitializationStyle::get()
 {
-    return (CppSharp::Parser::AST::CXXNewExpr::InitializationStyle)((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->initializationStyle;
+    return (CppSharp::Parser::AST::CXXNewInitializationStyle)((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->initializationStyle;
 }
 
-void CppSharp::Parser::AST::CXXNewExpr::initializationStyle::set(CppSharp::Parser::AST::CXXNewExpr::InitializationStyle value)
+void CppSharp::Parser::AST::CXXNewExpr::InitializationStyle::set(CppSharp::Parser::AST::CXXNewInitializationStyle value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->initializationStyle = (enum ::CppSharp::CppParser::AST::CXXNewExpr::InitializationStyle)value;
+    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->initializationStyle = (enum ::CppSharp::CppParser::AST::CXXNewInitializationStyle)value;
 }
 
 CppSharp::Parser::AST::CXXConstructExpr^ CppSharp::Parser::AST::CXXNewExpr::ConstructExpr::get()
@@ -8253,7 +8890,7 @@ CppSharp::Parser::AST::CXXConstructExpr^ CppSharp::Parser::AST::CXXNewExpr::Cons
 
 void CppSharp::Parser::AST::CXXNewExpr::ConstructExpr::set(CppSharp::Parser::AST::CXXConstructExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->constructExpr = (class ::CppSharp::CppParser::AST::CXXConstructExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXNewExpr*)NativePtr)->constructExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::CXXConstructExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceRange^ CppSharp::Parser::AST::CXXNewExpr::DirectInitRange::get()
@@ -8364,7 +9001,7 @@ CppSharp::Parser::AST::Function^ CppSharp::Parser::AST::CXXDeleteExpr::OperatorD
 
 void CppSharp::Parser::AST::CXXDeleteExpr::OperatorDelete::set(CppSharp::Parser::AST::Function^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXDeleteExpr*)NativePtr)->operatorDelete = (class ::CppSharp::CppParser::AST::Function*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXDeleteExpr*)NativePtr)->operatorDelete = value != nullptr ? (class ::CppSharp::CppParser::AST::Function*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::CXXDeleteExpr::DestroyedType::get()
@@ -8427,7 +9064,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXPseudoDestructorExpr::Bas
 
 void CppSharp::Parser::AST::CXXPseudoDestructorExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXPseudoDestructorExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::CXXPseudoDestructorExpr::HasQualifier::get()
@@ -8551,14 +9188,34 @@ CppSharp::Parser::AST::TypeTraitExpr::TypeTraitExpr(CppSharp::Parser::AST::TypeT
     NativePtr = new class ::CppSharp::CppParser::AST::TypeTraitExpr(__arg0);
 }
 
-bool CppSharp::Parser::AST::TypeTraitExpr::Value::get()
+bool CppSharp::Parser::AST::TypeTraitExpr::IsStoredAsBoolean::get()
 {
-    return ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->value;
+    return ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->isStoredAsBoolean;
 }
 
-void CppSharp::Parser::AST::TypeTraitExpr::Value::set(bool value)
+void CppSharp::Parser::AST::TypeTraitExpr::IsStoredAsBoolean::set(bool value)
 {
-    ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->value = value;
+    ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->isStoredAsBoolean = value;
+}
+
+bool CppSharp::Parser::AST::TypeTraitExpr::IsStoredAsComparisonResult::get()
+{
+    return ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->isStoredAsComparisonResult;
+}
+
+void CppSharp::Parser::AST::TypeTraitExpr::IsStoredAsComparisonResult::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->isStoredAsComparisonResult = value;
+}
+
+bool CppSharp::Parser::AST::TypeTraitExpr::BoolValue::get()
+{
+    return ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->boolValue;
+}
+
+void CppSharp::Parser::AST::TypeTraitExpr::BoolValue::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::TypeTraitExpr*)NativePtr)->boolValue = value;
 }
 
 unsigned int CppSharp::Parser::AST::TypeTraitExpr::NumArgs::get()
@@ -8641,7 +9298,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ArrayTypeTraitExpr::Dimensio
 
 void CppSharp::Parser::AST::ArrayTypeTraitExpr::DimensionExpression::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr*)NativePtr)->dimensionExpression = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ArrayTypeTraitExpr*)NativePtr)->dimensionExpression = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::ExpressionTraitExpr::ExpressionTraitExpr(class ::CppSharp::CppParser::AST::ExpressionTraitExpr* native)
@@ -8692,7 +9349,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::ExpressionTraitExpr::Queried
 
 void CppSharp::Parser::AST::ExpressionTraitExpr::QueriedExpression::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::ExpressionTraitExpr*)NativePtr)->queriedExpression = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::ExpressionTraitExpr*)NativePtr)->queriedExpression = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::ExpressionTraitExpr::Value::get()
@@ -8952,14 +9609,101 @@ void CppSharp::Parser::AST::UnresolvedLookupExpr::RequiresADL::set(bool value)
     ((class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)NativePtr)->requiresADL = value;
 }
 
-bool CppSharp::Parser::AST::UnresolvedLookupExpr::IsOverloaded::get()
+CppSharp::Parser::AST::DependentTemplateIdExpr::DependentTemplateIdExpr(class ::CppSharp::CppParser::AST::DependentTemplateIdExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
 {
-    return ((class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)NativePtr)->isOverloaded;
 }
 
-void CppSharp::Parser::AST::UnresolvedLookupExpr::IsOverloaded::set(bool value)
+CppSharp::Parser::AST::DependentTemplateIdExpr^ CppSharp::Parser::AST::DependentTemplateIdExpr::__CreateInstance(::System::IntPtr native)
 {
-    ((class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)NativePtr)->isOverloaded = value;
+    return gcnew ::CppSharp::Parser::AST::DependentTemplateIdExpr((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::DependentTemplateIdExpr::DependentTemplateIdExpr(class ::CppSharp::CppParser::AST::DependentTemplateIdExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::DependentTemplateIdExpr^ CppSharp::Parser::AST::DependentTemplateIdExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::DependentTemplateIdExpr((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::DependentTemplateIdExpr::~DependentTemplateIdExpr()
+{
+}
+
+CppSharp::Parser::AST::DependentTemplateIdExpr::DependentTemplateIdExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::DependentTemplateIdExpr();
+}
+
+CppSharp::Parser::AST::DependentTemplateIdExpr::DependentTemplateIdExpr(CppSharp::Parser::AST::DependentTemplateIdExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::DependentTemplateIdExpr(__arg0);
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::DependentTemplateIdExpr::NameLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->nameLoc);
+}
+
+void CppSharp::Parser::AST::DependentTemplateIdExpr::NameLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->nameLoc = _marshal0;
+}
+
+bool CppSharp::Parser::AST::DependentTemplateIdExpr::IsConceptReference::get()
+{
+    return ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->isConceptReference;
+}
+
+void CppSharp::Parser::AST::DependentTemplateIdExpr::IsConceptReference::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->isConceptReference = value;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::DependentTemplateIdExpr::LAngleLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->lAngleLoc);
+}
+
+void CppSharp::Parser::AST::DependentTemplateIdExpr::LAngleLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->lAngleLoc = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::DependentTemplateIdExpr::RAngleLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->rAngleLoc);
+}
+
+void CppSharp::Parser::AST::DependentTemplateIdExpr::RAngleLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->rAngleLoc = _marshal0;
+}
+
+unsigned int CppSharp::Parser::AST::DependentTemplateIdExpr::NumTemplateArgs::get()
+{
+    return ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->numTemplateArgs;
+}
+
+void CppSharp::Parser::AST::DependentTemplateIdExpr::NumTemplateArgs::set(unsigned int value)
+{
+    ((class ::CppSharp::CppParser::AST::DependentTemplateIdExpr*)NativePtr)->numTemplateArgs = value;
 }
 
 CppSharp::Parser::AST::DependentScopeDeclRefExpr::DependentScopeDeclRefExpr(class ::CppSharp::CppParser::AST::DependentScopeDeclRefExpr* native)
@@ -9190,7 +9934,7 @@ void CppSharp::Parser::AST::CXXUnresolvedConstructExpr::Addarguments(CppSharp::P
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr*)NativePtr)->addarguments(__arg0);
 }
 
@@ -9223,10 +9967,12 @@ CppSharp::Parser::AST::CXXUnresolvedConstructExpr::CXXUnresolvedConstructExpr(Cp
 
 void CppSharp::Parser::AST::CXXUnresolvedConstructExpr::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::Expr^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::Expr*>();
     for each(CppSharp::Parser::AST::Expr^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::CXXUnresolvedConstructExpr*)NativePtr)->arguments = _tmpvalue;
@@ -9352,7 +10098,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXDependentScopeMemberExpr:
 
 void CppSharp::Parser::AST::CXXDependentScopeMemberExpr::Base::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr*)NativePtr)->base = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr*)NativePtr)->base = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::CXXDependentScopeMemberExpr::BaseType::get()
@@ -9396,7 +10142,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::CXXDependentScopeMemb
 
 void CppSharp::Parser::AST::CXXDependentScopeMemberExpr::FirstQualifierFoundInScope::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr*)NativePtr)->firstQualifierFoundInScope = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXDependentScopeMemberExpr*)NativePtr)->firstQualifierFoundInScope = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CXXDependentScopeMemberExpr::MemberLoc::get()
@@ -9644,7 +10390,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXNoexceptExpr::Operand::ge
 
 void CppSharp::Parser::AST::CXXNoexceptExpr::Operand::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXNoexceptExpr*)NativePtr)->operand = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXNoexceptExpr*)NativePtr)->operand = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceRange^ CppSharp::Parser::AST::CXXNoexceptExpr::SourceRange::get()
@@ -9806,7 +10552,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::SizeOfPackExpr::Pack:
 
 void CppSharp::Parser::AST::SizeOfPackExpr::Pack::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::SizeOfPackExpr*)NativePtr)->pack = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::SizeOfPackExpr*)NativePtr)->pack = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::SizeOfPackExpr::PackLength::get()
@@ -9827,6 +10573,143 @@ bool CppSharp::Parser::AST::SizeOfPackExpr::IsPartiallySubstituted::get()
 void CppSharp::Parser::AST::SizeOfPackExpr::IsPartiallySubstituted::set(bool value)
 {
     ((class ::CppSharp::CppParser::AST::SizeOfPackExpr*)NativePtr)->isPartiallySubstituted = value;
+}
+
+CppSharp::Parser::AST::PackIndexingExpr::PackIndexingExpr(class ::CppSharp::CppParser::AST::PackIndexingExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::PackIndexingExpr^ CppSharp::Parser::AST::PackIndexingExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::PackIndexingExpr((class ::CppSharp::CppParser::AST::PackIndexingExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::PackIndexingExpr::PackIndexingExpr(class ::CppSharp::CppParser::AST::PackIndexingExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::PackIndexingExpr^ CppSharp::Parser::AST::PackIndexingExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::PackIndexingExpr((class ::CppSharp::CppParser::AST::PackIndexingExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::PackIndexingExpr::~PackIndexingExpr()
+{
+}
+
+CppSharp::Parser::AST::PackIndexingExpr::PackIndexingExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::PackIndexingExpr();
+}
+
+CppSharp::Parser::AST::PackIndexingExpr::PackIndexingExpr(CppSharp::Parser::AST::PackIndexingExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::PackIndexingExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::PackIndexingExpr(__arg0);
+}
+
+bool CppSharp::Parser::AST::PackIndexingExpr::IsFullySubstituted::get()
+{
+    return ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->isFullySubstituted;
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::IsFullySubstituted::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->isFullySubstituted = value;
+}
+
+bool CppSharp::Parser::AST::PackIndexingExpr::ExpandsToEmptyPack::get()
+{
+    return ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->expandsToEmptyPack;
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::ExpandsToEmptyPack::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->expandsToEmptyPack = value;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::PackIndexingExpr::EllipsisLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->ellipsisLoc);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::EllipsisLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->ellipsisLoc = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::PackIndexingExpr::PackLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packLoc);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::PackLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packLoc = _marshal0;
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::PackIndexingExpr::RSquareLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->rSquareLoc);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::RSquareLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->rSquareLoc = _marshal0;
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::PackIndexingExpr::PackIdExpression::get()
+{
+    return (((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packIdExpression == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packIdExpression);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::PackIdExpression::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packIdExpression = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::PackIndexingExpr::PackDecl::get()
+{
+    return (((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packDecl == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Declaration((class ::CppSharp::CppParser::AST::Declaration*)((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packDecl);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::PackDecl::set(CppSharp::Parser::AST::Declaration^ value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->packDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::PackIndexingExpr::IndexExpr::get()
+{
+    return (((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->indexExpr == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->indexExpr);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::IndexExpr::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->indexExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::PackIndexingExpr::SelectedExpr::get()
+{
+    return (((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->selectedExpr == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->selectedExpr);
+}
+
+void CppSharp::Parser::AST::PackIndexingExpr::SelectedExpr::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::PackIndexingExpr*)NativePtr)->selectedExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::SubstNonTypeTemplateParmExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr* native)
@@ -9889,7 +10772,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr
 
 void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::Replacement::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->replacement = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->replacement = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::AssociatedDecl::get()
@@ -9899,7 +10782,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::SubstNonTypeTemplateP
 
 void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::AssociatedDecl::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->associatedDecl = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->associatedDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::Index::get()
@@ -9912,14 +10795,26 @@ void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::Index::set(unsigned in
     ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->index = value;
 }
 
-bool CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::IsReferenceParameter::get()
+bool CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::Final::get()
 {
-    return ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->isReferenceParameter;
+    return ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->final;
 }
 
-void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::IsReferenceParameter::set(bool value)
+void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::Final::set(bool value)
 {
-    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->isReferenceParameter = value;
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->final = value;
+}
+
+CppSharp::Parser::AST::QualifiedType^ CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::ParameterType::get()
+{
+    return (&((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->parameterType == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::QualifiedType((struct ::CppSharp::CppParser::AST::QualifiedType*)&((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->parameterType);
+}
+
+void CppSharp::Parser::AST::SubstNonTypeTemplateParmExpr::ParameterType::set(CppSharp::Parser::AST::QualifiedType^ value)
+{
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is passed by value.");
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmExpr*)NativePtr)->parameterType = *(struct ::CppSharp::CppParser::AST::QualifiedType*)value->NativePtr;
 }
 
 CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::SubstNonTypeTemplateParmPackExpr(class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr* native)
@@ -9970,7 +10865,7 @@ CppSharp::Parser::AST::Declaration^ CppSharp::Parser::AST::SubstNonTypeTemplateP
 
 void CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::AssociatedDecl::set(CppSharp::Parser::AST::Declaration^ value)
 {
-    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr*)NativePtr)->associatedDecl = (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr*)NativePtr)->associatedDecl = value != nullptr ? (class ::CppSharp::CppParser::AST::Declaration*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::Index::get()
@@ -9981,6 +10876,16 @@ unsigned int CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::Index::get
 void CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::Index::set(unsigned int value)
 {
     ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr*)NativePtr)->index = value;
+}
+
+bool CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::Final::get()
+{
+    return ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr*)NativePtr)->final;
+}
+
+void CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::Final::set(bool value)
+{
+    ((class ::CppSharp::CppParser::AST::SubstNonTypeTemplateParmPackExpr*)NativePtr)->final = value;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::SubstNonTypeTemplateParmPackExpr::ParameterPackLocation::get()
@@ -10118,7 +11023,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::MaterializeTemporaryExpr::Su
 
 void CppSharp::Parser::AST::MaterializeTemporaryExpr::SubExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr*)NativePtr)->subExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::MaterializeTemporaryExpr*)NativePtr)->subExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 unsigned int CppSharp::Parser::AST::MaterializeTemporaryExpr::ManglingNumber::get()
@@ -10189,7 +11094,7 @@ CppSharp::Parser::AST::UnresolvedLookupExpr^ CppSharp::Parser::AST::CXXFoldExpr:
 
 void CppSharp::Parser::AST::CXXFoldExpr::Callee::set(CppSharp::Parser::AST::UnresolvedLookupExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->callee = (class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->callee = value != nullptr ? (class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::LHS::get()
@@ -10199,7 +11104,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::LHS::get()
 
 void CppSharp::Parser::AST::CXXFoldExpr::LHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->lHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->lHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::RHS::get()
@@ -10209,7 +11114,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::RHS::get()
 
 void CppSharp::Parser::AST::CXXFoldExpr::RHS::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->rHS = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->rHS = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 bool CppSharp::Parser::AST::CXXFoldExpr::IsRightFold::get()
@@ -10239,7 +11144,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::Pattern::get()
 
 void CppSharp::Parser::AST::CXXFoldExpr::Pattern::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->pattern = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->pattern = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::Init::get()
@@ -10249,7 +11154,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXFoldExpr::Init::get()
 
 void CppSharp::Parser::AST::CXXFoldExpr::Init::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->init = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXFoldExpr*)NativePtr)->init = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CXXFoldExpr::LParenLoc::get()
@@ -10370,7 +11275,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXParenListInitExpr::ArrayF
 
 void CppSharp::Parser::AST::CXXParenListInitExpr::ArrayFiller::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CXXParenListInitExpr*)NativePtr)->arrayFiller = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CXXParenListInitExpr*)NativePtr)->arrayFiller = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::CoroutineSuspendExpr::CoroutineSuspendExpr(class ::CppSharp::CppParser::AST::CoroutineSuspendExpr* native)
@@ -10437,7 +11342,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::Common
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::CommonExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->commonExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->commonExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::OpaqueValueExpr^ CppSharp::Parser::AST::CoroutineSuspendExpr::OpaqueValue::get()
@@ -10447,7 +11352,7 @@ CppSharp::Parser::AST::OpaqueValueExpr^ CppSharp::Parser::AST::CoroutineSuspendE
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::OpaqueValue::set(CppSharp::Parser::AST::OpaqueValueExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->opaqueValue = (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->opaqueValue = value != nullptr ? (class ::CppSharp::CppParser::AST::OpaqueValueExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::ReadyExpr::get()
@@ -10457,7 +11362,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::ReadyE
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::ReadyExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->readyExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->readyExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendExpr::get()
@@ -10467,7 +11372,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::Suspen
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->suspendExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->suspendExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::ResumeExpr::get()
@@ -10477,7 +11382,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::Resume
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::ResumeExpr::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->resumeExpr = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->resumeExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::Operand::get()
@@ -10487,7 +11392,17 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CoroutineSuspendExpr::Operan
 
 void CppSharp::Parser::AST::CoroutineSuspendExpr::Operand::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->operand = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->operand = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType CppSharp::Parser::AST::CoroutineSuspendExpr::suspendReturnType::get()
+{
+    return (CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType)((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->suspendReturnType;
+}
+
+void CppSharp::Parser::AST::CoroutineSuspendExpr::suspendReturnType::set(CppSharp::Parser::AST::CoroutineSuspendExpr::SuspendReturnType value)
+{
+    ((class ::CppSharp::CppParser::AST::CoroutineSuspendExpr*)NativePtr)->suspendReturnType = (enum ::CppSharp::CppParser::AST::CoroutineSuspendExpr::SuspendReturnType)value;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CoroutineSuspendExpr::KeywordLoc::get()
@@ -10601,7 +11516,7 @@ CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::DependentCoawaitExpr::Operan
 
 void CppSharp::Parser::AST::DependentCoawaitExpr::Operand::set(CppSharp::Parser::AST::Expr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DependentCoawaitExpr*)NativePtr)->operand = (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DependentCoawaitExpr*)NativePtr)->operand = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::UnresolvedLookupExpr^ CppSharp::Parser::AST::DependentCoawaitExpr::OperatorCoawaitLookup::get()
@@ -10611,7 +11526,7 @@ CppSharp::Parser::AST::UnresolvedLookupExpr^ CppSharp::Parser::AST::DependentCoa
 
 void CppSharp::Parser::AST::DependentCoawaitExpr::OperatorCoawaitLookup::set(CppSharp::Parser::AST::UnresolvedLookupExpr^ value)
 {
-    ((class ::CppSharp::CppParser::AST::DependentCoawaitExpr*)NativePtr)->operatorCoawaitLookup = (class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::DependentCoawaitExpr*)NativePtr)->operatorCoawaitLookup = value != nullptr ? (class ::CppSharp::CppParser::AST::UnresolvedLookupExpr*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::SourceLocation CppSharp::Parser::AST::DependentCoawaitExpr::KeywordLoc::get()
@@ -10706,5 +11621,129 @@ CppSharp::Parser::AST::BuiltinBitCastExpr::BuiltinBitCastExpr(CppSharp::Parser::
         throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
     auto &__arg0 = *(class ::CppSharp::CppParser::AST::BuiltinBitCastExpr*)_0->NativePtr;
     NativePtr = new class ::CppSharp::CppParser::AST::BuiltinBitCastExpr(__arg0);
+}
+
+CppSharp::Parser::AST::CXXReflectExpr::CXXReflectExpr(class ::CppSharp::CppParser::AST::CXXReflectExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::CXXReflectExpr^ CppSharp::Parser::AST::CXXReflectExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::CXXReflectExpr((class ::CppSharp::CppParser::AST::CXXReflectExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::CXXReflectExpr::CXXReflectExpr(class ::CppSharp::CppParser::AST::CXXReflectExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::CXXReflectExpr^ CppSharp::Parser::AST::CXXReflectExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::CXXReflectExpr((class ::CppSharp::CppParser::AST::CXXReflectExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::CXXReflectExpr::~CXXReflectExpr()
+{
+}
+
+CppSharp::Parser::AST::CXXReflectExpr::CXXReflectExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::CXXReflectExpr();
+}
+
+CppSharp::Parser::AST::CXXReflectExpr::CXXReflectExpr(CppSharp::Parser::AST::CXXReflectExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::CXXReflectExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::CXXReflectExpr(__arg0);
+}
+
+CppSharp::Parser::SourceLocation CppSharp::Parser::AST::CXXReflectExpr::OperatorLoc::get()
+{
+    return ::CppSharp::Parser::SourceLocation((struct ::CppSharp::CppParser::SourceLocation*)&((class ::CppSharp::CppParser::AST::CXXReflectExpr*)NativePtr)->operatorLoc);
+}
+
+void CppSharp::Parser::AST::CXXReflectExpr::OperatorLoc::set(CppSharp::Parser::SourceLocation value)
+{
+    auto _marshal0 = ::CppSharp::CppParser::SourceLocation();
+    _marshal0.ID = value.ID;
+    ((class ::CppSharp::CppParser::AST::CXXReflectExpr*)NativePtr)->operatorLoc = _marshal0;
+}
+
+CppSharp::Parser::AST::ReflectionKind CppSharp::Parser::AST::CXXReflectExpr::Kind::get()
+{
+    return (CppSharp::Parser::AST::ReflectionKind)((class ::CppSharp::CppParser::AST::CXXReflectExpr*)NativePtr)->kind;
+}
+
+void CppSharp::Parser::AST::CXXReflectExpr::Kind::set(CppSharp::Parser::AST::ReflectionKind value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXReflectExpr*)NativePtr)->kind = (enum ::CppSharp::CppParser::AST::ReflectionKind)value;
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr::CXXExpansionSelectExpr(class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr* native)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native)
+{
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr^ CppSharp::Parser::AST::CXXExpansionSelectExpr::__CreateInstance(::System::IntPtr native)
+{
+    return gcnew ::CppSharp::Parser::AST::CXXExpansionSelectExpr((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*) native.ToPointer());
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr::CXXExpansionSelectExpr(class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr* native, bool ownNativeInstance)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)native, ownNativeInstance)
+{
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr^ CppSharp::Parser::AST::CXXExpansionSelectExpr::__CreateInstance(::System::IntPtr native, bool __ownsNativeInstance)
+{
+    return gcnew ::CppSharp::Parser::AST::CXXExpansionSelectExpr((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*) native.ToPointer(), __ownsNativeInstance);
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr::~CXXExpansionSelectExpr()
+{
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr::CXXExpansionSelectExpr()
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    NativePtr = new class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr();
+}
+
+CppSharp::Parser::AST::CXXExpansionSelectExpr::CXXExpansionSelectExpr(CppSharp::Parser::AST::CXXExpansionSelectExpr^ _0)
+    : CppSharp::Parser::AST::Expr((::CppSharp::CppParser::AST::Expr*)nullptr)
+{
+    __ownsNativeInstance = true;
+    if (ReferenceEquals(_0, nullptr))
+        throw gcnew ::System::ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+    auto &__arg0 = *(class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)_0->NativePtr;
+    NativePtr = new class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr(__arg0);
+}
+
+CppSharp::Parser::AST::InitListExpr^ CppSharp::Parser::AST::CXXExpansionSelectExpr::RangeExpr::get()
+{
+    return (((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->rangeExpr == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::InitListExpr((class ::CppSharp::CppParser::AST::InitListExpr*)((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->rangeExpr);
+}
+
+void CppSharp::Parser::AST::CXXExpansionSelectExpr::RangeExpr::set(CppSharp::Parser::AST::InitListExpr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->rangeExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::InitListExpr*)value->NativePtr : nullptr;
+}
+
+CppSharp::Parser::AST::Expr^ CppSharp::Parser::AST::CXXExpansionSelectExpr::IndexExpr::get()
+{
+    return (((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->indexExpr == nullptr) ? nullptr : gcnew ::CppSharp::Parser::AST::Expr((class ::CppSharp::CppParser::AST::Expr*)((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->indexExpr);
+}
+
+void CppSharp::Parser::AST::CXXExpansionSelectExpr::IndexExpr::set(CppSharp::Parser::AST::Expr^ value)
+{
+    ((class ::CppSharp::CppParser::AST::CXXExpansionSelectExpr*)NativePtr)->indexExpr = value != nullptr ? (class ::CppSharp::CppParser::AST::Expr*)value->NativePtr : nullptr;
 }
 

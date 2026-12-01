@@ -187,10 +187,6 @@ namespace CppSharp.Generators.CLI
         public void GenerateNamespace(Namespace @namespace)
         {
             var isTopLevel = @namespace is TranslationUnit;
-            var generateNamespace = !isTopLevel ||
-                !string.IsNullOrEmpty(@namespace.TranslationUnit.Module.OutputNamespace);
-
-
             var names = new List<string>
             {
                 isTopLevel
@@ -208,6 +204,10 @@ namespace CppSharp.Generators.CLI
                 names.Add(@namespace.Name);
             }
 
+            // A translation unit without an output namespace has no name of its own, but the
+            // namespaces merged into it still need to be generated.
+            names.RemoveAll(string.IsNullOrEmpty);
+            var generateNamespace = names.Count > 0;
             var namespaceName = string.Join("::", names);
 
             using (generateNamespace

@@ -10,93 +10,6 @@ using System.Collections.Generic;
 
 namespace CppSharp.AST
 {
-    public enum CastKind
-    {
-        Dependent = 0,
-        BitCast = 1,
-        LValueBitCast = 2,
-        LValueToRValueBitCast = 3,
-        LValueToRValue = 4,
-        NoOp = 5,
-        BaseToDerived = 6,
-        DerivedToBase = 7,
-        UncheckedDerivedToBase = 8,
-        Dynamic = 9,
-        ToUnion = 10,
-        ArrayToPointerDecay = 11,
-        FunctionToPointerDecay = 12,
-        NullToPointer = 13,
-        NullToMemberPointer = 14,
-        BaseToDerivedMemberPointer = 15,
-        DerivedToBaseMemberPointer = 16,
-        MemberPointerToBoolean = 17,
-        ReinterpretMemberPointer = 18,
-        UserDefinedConversion = 19,
-        ConstructorConversion = 20,
-        IntegralToPointer = 21,
-        PointerToIntegral = 22,
-        PointerToBoolean = 23,
-        ToVoid = 24,
-        MatrixCast = 25,
-        VectorSplat = 26,
-        IntegralCast = 27,
-        IntegralToBoolean = 28,
-        IntegralToFloating = 29,
-        FloatingToFixedPoint = 30,
-        FixedPointToFloating = 31,
-        FixedPointCast = 32,
-        FixedPointToIntegral = 33,
-        IntegralToFixedPoint = 34,
-        FixedPointToBoolean = 35,
-        FloatingToIntegral = 36,
-        FloatingToBoolean = 37,
-        BooleanToSignedIntegral = 38,
-        FloatingCast = 39,
-        CPointerToObjCPointerCast = 40,
-        BlockPointerToObjCPointerCast = 41,
-        AnyPointerToBlockPointerCast = 42,
-        ObjCObjectLValueCast = 43,
-        FloatingRealToComplex = 44,
-        FloatingComplexToReal = 45,
-        FloatingComplexToBoolean = 46,
-        FloatingComplexCast = 47,
-        FloatingComplexToIntegralComplex = 48,
-        IntegralRealToComplex = 49,
-        IntegralComplexToReal = 50,
-        IntegralComplexToBoolean = 51,
-        IntegralComplexCast = 52,
-        IntegralComplexToFloatingComplex = 53,
-        ARCProduceObject = 54,
-        ARCConsumeObject = 55,
-        ARCReclaimReturnedObject = 56,
-        ARCExtendBlockObject = 57,
-        AtomicToNonAtomic = 58,
-        NonAtomicToAtomic = 59,
-        CopyAndAutoreleaseBlockObject = 60,
-        BuiltinFnToFnPtr = 61,
-        ZeroToOCLOpaqueType = 62,
-        AddressSpaceConversion = 63,
-        IntToOCLSampler = 64
-    }
-
-    public enum UnaryOperatorKind
-    {
-        PostInc = 0,
-        PostDec = 1,
-        PreInc = 2,
-        PreDec = 3,
-        AddrOf = 4,
-        Deref = 5,
-        Plus = 6,
-        Minus = 7,
-        Not = 8,
-        LNot = 9,
-        Real = 10,
-        Imag = 11,
-        Extension = 12,
-        Coawait = 13
-    }
-
     public enum BinaryOperatorKind
     {
         PtrMemD = 0,
@@ -132,6 +45,401 @@ namespace CppSharp.AST
         XorAssign = 30,
         OrAssign = 31,
         Comma = 32
+    }
+
+    public enum CastKind
+    {
+        /// <summary>
+        /// <para>CK_Dependent - A conversion which cannot yet be analyzed because</para>
+        /// <para>either the expression or target type is dependent.  These are</para>
+        /// <para>created only for explicit casts; dependent ASTs aren't required</para>
+        /// <para>to even approximately type-check.</para>
+        /// <para>(T*) malloc(sizeof(T))</para>
+        /// <para>reinterpret_cast_t&gt;(A&gt;::alloc());</para>
+        /// </summary>
+        Dependent = 0,
+        /// <summary>
+        /// <para>CK_BitCast - A conversion which causes a bit pattern of one type</para>
+        /// <para>to be reinterpreted as a bit pattern of another type.  Generally</para>
+        /// <para>the operands must have equivalent size and unrelated types.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>The pointer conversion char* -&gt; int* is a bitcast.  A conversion</para>
+        /// <para>from any pointer type to a C pointer type is a bitcast unless</para>
+        /// <para>it's actually BaseToDerived or DerivedToBase.  A conversion to a</para>
+        /// <para>block pointer or ObjC pointer type is a bitcast only if the</para>
+        /// <para>operand has the same type kind; otherwise, it's one of the</para>
+        /// <para>specialized casts below.</para>
+        /// <para>Vector coercions are bitcasts.</para>
+        /// </remarks>
+        BitCast = 1,
+        /// <summary>
+        /// <para>CK_LValueBitCast - A conversion which reinterprets the address of</para>
+        /// <para>an l-value as an l-value of a different kind.  Used for</para>
+        /// <para>reinterpret_casts of l-value expressions to reference types.</para>
+        /// <para>bool b; reinterpret_cast&amp;&gt;(b) = 'a';</para>
+        /// </summary>
+        LValueBitCast = 2,
+        /// <summary>
+        /// <para>CK_LValueToRValueBitCast - A conversion that causes us to reinterpret the</para>
+        /// <para>object representation of an lvalue as an rvalue. Created by</para>
+        /// <para>__builtin_bit_cast.</para>
+        /// </summary>
+        LValueToRValueBitCast = 3,
+        /// <summary>
+        /// <para>CK_LValueToRValue - A conversion which causes the extraction of</para>
+        /// <para>an r-value from the operand gl-value.  The result of an r-value</para>
+        /// <para>conversion is always unqualified.</para>
+        /// </summary>
+        LValueToRValue = 4,
+        /// <summary>
+        /// <para>CK_NoOp - A conversion which does not affect the type other than</para>
+        /// <para>(possibly) adding qualifiers or removing noexcept.</para>
+        /// <para>int    -&gt; int</para>
+        /// <para>char** -&gt; const char * const *</para>
+        /// <para>int[1] -&gt; int[]</para>
+        /// <para>void () noexcept -&gt; void ()</para>
+        /// </summary>
+        NoOp = 5,
+        /// <summary>
+        /// <para>CK_BaseToDerived - A conversion from a C++ class pointer/reference</para>
+        /// <para>to a derived class pointer/reference.</para>
+        /// <para>B *b = static_cast*&gt;(a);</para>
+        /// </summary>
+        BaseToDerived = 6,
+        /// <summary>
+        /// <para>CK_DerivedToBase - A conversion from a C++ class pointer</para>
+        /// <para>to a base class pointer.</para>
+        /// <para>A *a = new B();</para>
+        /// </summary>
+        DerivedToBase = 7,
+        /// <summary>
+        /// <para>CK_UncheckedDerivedToBase - A conversion from a C++ class</para>
+        /// <para>pointer/reference to a base class that can assume that the</para>
+        /// <para>derived pointer is not null.</para>
+        /// <para>const A &amp;a= B();</para>
+        /// <para>b-&gt;method_from_a();</para>
+        /// </summary>
+        UncheckedDerivedToBase = 8,
+        /// <summary>CK_Dynamic - A C++ dynamic_cast.</summary>
+        Dynamic = 9,
+        /// <summary>
+        /// <para>CK_ToUnion - The GCC cast-to-union extension.</para>
+        /// <para>int   -&gt; union { int x; float y; }</para>
+        /// <para>float -&gt; union { int x; float y; }</para>
+        /// </summary>
+        ToUnion = 10,
+        /// <summary>
+        /// <para>CK_ArrayToPointerDecay - Array to pointer decay.</para>
+        /// <para>int[10] -&gt; int*</para>
+        /// <para>char[5][6] -&gt; char(*)[6]</para>
+        /// </summary>
+        ArrayToPointerDecay = 11,
+        /// <summary>
+        /// <para>CK_FunctionToPointerDecay - Function to pointer decay.</para>
+        /// <para>void(int) -&gt; void(*)(int)</para>
+        /// </summary>
+        FunctionToPointerDecay = 12,
+        /// <summary>
+        /// <para>CK_NullToPointer - Null pointer constant to pointer, ObjC</para>
+        /// <para>pointer, block pointer, or std::nullptr_t.</para>
+        /// <para>(void*) 0</para>
+        /// <para>void (^block)() = 0;</para>
+        /// </summary>
+        NullToPointer = 13,
+        /// <summary>
+        /// <para>CK_NullToMemberPointer - Null pointer constant to member pointer.</para>
+        /// <para>int A::*mptr = 0;</para>
+        /// <para>int (A::*fptr)(int) = nullptr;</para>
+        /// </summary>
+        NullToMemberPointer = 14,
+        /// <summary>
+        /// <para>CK_BaseToDerivedMemberPointer - Member pointer in base class to</para>
+        /// <para>member pointer in derived class.</para>
+        /// <para>int B::*mptr = &amp;A::member;</para>
+        /// </summary>
+        BaseToDerivedMemberPointer = 15,
+        /// <summary>
+        /// <para>CK_DerivedToBaseMemberPointer - Member pointer in derived class to</para>
+        /// <para>member pointer in base class.</para>
+        /// <para>int A::*mptr = static_castA::*&gt;(&amp;B::member);</para>
+        /// </summary>
+        DerivedToBaseMemberPointer = 16,
+        /// <summary>
+        /// <para>CK_MemberPointerToBoolean - Member pointer to boolean.  A check</para>
+        /// <para>against the null member pointer.</para>
+        /// </summary>
+        MemberPointerToBoolean = 17,
+        /// <summary>
+        /// <para>CK_ReinterpretMemberPointer - Reinterpret a member pointer as a</para>
+        /// <para>different kind of member pointer.  C++ forbids this from</para>
+        /// <para>crossing between function and object types, but otherwise does</para>
+        /// <para>not restrict it.  However, the only operation that is permitted</para>
+        /// <para>on a &quot;punned&quot; member pointer is casting it back to the original</para>
+        /// <para>type, which is required to be a lossless operation (although</para>
+        /// <para>many ABIs do not guarantee this on all possible intermediate types).</para>
+        /// </summary>
+        ReinterpretMemberPointer = 18,
+        /// <summary>
+        /// <para>CK_UserDefinedConversion - Conversion using a user defined type</para>
+        /// <para>conversion function.</para>
+        /// <para>struct A { operator int(); }; int i = int(A());</para>
+        /// </summary>
+        UserDefinedConversion = 19,
+        /// <summary>
+        /// <para>CK_ConstructorConversion - Conversion by constructor.</para>
+        /// <para>struct A { A(int); }; A a = A(10);</para>
+        /// </summary>
+        ConstructorConversion = 20,
+        /// <summary>
+        /// <para>CK_IntegralToPointer - Integral to pointer.  A special kind of</para>
+        /// <para>reinterpreting conversion.  Applies to normal, ObjC, and block</para>
+        /// <para>pointers.</para>
+        /// <para>(char*) 0x1001aab0</para>
+        /// <para>reinterpret_cast*&gt;(0)</para>
+        /// </summary>
+        IntegralToPointer = 21,
+        /// <summary>
+        /// <para>CK_PointerToIntegral - Pointer to integral.  A special kind of</para>
+        /// <para>reinterpreting conversion.  Applies to normal, ObjC, and block</para>
+        /// <para>pointers.</para>
+        /// <para>(intptr_t) &quot;help!&quot;</para>
+        /// </summary>
+        PointerToIntegral = 22,
+        /// <summary>
+        /// <para>CK_PointerToBoolean - Pointer to boolean conversion.  A check</para>
+        /// <para>against null.  Applies to normal, ObjC, and block pointers.</para>
+        /// </summary>
+        PointerToBoolean = 23,
+        /// <summary>
+        /// <para>CK_ToVoid - Cast to void, discarding the computed value.</para>
+        /// <para>(void) malloc(2048)</para>
+        /// </summary>
+        ToVoid = 24,
+        /// <summary>CK_MatrixCast - A cast between matrix types of the same dimensions.</summary>
+        MatrixCast = 25,
+        /// <summary>
+        /// <para>CK_VectorSplat - A conversion from an arithmetic type to a</para>
+        /// <para>vector of that element type.  Fills all elements (&quot;splats&quot;) with</para>
+        /// <para>the source value.</para>
+        /// <para>__attribute__((ext_vector_type(4))) int v = 5;</para>
+        /// </summary>
+        VectorSplat = 26,
+        /// <summary>
+        /// <para>CK_IntegralCast - A cast between integral types (other than to</para>
+        /// <para>boolean).  Variously a bitcast, a truncation, a sign-extension,</para>
+        /// <para>or a zero-extension.</para>
+        /// <para>long l = 5;</para>
+        /// <para>(unsigned) i</para>
+        /// </summary>
+        IntegralCast = 27,
+        /// <summary>
+        /// <para>CK_IntegralToBoolean - Integral to boolean.  A check against zero.</para>
+        /// <para>(bool) i</para>
+        /// </summary>
+        IntegralToBoolean = 28,
+        /// <summary>
+        /// <para>CK_IntegralToFloating - Integral to floating point.</para>
+        /// <para>float f = i;</para>
+        /// </summary>
+        IntegralToFloating = 29,
+        /// <summary>
+        /// <para>CK_FloatingToFixedPoint - Floating to fixed point.</para>
+        /// <para>_Accum a = f;</para>
+        /// </summary>
+        FloatingToFixedPoint = 30,
+        /// <summary>
+        /// <para>CK_FixedPointToFloating - Fixed point to floating.</para>
+        /// <para>(float) 2.5k</para>
+        /// </summary>
+        FixedPointToFloating = 31,
+        /// <summary>
+        /// <para>CK_FixedPointCast - Fixed point to fixed point.</para>
+        /// <para>(_Accum) 0.5r</para>
+        /// </summary>
+        FixedPointCast = 32,
+        /// <summary>
+        /// <para>CK_FixedPointToIntegral - Fixed point to integral.</para>
+        /// <para>(int) 2.0k</para>
+        /// </summary>
+        FixedPointToIntegral = 33,
+        /// <summary>
+        /// <para>CK_IntegralToFixedPoint - Integral to a fixed point.</para>
+        /// <para>(_Accum) 2</para>
+        /// </summary>
+        IntegralToFixedPoint = 34,
+        /// <summary>
+        /// <para>CK_FixedPointToBoolean - Fixed point to boolean.</para>
+        /// <para>(bool) 0.5r</para>
+        /// </summary>
+        FixedPointToBoolean = 35,
+        /// <summary>
+        /// <para>CK_FloatingToIntegral - Floating point to integral.  Rounds</para>
+        /// <para>towards zero, discarding any fractional component.</para>
+        /// <para>(int) f</para>
+        /// </summary>
+        FloatingToIntegral = 36,
+        /// <summary>
+        /// <para>CK_FloatingToBoolean - Floating point to boolean.</para>
+        /// <para>(bool) f</para>
+        /// </summary>
+        FloatingToBoolean = 37,
+        /// <summary>
+        /// <para>CK_FloatingToBoolean - Floating point to boolean.</para>
+        /// <para>(bool) f</para>
+        /// </summary>
+        BooleanToSignedIntegral = 38,
+        /// <summary>
+        /// <para>CK_FloatingCast - Casting between floating types of different size.</para>
+        /// <para>(double) f</para>
+        /// <para>(float) ld</para>
+        /// </summary>
+        FloatingCast = 39,
+        /// <summary>
+        /// <para>CK_CPointerToObjCPointerCast - Casting a C pointer kind to an</para>
+        /// <para>Objective-C pointer.</para>
+        /// </summary>
+        CPointerToObjCPointerCast = 40,
+        /// <summary>
+        /// <para>CK_BlockPointerToObjCPointerCast - Casting a block pointer to an</para>
+        /// <para>ObjC pointer.</para>
+        /// </summary>
+        BlockPointerToObjCPointerCast = 41,
+        /// <summary>
+        /// <para>CK_AnyPointerToBlockPointerCast - Casting any non-block pointer</para>
+        /// <para>to a block pointer.  Block-to-block casts are bitcasts.</para>
+        /// </summary>
+        AnyPointerToBlockPointerCast = 42,
+        /// <summary>
+        /// <para>Converting between two Objective-C object types, which</para>
+        /// <para>can occur when performing reference binding to an Objective-C</para>
+        /// <para>object.</para>
+        /// </summary>
+        ObjCObjectLValueCast = 43,
+        /// <summary>
+        /// <para>A conversion of a floating point real to a floating point</para>
+        /// <para>complex of the original type.  Injects the value as the real</para>
+        /// <para>component with a zero imaginary component.</para>
+        /// <para>float -&gt; _Complex float</para>
+        /// </summary>
+        FloatingRealToComplex = 44,
+        /// <summary>
+        /// <para>Converts a floating point complex to floating point real</para>
+        /// <para>of the source's element type.  Just discards the imaginary</para>
+        /// <para>component.</para>
+        /// <para>_Complex long double -&gt; long double</para>
+        /// </summary>
+        FloatingComplexToReal = 45,
+        /// <summary>
+        /// <para>Converts a floating point complex to bool by comparing</para>
+        /// <para>against 0+0i.</para>
+        /// </summary>
+        FloatingComplexToBoolean = 46,
+        /// <summary>
+        /// <para>Converts between different floating point complex types.</para>
+        /// <para>_Complex float -&gt; _Complex double</para>
+        /// </summary>
+        FloatingComplexCast = 47,
+        /// <summary>
+        /// <para>Converts from a floating complex to an integral complex.</para>
+        /// <para>_Complex float -&gt; _Complex int</para>
+        /// </summary>
+        FloatingComplexToIntegralComplex = 48,
+        /// <summary>
+        /// <para>Converts from an integral real to an integral complex</para>
+        /// <para>whose element type matches the source.  Injects the value as</para>
+        /// <para>the real component with a zero imaginary component.</para>
+        /// <para>long -&gt; _Complex long</para>
+        /// </summary>
+        IntegralRealToComplex = 49,
+        /// <summary>
+        /// <para>Converts an integral complex to an integral real of the</para>
+        /// <para>source's element type by discarding the imaginary component.</para>
+        /// <para>_Complex short -&gt; short</para>
+        /// </summary>
+        IntegralComplexToReal = 50,
+        /// <summary>
+        /// <para>Converts an integral complex to bool by comparing against</para>
+        /// <para>0+0i.</para>
+        /// </summary>
+        IntegralComplexToBoolean = 51,
+        /// <summary>
+        /// <para>Converts between different integral complex types.</para>
+        /// <para>_Complex char -&gt; _Complex long long</para>
+        /// <para>_Complex unsigned int -&gt; _Complex signed int</para>
+        /// </summary>
+        IntegralComplexCast = 52,
+        /// <summary>
+        /// <para>Converts from an integral complex to a floating complex.</para>
+        /// <para>_Complex unsigned -&gt; _Complex float</para>
+        /// </summary>
+        IntegralComplexToFloatingComplex = 53,
+        /// <summary>
+        /// <para>[ARC] Produces a retainable object pointer so that it may</para>
+        /// <para>be consumed, e.g. by being passed to a consuming parameter.</para>
+        /// <para>Calls objc_retain.</para>
+        /// </summary>
+        ARCProduceObject = 54,
+        /// <summary>
+        /// <para>[ARC] Consumes a retainable object pointer that has just</para>
+        /// <para>been produced, e.g. as the return value of a retaining call.</para>
+        /// <para>Enters a cleanup to call objc_release at some indefinite time.</para>
+        /// </summary>
+        ARCConsumeObject = 55,
+        /// <summary>
+        /// <para>[ARC] Reclaim a retainable object pointer object that may</para>
+        /// <para>have been produced and autoreleased as part of a function return</para>
+        /// <para>sequence.</para>
+        /// </summary>
+        ARCReclaimReturnedObject = 56,
+        /// <summary>
+        /// <para>[ARC] Causes a value of block type to be copied to the</para>
+        /// <para>heap, if it is not already there.  A number of other operations</para>
+        /// <para>in ARC cause blocks to be copied; this is for cases where that</para>
+        /// <para>would not otherwise be guaranteed, such as when casting to a</para>
+        /// <para>non-block pointer type.</para>
+        /// </summary>
+        ARCExtendBlockObject = 57,
+        /// <summary>Converts from _Atomic(T) to T.</summary>
+        AtomicToNonAtomic = 58,
+        /// <summary>Converts from T to _Atomic(T).</summary>
+        NonAtomicToAtomic = 59,
+        /// <summary>
+        /// <para>Causes a block literal to by copied to the heap and then</para>
+        /// <para>autoreleased.</para>
+        /// </summary>
+        /// <remarks>
+        /// <para>This particular cast kind is used for the conversion from a C++11</para>
+        /// <para>lambda expression to a block pointer.</para>
+        /// </remarks>
+        CopyAndAutoreleaseBlockObject = 60,
+        BuiltinFnToFnPtr = 61,
+        ZeroToOCLOpaqueType = 62,
+        AddressSpaceConversion = 63,
+        IntToOCLSampler = 64,
+        HLSLVectorTruncation = 65,
+        HLSLMatrixTruncation = 66,
+        HLSLArrayRValue = 67,
+        HLSLElementwiseCast = 68,
+        HLSLAggregateSplatCast = 69
+    }
+
+    public enum UnaryOperatorKind
+    {
+        PostInc = 0,
+        PostDec = 1,
+        PreInc = 2,
+        PreDec = 3,
+        AddrOf = 4,
+        Deref = 5,
+        Plus = 6,
+        Minus = 7,
+        Not = 8,
+        LNot = 9,
+        Real = 10,
+        Imag = 11,
+        Extension = 12,
+        Coawait = 13
     }
 
     public enum ObjCBridgeCastKind
@@ -207,11 +515,15 @@ namespace CppSharp.AST
     public enum UnaryExprOrTypeTrait
     {
         SizeOf = 0,
-        AlignOf = 1,
-        PreferredAlignOf = 2,
-        VecStep = 3,
-        OpenMPRequiredSimdAlign = 4,
-        Last = 4
+        DataSizeOf = 1,
+        CountOf = 2,
+        PreferredAlignOf = 3,
+        PtrAuthTypeDiscriminator = 4,
+        VecStep = 5,
+        OpenMPRequiredSimdAlign = 6,
+        VectorElements = 7,
+        AlignOf = 8,
+        Last = 8
     }
 
     public enum NonOdrUseReason
@@ -256,15 +568,82 @@ namespace CppSharp.AST
         IEEEsingle = 2,
         IEEEdouble = 3,
         IEEEquad = 4,
-        PPCDoubleDouble = 5,
-        Float8E5M2 = 6,
-        Float8E5M2FNUZ = 7,
-        Float8E4M3FN = 8,
-        Float8E4M3FNUZ = 9,
-        Float8E4M3B11FNUZ = 10,
-        FloatTF32 = 11,
-        X87DoubleExtended = 12,
-        MaxSemantics = 12
+        X87DoubleExtended = 5,
+        PPCDoubleDouble = 6,
+        PPCDoubleDoubleLegacy = 7,
+        Float8E5M2 = 8,
+        Float8E5M2FNUZ = 9,
+        Float8E4M3 = 10,
+        Float8E4M3FN = 11,
+        Float8E4M3FNUZ = 12,
+        Float8E4M3B11FNUZ = 13,
+        Float8E3M4 = 14,
+        FloatTF32 = 15,
+        Float8E8M0FNU = 16,
+        Float6E3M2FN = 17,
+        Float6E2M3FN = 18,
+        Float4E2M1FN = 19,
+        Float8E5M3FNU = 20,
+        MaxSemantics = 20
+    }
+
+    public enum ConstantResultStorageKind
+    {
+        None = 0,
+        Int64 = 1,
+        APValue = 2
+    }
+
+    public enum CharacterLiteralKind
+    {
+        Ascii = 0,
+        Wide = 1,
+        UTF8 = 2,
+        UTF16 = 3,
+        UTF32 = 4
+    }
+
+    public enum PredefinedIdentKind
+    {
+        Func = 0,
+        Function = 1,
+        LFunction = 2,
+        FuncDName = 3,
+        FuncSig = 4,
+        LFuncSig = 5,
+        PrettyFunction = 6,
+        /// <summary>
+        /// <para>The same as PrettyFunction, except that the</para>
+        /// <para>'virtual' keyword is omitted for virtual member functions.</para>
+        /// </summary>
+        PrettyFunctionNoVirtual = 7
+    }
+
+    public enum SourceLocIdentKind
+    {
+        Function = 0,
+        FuncSig = 1,
+        File = 2,
+        FileName = 3,
+        Line = 4,
+        Column = 5,
+        SourceLocStruct = 6
+    }
+
+    public enum CXXNewInitializationStyle
+    {
+        /// <summary>New-expression has no initializer as written.</summary>
+        None = 0,
+        /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
+        Parens = 1,
+        /// <summary>New-expression has a C++11 list-initializer.</summary>
+        Braces = 2
+    }
+
+    public enum ReflectionKind
+    {
+        Null = 0,
+        Type = 1
     }
 
     public abstract partial class Expr : ValueStmt
@@ -275,12 +654,13 @@ namespace CppSharp.AST
             NotObjectType = 1,
             IncompleteVoidType = 2,
             DuplicateVectorComponents = 3,
-            InvalidExpression = 4,
-            InvalidMessageExpression = 5,
-            MemberFunction = 6,
-            SubObjCPropertySetting = 7,
-            ClassTemporary = 8,
-            ArrayTemporary = 9
+            DuplicateMatrixComponents = 4,
+            InvalidExpression = 5,
+            InvalidMessageExpression = 6,
+            MemberFunction = 7,
+            SubObjCPropertySetting = 8,
+            ClassTemporary = 9,
+            ArrayTemporary = 10
         }
 
         public enum isModifiableLvalueResult
@@ -289,19 +669,20 @@ namespace CppSharp.AST
             NotObjectType = 1,
             IncompleteVoidType = 2,
             DuplicateVectorComponents = 3,
-            InvalidExpression = 4,
-            LValueCast = 5,
-            IncompleteType = 6,
-            ConstQualified = 7,
-            ConstQualifiedField = 8,
-            ConstAddrSpace = 9,
-            ArrayType = 10,
-            NoSetterProperty = 11,
-            MemberFunction = 12,
-            SubObjCPropertySetting = 13,
-            InvalidMessageExpression = 14,
-            ClassTemporary = 15,
-            ArrayTemporary = 16
+            DuplicateMatrixComponents = 4,
+            InvalidExpression = 5,
+            LValueCast = 6,
+            IncompleteType = 7,
+            ConstQualified = 8,
+            ConstQualifiedField = 9,
+            ConstAddrSpace = 10,
+            ArrayType = 11,
+            NoSetterProperty = 12,
+            MemberFunction = 13,
+            SubObjCPropertySetting = 14,
+            InvalidMessageExpression = 15,
+            ClassTemporary = 16,
+            ArrayTemporary = 17
         }
 
         public enum SideEffectsKind
@@ -336,7 +717,13 @@ namespace CppSharp.AST
             /// <para>evaluation is not part of the evaluation, but all other temporaries</para>
             /// <para>are destroyed.</para>
             /// </summary>
-            ImmediateInvocation = 3
+            ImmediateInvocation = 3,
+            /// <summary>
+            /// <para>The initializer of an object with static storage duration. The object</para>
+            /// <para>is not destroyed, and undefined behavior is folded through like</para>
+            /// <para>isConstantInitializer allows.</para>
+            /// </summary>
+            Initializer = 4
         }
 
         public enum NullPointerConstantKind
@@ -385,12 +772,13 @@ namespace CppSharp.AST
                 Void = 3,
                 AddressableVoid = 4,
                 DuplicateVectorComponents = 5,
-                MemberFunction = 6,
-                SubObjCPropertySetting = 7,
-                ClassTemporary = 8,
-                ArrayTemporary = 9,
-                ObjCMessageRValue = 10,
-                PRValue = 11
+                DuplicateMatrixComponents = 6,
+                MemberFunction = 7,
+                SubObjCPropertySetting = 8,
+                ClassTemporary = 9,
+                ArrayTemporary = 10,
+                ObjCMessageRValue = 11,
+                PRValue = 12
             }
 
             public enum ModifiableType
@@ -455,18 +843,11 @@ namespace CppSharp.AST
 
     public partial class ConstantExpr : FullExpr
     {
-        public enum ResultStorageKind
-        {
-            None = 0,
-            Int64 = 1,
-            APValue = 2
-        }
-
         public ConstantExpr()
         {
         }
 
-        public ConstantExpr.ResultStorageKind resultStorageKind { get; set; }
+        public ConstantResultStorageKind ResultStorageKind { get; set; }
         public bool IsImmediateInvocation { get; set; }
         public bool HasAPValueResult { get; set; }
 
@@ -508,6 +889,7 @@ namespace CppSharp.AST
         public NonOdrUseReason IsNonOdrUse { get; set; }
         public bool RefersToEnclosingVariableOrCapture { get; set; }
         public bool IsImmediateEscalating { get; set; }
+        public bool IsCapturedByCopyInLambdaWithExplicitObjectParameter { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitDeclRefExpr(this);
@@ -534,7 +916,6 @@ namespace CppSharp.AST
 
         public SourceLocation Location { get; set; }
         public uint Scale { get; set; }
-        public ulong Value { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitFixedPointLiteral(this);
@@ -542,21 +923,12 @@ namespace CppSharp.AST
 
     public partial class CharacterLiteral : Expr
     {
-        public enum CharacterKind
-        {
-            Ascii = 0,
-            Wide = 1,
-            UTF8 = 2,
-            UTF16 = 3,
-            UTF32 = 4
-        }
-
         public CharacterLiteral()
         {
         }
 
         public SourceLocation Location { get; set; }
-        public CharacterLiteral.CharacterKind Kind { get; set; }
+        public CharacterLiteralKind Kind { get; set; }
         public uint Value { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
@@ -592,16 +964,6 @@ namespace CppSharp.AST
 
     public partial class StringLiteral : Expr
     {
-        public enum StringKind
-        {
-            Ordinary = 0,
-            Wide = 1,
-            UTF8 = 2,
-            UTF16 = 3,
-            UTF32 = 4,
-            Unevaluated = 5
-        }
-
         public StringLiteral()
         {
         }
@@ -611,7 +973,6 @@ namespace CppSharp.AST
         public uint ByteLength { get; set; }
         public uint Length { get; set; }
         public uint CharByteWidth { get; set; }
-        public StringLiteral.StringKind Kind { get; set; }
         public bool IsOrdinary { get; set; }
         public bool IsWide { get; set; }
         public bool IsUTF8 { get; set; }
@@ -629,33 +990,29 @@ namespace CppSharp.AST
 
     public partial class PredefinedExpr : Expr
     {
-        public enum IdentKind
-        {
-            Func = 0,
-            Function = 1,
-            LFunction = 2,
-            FuncDName = 3,
-            FuncSig = 4,
-            LFuncSig = 5,
-            PrettyFunction = 6,
-            /// <summary>
-            /// <para>The same as PrettyFunction, except that the</para>
-            /// <para>'virtual' keyword is omitted for virtual member functions.</para>
-            /// </summary>
-            PrettyFunctionNoVirtual = 7
-        }
-
         public PredefinedExpr()
         {
         }
 
-        public PredefinedExpr.IdentKind identKind { get; set; }
+        public PredefinedIdentKind IdentKind { get; set; }
         public bool IsTransparent { get; set; }
         public SourceLocation Location { get; set; }
         public string IdentKindName { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitPredefinedExpr(this);
+    }
+
+    public partial class OpenACCAsteriskSizeExpr : Expr
+    {
+        public OpenACCAsteriskSizeExpr()
+        {
+        }
+
+        public SourceLocation Location { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitOpenACCAsteriskSizeExpr(this);
     }
 
     public partial class SYCLUniqueStableNameExpr : Expr
@@ -681,6 +1038,7 @@ namespace CppSharp.AST
         public Expr SubExpr { get; set; }
         public SourceLocation LParen { get; set; }
         public SourceLocation RParen { get; set; }
+        public bool IsProducedByFoldExpansion { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitParenExpr(this);
@@ -756,6 +1114,21 @@ namespace CppSharp.AST
             visitor.VisitArraySubscriptExpr(this);
     }
 
+    public partial class MatrixSingleSubscriptExpr : Expr
+    {
+        public MatrixSingleSubscriptExpr()
+        {
+        }
+
+        public Expr Base { get; set; }
+        public Expr RowIdx { get; set; }
+        public SourceLocation ExprLoc { get; set; }
+        public SourceLocation RBracketLoc { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitMatrixSingleSubscriptExpr(this);
+    }
+
     public partial class MatrixSubscriptExpr : Expr
     {
         public MatrixSubscriptExpr()
@@ -790,6 +1163,8 @@ namespace CppSharp.AST
         public CallExpr.ADLCallKind aDLCallKind { get; set; }
         public bool UsesADL { get; set; }
         public bool HasStoredFPFeatures { get; set; }
+        public bool UsesMemberSyntax { get; set; }
+        public bool CoroElideSafe { get; set; }
         public uint NumArgs { get; set; }
         public uint BuiltinCallee { get; set; }
         public SourceLocation RParenLoc { get; set; }
@@ -834,6 +1209,7 @@ namespace CppSharp.AST
         public Expr Initializer { get; set; }
         public bool FileScope { get; set; }
         public SourceLocation LParenLoc { get; set; }
+        public bool HasStaticStorage { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitCompoundLiteralExpr(this);
@@ -852,6 +1228,7 @@ namespace CppSharp.AST
         public bool PathEmpty { get; set; }
         public uint PathSize { get; set; }
         public bool HasStoredFPFeatures { get; set; }
+        public bool ChangesVolatileQualification { get; set; }
     }
 
     public partial class ImplicitCastExpr : CastExpr
@@ -919,6 +1296,7 @@ namespace CppSharp.AST
         public bool IsCompoundAssignmentOp { get; set; }
         public bool IsShiftAssignOp { get; set; }
         public bool HasStoredFPFeatures { get; set; }
+        public bool HasExcludedOverflowPattern { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitBinaryOperator(this);
@@ -1030,6 +1408,7 @@ namespace CppSharp.AST
         {
         }
 
+        public bool HasStoredFPFeatures { get; set; }
         public Expr SrcExpr { get; set; }
         public SourceLocation BuiltinLoc { get; set; }
         public SourceLocation RParenLoc { get; set; }
@@ -1071,12 +1450,21 @@ namespace CppSharp.AST
 
     public partial class VAArgExpr : Expr
     {
+        public enum VarArgKind
+        {
+            Std = 0,
+            MS = 1,
+            ZOS = 2
+        }
+
         public VAArgExpr()
         {
         }
 
         public Expr SubExpr { get; set; }
+        public VAArgExpr.VarArgKind VarargABI { get; set; }
         public bool IsMicrosoftABI { get; set; }
+        public bool IsZOSABI { get; set; }
         public SourceLocation BuiltinLoc { get; set; }
         public SourceLocation RParenLoc { get; set; }
 
@@ -1086,28 +1474,32 @@ namespace CppSharp.AST
 
     public partial class SourceLocExpr : Expr
     {
-        public enum IdentKind
-        {
-            Function = 0,
-            FuncSig = 1,
-            File = 2,
-            FileName = 3,
-            Line = 4,
-            Column = 5,
-            SourceLocStruct = 6
-        }
-
         public SourceLocExpr()
         {
         }
 
         public string BuiltinStr { get; set; }
-        public SourceLocExpr.IdentKind identKind { get; set; }
+        public SourceLocIdentKind IdentKind { get; set; }
         public bool IsIntType { get; set; }
         public SourceLocation Location { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitSourceLocExpr(this);
+    }
+
+    public partial class EmbedExpr : Expr
+    {
+        public EmbedExpr()
+        {
+        }
+
+        public SourceLocation Location { get; set; }
+        public string FileName { get; set; }
+        public uint StartingElementPos { get; set; }
+        public ulong DataElementCount { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitEmbedExpr(this);
     }
 
     public partial class InitListExpr : Expr
@@ -1117,6 +1509,9 @@ namespace CppSharp.AST
         }
 
         public uint NumInits { get; set; }
+        public uint NumInitsWithEmbedExpanded { get; set; }
+        public bool HasZeroInits { get; set; }
+        public bool HasOneInit { get; set; }
         public Expr ArrayFiller { get; set; }
         public bool HasArrayFiller { get; set; }
         public bool HasDesignatedInit { get; set; }
@@ -1301,6 +1696,21 @@ namespace CppSharp.AST
             visitor.VisitExtVectorElementExpr(this);
     }
 
+    public partial class MatrixElementExpr : Expr
+    {
+        public MatrixElementExpr()
+        {
+        }
+
+        public Expr Base { get; set; }
+        public SourceLocation AccessorLoc { get; set; }
+        public uint NumElements { get; set; }
+        public bool ContainsDuplicateElements { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitMatrixElementExpr(this);
+    }
+
     public partial class BlockExpr : Expr
     {
         public BlockExpr()
@@ -1345,69 +1755,107 @@ namespace CppSharp.AST
     {
         public enum AtomicOp
         {
-            C11AtomicInit = 0,
-            C11AtomicLoad = 1,
-            C11AtomicStore = 2,
-            C11AtomicExchange = 3,
-            C11AtomicCompareExchangeStrong = 4,
-            C11AtomicCompareExchangeWeak = 5,
-            C11AtomicFetchAdd = 6,
-            C11AtomicFetchSub = 7,
-            C11AtomicFetchAnd = 8,
-            C11AtomicFetchOr = 9,
-            C11AtomicFetchXor = 10,
-            C11AtomicFetchNand = 11,
-            C11AtomicFetchMax = 12,
-            C11AtomicFetchMin = 13,
-            AtomicLoad = 14,
-            AtomicLoadN = 15,
-            AtomicStore = 16,
-            AtomicStoreN = 17,
-            AtomicExchange = 18,
-            AtomicExchangeN = 19,
-            AtomicCompareExchange = 20,
-            AtomicCompareExchangeN = 21,
-            AtomicFetchAdd = 22,
-            AtomicFetchSub = 23,
-            AtomicFetchAnd = 24,
-            AtomicFetchOr = 25,
-            AtomicFetchXor = 26,
-            AtomicFetchNand = 27,
-            AtomicAddFetch = 28,
+            AtomicAddFetch = 0,
+            AtomicAndFetch = 1,
+            AtomicClear = 2,
+            AtomicCompareExchange = 3,
+            AtomicCompareExchangeN = 4,
+            AtomicExchange = 5,
+            AtomicExchangeN = 6,
+            AtomicFetchAdd = 7,
+            AtomicFetchAnd = 8,
+            AtomicFetchFmaximum = 9,
+            AtomicFetchFmaximumNum = 10,
+            AtomicFetchFminimum = 11,
+            AtomicFetchFminimumNum = 12,
+            AtomicFetchMax = 13,
+            AtomicFetchMin = 14,
+            AtomicFetchNand = 15,
+            AtomicFetchOr = 16,
+            AtomicFetchSub = 17,
+            AtomicFetchUdec = 18,
+            AtomicFetchUinc = 19,
+            AtomicFetchXor = 20,
+            AtomicLoad = 21,
+            AtomicLoadN = 22,
+            AtomicMaxFetch = 23,
+            AtomicMinFetch = 24,
+            AtomicNandFetch = 25,
+            AtomicOrFetch = 26,
+            AtomicStore = 27,
+            AtomicStoreN = 28,
             AtomicSubFetch = 29,
-            AtomicAndFetch = 30,
-            AtomicOrFetch = 31,
-            AtomicXorFetch = 32,
-            AtomicMaxFetch = 33,
-            AtomicMinFetch = 34,
-            AtomicNandFetch = 35,
-            OpenclAtomicInit = 36,
-            OpenclAtomicLoad = 37,
-            OpenclAtomicStore = 38,
-            OpenclAtomicExchange = 39,
-            OpenclAtomicCompareExchangeStrong = 40,
-            OpenclAtomicCompareExchangeWeak = 41,
-            OpenclAtomicFetchAdd = 42,
-            OpenclAtomicFetchSub = 43,
-            OpenclAtomicFetchAnd = 44,
-            OpenclAtomicFetchOr = 45,
-            OpenclAtomicFetchXor = 46,
-            OpenclAtomicFetchMin = 47,
-            OpenclAtomicFetchMax = 48,
-            AtomicFetchMin = 49,
-            AtomicFetchMax = 50,
-            HipAtomicLoad = 51,
-            HipAtomicStore = 52,
-            HipAtomicCompareExchangeWeak = 53,
-            HipAtomicCompareExchangeStrong = 54,
-            HipAtomicExchange = 55,
-            HipAtomicFetchAdd = 56,
-            HipAtomicFetchSub = 57,
-            HipAtomicFetchAnd = 58,
-            HipAtomicFetchOr = 59,
-            HipAtomicFetchXor = 60,
-            HipAtomicFetchMin = 61,
-            HipAtomicFetchMax = 62,
+            AtomicTestAndSet = 30,
+            AtomicXorFetch = 31,
+            C11AtomicCompareExchangeStrong = 32,
+            C11AtomicCompareExchangeWeak = 33,
+            C11AtomicExchange = 34,
+            C11AtomicFetchAdd = 35,
+            C11AtomicFetchAnd = 36,
+            C11AtomicFetchMax = 37,
+            C11AtomicFetchMin = 38,
+            C11AtomicFetchNand = 39,
+            C11AtomicFetchOr = 40,
+            C11AtomicFetchSub = 41,
+            C11AtomicFetchXor = 42,
+            C11AtomicInit = 43,
+            C11AtomicLoad = 44,
+            C11AtomicStore = 45,
+            HipAtomicCompareExchangeStrong = 46,
+            HipAtomicCompareExchangeWeak = 47,
+            HipAtomicExchange = 48,
+            HipAtomicFetchAdd = 49,
+            HipAtomicFetchAnd = 50,
+            HipAtomicFetchMax = 51,
+            HipAtomicFetchMin = 52,
+            HipAtomicFetchOr = 53,
+            HipAtomicFetchSub = 54,
+            HipAtomicFetchXor = 55,
+            HipAtomicLoad = 56,
+            HipAtomicStore = 57,
+            OpenclAtomicCompareExchangeStrong = 58,
+            OpenclAtomicCompareExchangeWeak = 59,
+            OpenclAtomicExchange = 60,
+            OpenclAtomicFetchAdd = 61,
+            OpenclAtomicFetchAnd = 62,
+            OpenclAtomicFetchMax = 63,
+            OpenclAtomicFetchMin = 64,
+            OpenclAtomicFetchOr = 65,
+            OpenclAtomicFetchSub = 66,
+            OpenclAtomicFetchXor = 67,
+            OpenclAtomicInit = 68,
+            OpenclAtomicLoad = 69,
+            OpenclAtomicStore = 70,
+            ScopedAtomicAddFetch = 71,
+            ScopedAtomicAndFetch = 72,
+            ScopedAtomicCompareExchange = 73,
+            ScopedAtomicCompareExchangeN = 74,
+            ScopedAtomicExchange = 75,
+            ScopedAtomicExchangeN = 76,
+            ScopedAtomicFetchAdd = 77,
+            ScopedAtomicFetchAnd = 78,
+            ScopedAtomicFetchFmaximum = 79,
+            ScopedAtomicFetchFmaximumNum = 80,
+            ScopedAtomicFetchFminimum = 81,
+            ScopedAtomicFetchFminimumNum = 82,
+            ScopedAtomicFetchMax = 83,
+            ScopedAtomicFetchMin = 84,
+            ScopedAtomicFetchNand = 85,
+            ScopedAtomicFetchOr = 86,
+            ScopedAtomicFetchSub = 87,
+            ScopedAtomicFetchXor = 88,
+            ScopedAtomicLoad = 89,
+            ScopedAtomicLoadN = 90,
+            ScopedAtomicMaxFetch = 91,
+            ScopedAtomicMinFetch = 92,
+            ScopedAtomicNandFetch = 93,
+            ScopedAtomicOrFetch = 94,
+            ScopedAtomicStore = 95,
+            ScopedAtomicStoreN = 96,
+            ScopedAtomicSubFetch = 97,
+            ScopedAtomicFetchUdec = 98,
+            ScopedAtomicFetchUinc = 99,
+            ScopedAtomicXorFetch = 100,
         }
 
         public AtomicExpr()
@@ -1423,10 +1871,14 @@ namespace CppSharp.AST
         public Expr Weak { get; set; }
         public QualifiedType ValueType { get; set; }
         public AtomicExpr.AtomicOp Op { get; set; }
+        public string OpAsString { get; set; }
         public uint NumSubExprs { get; set; }
         public bool IsVolatile { get; set; }
         public bool IsCmpXChg { get; set; }
+        public bool HasVal1Operand { get; set; }
         public bool IsOpenCL { get; set; }
+        public bool IsHIP { get; set; }
+        public bool ThreadPrivateMemoryAtomicsAreUndefined { get; set; }
         public SourceLocation BuiltinLoc { get; set; }
         public SourceLocation RParenLoc { get; set; }
 
@@ -1434,15 +1886,41 @@ namespace CppSharp.AST
             visitor.VisitAtomicExpr(this);
     }
 
-    public partial class TypoExpr : Expr
+    public partial class ArraySectionExpr : Expr
     {
-        public TypoExpr()
+        public enum ArraySectionType
+        {
+            OMPArraySection = 0,
+            OpenACCArraySection = 1
+        }
+
+        public ArraySectionExpr()
         {
         }
 
+        public QualifiedType ElementType { get; set; }
+        public QualifiedType BaseType { get; set; }
+        public bool IsOMPArraySection { get; set; }
+        public bool IsOpenACCArraySection { get; set; }
+        public SourceLocation ColonLocFirst { get; set; }
+        public SourceLocation ColonLocSecond { get; set; }
+        public SourceLocation RBracketLoc { get; set; }
+        public SourceLocation ExprLoc { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
-            visitor.VisitTypoExpr(this);
+            visitor.VisitArraySectionExpr(this);
+    }
+
+    public partial class HLSLOutArgExpr : Expr
+    {
+        public HLSLOutArgExpr()
+        {
+        }
+
+        public bool IsInOut { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitHLSLOutArgExpr(this);
     }
 
     public partial class RecoveryExpr : Expr
@@ -1465,6 +1943,7 @@ namespace CppSharp.AST
         public OverloadedOperatorKind Operator { get; set; }
         public bool IsAssignmentOp { get; set; }
         public bool IsComparisonOp { get; set; }
+        public bool IsReversed { get; set; }
         public bool IsInfixBinaryOp { get; set; }
         public SourceLocation OperatorLoc { get; set; }
         public SourceLocation ExprLoc { get; set; }
@@ -1666,6 +2145,7 @@ namespace CppSharp.AST
         public bool IsTypeOperand { get; set; }
         public Expr ExprOperand { get; set; }
         public SourceRange SourceRange { get; set; }
+        public bool HasNullCheck { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitCXXTypeidExpr(this);
@@ -1723,6 +2203,7 @@ namespace CppSharp.AST
 
         public SourceLocation Location { get; set; }
         public bool Implicit { get; set; }
+        public bool CapturedByCopyInLambdaWithExplicitObjectParameter { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitCXXThisExpr(this);
@@ -1782,14 +2263,6 @@ namespace CppSharp.AST
 
     public partial class CXXConstructExpr : Expr
     {
-        public enum ConstructionKind
-        {
-            Complete = 0,
-            NonVirtualBase = 1,
-            VirtualBase = 2,
-            Delegating = 3
-        }
-
         public CXXConstructExpr()
         {
         }
@@ -1859,8 +2332,6 @@ namespace CppSharp.AST
         public uint CaptureSize { get; set; }
         public SourceRange IntroducerRange { get; set; }
         public Method CallOperator { get; set; }
-        public FunctionTemplate DependentCallOperator { get; set; }
-        public Expr TrailingRequiresClause { get; set; }
         public bool IsGenericLambda { get; set; }
         public Stmt Body { get; set; }
         public bool IsMutable { get; set; }
@@ -1885,16 +2356,6 @@ namespace CppSharp.AST
 
     public partial class CXXNewExpr : Expr
     {
-        public enum InitializationStyle
-        {
-            /// <summary>New-expression has no initializer as written.</summary>
-            NoInit = 0,
-            /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
-            CallInit = 1,
-            /// <summary>New-expression has a C++11 list-initializer.</summary>
-            ListInit = 2
-        }
-
         public CXXNewExpr()
         {
         }
@@ -1905,11 +2366,12 @@ namespace CppSharp.AST
         public Function OperatorDelete { get; set; }
         public bool IsArray { get; set; }
         public uint NumPlacementArgs { get; set; }
+        public uint NumImplicitArgs { get; set; }
         public bool IsParenTypeId { get; set; }
         public SourceRange TypeIdParens { get; set; }
         public bool IsGlobalNew { get; set; }
         public bool HasInitializer { get; set; }
-        public CXXNewExpr.InitializationStyle initializationStyle { get; set; }
+        public CXXNewInitializationStyle InitializationStyle { get; set; }
         public CXXConstructExpr ConstructExpr { get; set; }
         public SourceRange DirectInitRange { get; set; }
         public SourceRange SourceRange { get; set; }
@@ -1959,7 +2421,9 @@ namespace CppSharp.AST
         {
         }
 
-        public bool Value { get; set; }
+        public bool IsStoredAsBoolean { get; set; }
+        public bool IsStoredAsComparisonResult { get; set; }
+        public bool BoolValue { get; set; }
         public uint NumArgs { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
@@ -2024,10 +2488,25 @@ namespace CppSharp.AST
         }
 
         public bool RequiresADL { get; set; }
-        public bool IsOverloaded { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitUnresolvedLookupExpr(this);
+    }
+
+    public partial class DependentTemplateIdExpr : Expr
+    {
+        public DependentTemplateIdExpr()
+        {
+        }
+
+        public SourceLocation NameLoc { get; set; }
+        public bool IsConceptReference { get; set; }
+        public SourceLocation LAngleLoc { get; set; }
+        public SourceLocation RAngleLoc { get; set; }
+        public uint NumTemplateArgs { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitDependentTemplateIdExpr(this);
     }
 
     public partial class DependentScopeDeclRefExpr : Expr
@@ -2163,6 +2642,26 @@ namespace CppSharp.AST
             visitor.VisitSizeOfPackExpr(this);
     }
 
+    public partial class PackIndexingExpr : Expr
+    {
+        public PackIndexingExpr()
+        {
+        }
+
+        public bool IsFullySubstituted { get; set; }
+        public bool ExpandsToEmptyPack { get; set; }
+        public SourceLocation EllipsisLoc { get; set; }
+        public SourceLocation PackLoc { get; set; }
+        public SourceLocation RSquareLoc { get; set; }
+        public Expr PackIdExpression { get; set; }
+        public Declaration PackDecl { get; set; }
+        public Expr IndexExpr { get; set; }
+        public Expr SelectedExpr { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitPackIndexingExpr(this);
+    }
+
     public partial class SubstNonTypeTemplateParmExpr : Expr
     {
         public SubstNonTypeTemplateParmExpr()
@@ -2173,7 +2672,8 @@ namespace CppSharp.AST
         public Expr Replacement { get; set; }
         public Declaration AssociatedDecl { get; set; }
         public uint Index { get; set; }
-        public bool IsReferenceParameter { get; set; }
+        public bool Final { get; set; }
+        public QualifiedType ParameterType { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitSubstNonTypeTemplateParmExpr(this);
@@ -2187,6 +2687,7 @@ namespace CppSharp.AST
 
         public Declaration AssociatedDecl { get; set; }
         public uint Index { get; set; }
+        public bool Final { get; set; }
         public SourceLocation ParameterPackLocation { get; set; }
         public TemplateArgument ArgumentPack { get; set; }
 
@@ -2277,6 +2778,13 @@ namespace CppSharp.AST
             Count = 5
         }
 
+        public enum SuspendReturnType
+        {
+            SuspendVoid = 0,
+            SuspendBool = 1,
+            SuspendHandle = 2
+        }
+
         public CoroutineSuspendExpr()
         {
         }
@@ -2287,6 +2795,7 @@ namespace CppSharp.AST
         public Expr SuspendExpr { get; set; }
         public Expr ResumeExpr { get; set; }
         public Expr Operand { get; set; }
+        public CoroutineSuspendExpr.SuspendReturnType suspendReturnType { get; set; }
         public SourceLocation KeywordLoc { get; set; }
     }
 
@@ -2336,5 +2845,38 @@ namespace CppSharp.AST
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitBuiltinBitCastExpr(this);
+    }
+
+    public partial class CXXReflectExpr : Expr
+    {
+        public CXXReflectExpr()
+        {
+        }
+
+        public SourceLocation OperatorLoc { get; set; }
+        public ReflectionKind Kind { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitCXXReflectExpr(this);
+    }
+
+    public partial class CXXExpansionSelectExpr : Expr
+    {
+        internal enum SubExpr
+        {
+            RANGE = 0,
+            INDEX = 1,
+            COUNT = 2
+        }
+
+        public CXXExpansionSelectExpr()
+        {
+        }
+
+        public InitListExpr RangeExpr { get; set; }
+        public Expr IndexExpr { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitCXXExpansionSelectExpr(this);
     }
 }

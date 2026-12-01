@@ -1122,7 +1122,72 @@ namespace CppSharp.Generators
             throw new NotImplementedException();
         }
 
-        public virtual bool VisitTypoExpr(TypoExpr stmt)
+        public virtual bool VisitArraySectionExpr(ArraySectionExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitCXXExpansionSelectExpr(CXXExpansionSelectExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitCXXExpansionStmtInstantiation(CXXExpansionStmtInstantiation stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitCXXExpansionStmtPattern(CXXExpansionStmtPattern stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitCXXReflectExpr(CXXReflectExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitDeferStmt(DeferStmt stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitDependentTemplateIdExpr(DependentTemplateIdExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitEmbedExpr(EmbedExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitHLSLOutArgExpr(HLSLOutArgExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitLoopControlStmt(LoopControlStmt stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitMatrixElementExpr(MatrixElementExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitMatrixSingleSubscriptExpr(MatrixSingleSubscriptExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitOpenACCAsteriskSizeExpr(OpenACCAsteriskSizeExpr stmt)
+        {
+            throw new NotImplementedException();
+        }
+
+        public virtual bool VisitPackIndexingExpr(PackIndexingExpr stmt)
         {
             throw new NotImplementedException();
         }

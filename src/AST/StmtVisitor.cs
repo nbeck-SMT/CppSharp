@@ -137,9 +137,17 @@ namespace CppSharp.AST
             return true;
         }
 
-        public virtual bool VisitContinueStmt(ContinueStmt stmt)
+        public virtual bool VisitLoopControlStmt(LoopControlStmt stmt)
         {
             if (!VisitStmt(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitContinueStmt(ContinueStmt stmt)
+        {
+            if (!VisitLoopControlStmt(stmt))
                 return false;
 
             return true;
@@ -147,13 +155,21 @@ namespace CppSharp.AST
 
         public virtual bool VisitBreakStmt(BreakStmt stmt)
         {
-            if (!VisitStmt(stmt))
+            if (!VisitLoopControlStmt(stmt))
                 return false;
 
             return true;
         }
 
         public virtual bool VisitReturnStmt(ReturnStmt stmt)
+        {
+            if (!VisitStmt(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitDeferStmt(DeferStmt stmt)
         {
             if (!VisitStmt(stmt))
                 return false;
@@ -273,6 +289,22 @@ namespace CppSharp.AST
             return true;
         }
 
+        public virtual bool VisitCXXExpansionStmtPattern(CXXExpansionStmtPattern stmt)
+        {
+            if (!VisitStmt(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitCXXExpansionStmtInstantiation(CXXExpansionStmtInstantiation stmt)
+        {
+            if (!VisitStmt(stmt))
+                return false;
+
+            return true;
+        }
+
         public virtual bool VisitExpr(Expr stmt)
         {
             if (!VisitValueStmt(stmt))
@@ -369,6 +401,14 @@ namespace CppSharp.AST
             return true;
         }
 
+        public virtual bool VisitOpenACCAsteriskSizeExpr(OpenACCAsteriskSizeExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
         public virtual bool VisitSYCLUniqueStableNameExpr(SYCLUniqueStableNameExpr stmt)
         {
             if (!VisitExpr(stmt))
@@ -410,6 +450,14 @@ namespace CppSharp.AST
         }
 
         public virtual bool VisitArraySubscriptExpr(ArraySubscriptExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitMatrixSingleSubscriptExpr(MatrixSingleSubscriptExpr stmt)
         {
             if (!VisitExpr(stmt))
                 return false;
@@ -585,6 +633,14 @@ namespace CppSharp.AST
             return true;
         }
 
+        public virtual bool VisitEmbedExpr(EmbedExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
         public virtual bool VisitInitListExpr(InitListExpr stmt)
         {
             if (!VisitExpr(stmt))
@@ -665,6 +721,14 @@ namespace CppSharp.AST
             return true;
         }
 
+        public virtual bool VisitMatrixElementExpr(MatrixElementExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
         public virtual bool VisitBlockExpr(BlockExpr stmt)
         {
             if (!VisitExpr(stmt))
@@ -697,7 +761,15 @@ namespace CppSharp.AST
             return true;
         }
 
-        public virtual bool VisitTypoExpr(TypoExpr stmt)
+        public virtual bool VisitArraySectionExpr(ArraySectionExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitHLSLOutArgExpr(HLSLOutArgExpr stmt)
         {
             if (!VisitExpr(stmt))
                 return false;
@@ -1009,6 +1081,14 @@ namespace CppSharp.AST
             return true;
         }
 
+        public virtual bool VisitDependentTemplateIdExpr(DependentTemplateIdExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
         public virtual bool VisitDependentScopeDeclRefExpr(DependentScopeDeclRefExpr stmt)
         {
             if (!VisitExpr(stmt))
@@ -1066,6 +1146,14 @@ namespace CppSharp.AST
         }
 
         public virtual bool VisitSizeOfPackExpr(SizeOfPackExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitPackIndexingExpr(PackIndexingExpr stmt)
         {
             if (!VisitExpr(stmt))
                 return false;
@@ -1160,6 +1248,22 @@ namespace CppSharp.AST
 
             return true;
         }
+
+        public virtual bool VisitCXXReflectExpr(CXXReflectExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
+
+        public virtual bool VisitCXXExpansionSelectExpr(CXXExpansionSelectExpr stmt)
+        {
+            if (!VisitExpr(stmt))
+                return false;
+
+            return true;
+        }
     }
 
     public interface IStmtVisitor<out T>
@@ -1181,9 +1285,11 @@ namespace CppSharp.AST
         T VisitForStmt(ForStmt stmt);
         T VisitGotoStmt(GotoStmt stmt);
         T VisitIndirectGotoStmt(IndirectGotoStmt stmt);
+        T VisitLoopControlStmt(LoopControlStmt stmt);
         T VisitContinueStmt(ContinueStmt stmt);
         T VisitBreakStmt(BreakStmt stmt);
         T VisitReturnStmt(ReturnStmt stmt);
+        T VisitDeferStmt(DeferStmt stmt);
         T VisitAsmStmt(AsmStmt stmt);
         T VisitGCCAsmStmt(GCCAsmStmt stmt);
         T VisitMSAsmStmt(MSAsmStmt stmt);
@@ -1198,6 +1304,8 @@ namespace CppSharp.AST
         T VisitMSDependentExistsStmt(MSDependentExistsStmt stmt);
         T VisitCoroutineBodyStmt(CoroutineBodyStmt stmt);
         T VisitCoreturnStmt(CoreturnStmt stmt);
+        T VisitCXXExpansionStmtPattern(CXXExpansionStmtPattern stmt);
+        T VisitCXXExpansionStmtInstantiation(CXXExpansionStmtInstantiation stmt);
         T VisitExpr(Expr stmt);
         T VisitFullExpr(FullExpr stmt);
         T VisitConstantExpr(ConstantExpr stmt);
@@ -1210,12 +1318,14 @@ namespace CppSharp.AST
         T VisitImaginaryLiteral(ImaginaryLiteral stmt);
         T VisitStringLiteral(StringLiteral stmt);
         T VisitPredefinedExpr(PredefinedExpr stmt);
+        T VisitOpenACCAsteriskSizeExpr(OpenACCAsteriskSizeExpr stmt);
         T VisitSYCLUniqueStableNameExpr(SYCLUniqueStableNameExpr stmt);
         T VisitParenExpr(ParenExpr stmt);
         T VisitUnaryOperator(UnaryOperator stmt);
         T VisitOffsetOfExpr(OffsetOfExpr stmt);
         T VisitUnaryExprOrTypeTraitExpr(UnaryExprOrTypeTraitExpr stmt);
         T VisitArraySubscriptExpr(ArraySubscriptExpr stmt);
+        T VisitMatrixSingleSubscriptExpr(MatrixSingleSubscriptExpr stmt);
         T VisitMatrixSubscriptExpr(MatrixSubscriptExpr stmt);
         T VisitCallExpr(CallExpr stmt);
         T VisitMemberExpr(MemberExpr stmt);
@@ -1237,6 +1347,7 @@ namespace CppSharp.AST
         T VisitGNUNullExpr(GNUNullExpr stmt);
         T VisitVAArgExpr(VAArgExpr stmt);
         T VisitSourceLocExpr(SourceLocExpr stmt);
+        T VisitEmbedExpr(EmbedExpr stmt);
         T VisitInitListExpr(InitListExpr stmt);
         T VisitDesignatedInitExpr(DesignatedInitExpr stmt);
         T VisitNoInitExpr(NoInitExpr stmt);
@@ -1247,11 +1358,13 @@ namespace CppSharp.AST
         T VisitParenListExpr(ParenListExpr stmt);
         T VisitGenericSelectionExpr(GenericSelectionExpr stmt);
         T VisitExtVectorElementExpr(ExtVectorElementExpr stmt);
+        T VisitMatrixElementExpr(MatrixElementExpr stmt);
         T VisitBlockExpr(BlockExpr stmt);
         T VisitAsTypeExpr(AsTypeExpr stmt);
         T VisitPseudoObjectExpr(PseudoObjectExpr stmt);
         T VisitAtomicExpr(AtomicExpr stmt);
-        T VisitTypoExpr(TypoExpr stmt);
+        T VisitArraySectionExpr(ArraySectionExpr stmt);
+        T VisitHLSLOutArgExpr(HLSLOutArgExpr stmt);
         T VisitRecoveryExpr(RecoveryExpr stmt);
         T VisitCXXOperatorCallExpr(CXXOperatorCallExpr stmt);
         T VisitCXXMemberCallExpr(CXXMemberCallExpr stmt);
@@ -1290,6 +1403,7 @@ namespace CppSharp.AST
         T VisitExpressionTraitExpr(ExpressionTraitExpr stmt);
         T VisitOverloadExpr(OverloadExpr stmt);
         T VisitUnresolvedLookupExpr(UnresolvedLookupExpr stmt);
+        T VisitDependentTemplateIdExpr(DependentTemplateIdExpr stmt);
         T VisitDependentScopeDeclRefExpr(DependentScopeDeclRefExpr stmt);
         T VisitExprWithCleanups(ExprWithCleanups stmt);
         T VisitCXXUnresolvedConstructExpr(CXXUnresolvedConstructExpr stmt);
@@ -1298,6 +1412,7 @@ namespace CppSharp.AST
         T VisitCXXNoexceptExpr(CXXNoexceptExpr stmt);
         T VisitPackExpansionExpr(PackExpansionExpr stmt);
         T VisitSizeOfPackExpr(SizeOfPackExpr stmt);
+        T VisitPackIndexingExpr(PackIndexingExpr stmt);
         T VisitSubstNonTypeTemplateParmExpr(SubstNonTypeTemplateParmExpr stmt);
         T VisitSubstNonTypeTemplateParmPackExpr(SubstNonTypeTemplateParmPackExpr stmt);
         T VisitFunctionParmPackExpr(FunctionParmPackExpr stmt);
@@ -1309,5 +1424,7 @@ namespace CppSharp.AST
         T VisitDependentCoawaitExpr(DependentCoawaitExpr stmt);
         T VisitCoyieldExpr(CoyieldExpr stmt);
         T VisitBuiltinBitCastExpr(BuiltinBitCastExpr stmt);
+        T VisitCXXReflectExpr(CXXReflectExpr stmt);
+        T VisitCXXExpansionSelectExpr(CXXExpansionSelectExpr stmt);
     }
 }

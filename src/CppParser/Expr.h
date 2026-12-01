@@ -16,94 +16,6 @@ class Method;
 class Function;
 class FunctionTemplate;
 
-/// <summary>CastKind - The kind of operation required for a conversion.</summary>
-enum class CastKind
-{
-    Dependent = 0,
-    BitCast = 1,
-    LValueBitCast = 2,
-    LValueToRValueBitCast = 3,
-    LValueToRValue = 4,
-    NoOp = 5,
-    BaseToDerived = 6,
-    DerivedToBase = 7,
-    UncheckedDerivedToBase = 8,
-    Dynamic = 9,
-    ToUnion = 10,
-    ArrayToPointerDecay = 11,
-    FunctionToPointerDecay = 12,
-    NullToPointer = 13,
-    NullToMemberPointer = 14,
-    BaseToDerivedMemberPointer = 15,
-    DerivedToBaseMemberPointer = 16,
-    MemberPointerToBoolean = 17,
-    ReinterpretMemberPointer = 18,
-    UserDefinedConversion = 19,
-    ConstructorConversion = 20,
-    IntegralToPointer = 21,
-    PointerToIntegral = 22,
-    PointerToBoolean = 23,
-    ToVoid = 24,
-    MatrixCast = 25,
-    VectorSplat = 26,
-    IntegralCast = 27,
-    IntegralToBoolean = 28,
-    IntegralToFloating = 29,
-    FloatingToFixedPoint = 30,
-    FixedPointToFloating = 31,
-    FixedPointCast = 32,
-    FixedPointToIntegral = 33,
-    IntegralToFixedPoint = 34,
-    FixedPointToBoolean = 35,
-    FloatingToIntegral = 36,
-    FloatingToBoolean = 37,
-    BooleanToSignedIntegral = 38,
-    FloatingCast = 39,
-    CPointerToObjCPointerCast = 40,
-    BlockPointerToObjCPointerCast = 41,
-    AnyPointerToBlockPointerCast = 42,
-    ObjCObjectLValueCast = 43,
-    FloatingRealToComplex = 44,
-    FloatingComplexToReal = 45,
-    FloatingComplexToBoolean = 46,
-    FloatingComplexCast = 47,
-    FloatingComplexToIntegralComplex = 48,
-    IntegralRealToComplex = 49,
-    IntegralComplexToReal = 50,
-    IntegralComplexToBoolean = 51,
-    IntegralComplexCast = 52,
-    IntegralComplexToFloatingComplex = 53,
-    ARCProduceObject = 54,
-    ARCConsumeObject = 55,
-    ARCReclaimReturnedObject = 56,
-    ARCExtendBlockObject = 57,
-    AtomicToNonAtomic = 58,
-    NonAtomicToAtomic = 59,
-    CopyAndAutoreleaseBlockObject = 60,
-    BuiltinFnToFnPtr = 61,
-    ZeroToOCLOpaqueType = 62,
-    AddressSpaceConversion = 63,
-    IntToOCLSampler = 64
-};
-
-enum class UnaryOperatorKind
-{
-    PostInc = 0,
-    PostDec = 1,
-    PreInc = 2,
-    PreDec = 3,
-    AddrOf = 4,
-    Deref = 5,
-    Plus = 6,
-    Minus = 7,
-    Not = 8,
-    LNot = 9,
-    Real = 10,
-    Imag = 11,
-    Extension = 12,
-    Coawait = 13
-};
-
 enum class BinaryOperatorKind
 {
     PtrMemD = 0,
@@ -139,6 +51,402 @@ enum class BinaryOperatorKind
     XorAssign = 30,
     OrAssign = 31,
     Comma = 32
+};
+
+/// <summary>CastKind - The kind of operation required for a conversion.</summary>
+enum class CastKind
+{
+    /// <summary>
+    /// <para>CK_Dependent - A conversion which cannot yet be analyzed because</para>
+    /// <para>either the expression or target type is dependent.  These are</para>
+    /// <para>created only for explicit casts; dependent ASTs aren't required</para>
+    /// <para>to even approximately type-check.</para>
+    /// <para>(T*) malloc(sizeof(T))</para>
+    /// <para>reinterpret_cast_t&gt;(A&gt;::alloc());</para>
+    /// </summary>
+    Dependent = 0,
+    /// <summary>
+    /// <para>CK_BitCast - A conversion which causes a bit pattern of one type</para>
+    /// <para>to be reinterpreted as a bit pattern of another type.  Generally</para>
+    /// <para>the operands must have equivalent size and unrelated types.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>The pointer conversion char* -&gt; int* is a bitcast.  A conversion</para>
+    /// <para>from any pointer type to a C pointer type is a bitcast unless</para>
+    /// <para>it's actually BaseToDerived or DerivedToBase.  A conversion to a</para>
+    /// <para>block pointer or ObjC pointer type is a bitcast only if the</para>
+    /// <para>operand has the same type kind; otherwise, it's one of the</para>
+    /// <para>specialized casts below.</para>
+    /// <para>Vector coercions are bitcasts.</para>
+    /// </remarks>
+    BitCast = 1,
+    /// <summary>
+    /// <para>CK_LValueBitCast - A conversion which reinterprets the address of</para>
+    /// <para>an l-value as an l-value of a different kind.  Used for</para>
+    /// <para>reinterpret_casts of l-value expressions to reference types.</para>
+    /// <para>bool b; reinterpret_cast&amp;&gt;(b) = 'a';</para>
+    /// </summary>
+    LValueBitCast = 2,
+    /// <summary>
+    /// <para>CK_LValueToRValueBitCast - A conversion that causes us to reinterpret the</para>
+    /// <para>object representation of an lvalue as an rvalue. Created by</para>
+    /// <para>__builtin_bit_cast.</para>
+    /// </summary>
+    LValueToRValueBitCast = 3,
+    /// <summary>
+    /// <para>CK_LValueToRValue - A conversion which causes the extraction of</para>
+    /// <para>an r-value from the operand gl-value.  The result of an r-value</para>
+    /// <para>conversion is always unqualified.</para>
+    /// </summary>
+    LValueToRValue = 4,
+    /// <summary>
+    /// <para>CK_NoOp - A conversion which does not affect the type other than</para>
+    /// <para>(possibly) adding qualifiers or removing noexcept.</para>
+    /// <para>int    -&gt; int</para>
+    /// <para>char** -&gt; const char * const *</para>
+    /// <para>int[1] -&gt; int[]</para>
+    /// <para>void () noexcept -&gt; void ()</para>
+    /// </summary>
+    NoOp = 5,
+    /// <summary>
+    /// <para>CK_BaseToDerived - A conversion from a C++ class pointer/reference</para>
+    /// <para>to a derived class pointer/reference.</para>
+    /// <para>B *b = static_cast*&gt;(a);</para>
+    /// </summary>
+    BaseToDerived = 6,
+    /// <summary>
+    /// <para>CK_DerivedToBase - A conversion from a C++ class pointer</para>
+    /// <para>to a base class pointer.</para>
+    /// <para>A *a = new B();</para>
+    /// </summary>
+    DerivedToBase = 7,
+    /// <summary>
+    /// <para>CK_UncheckedDerivedToBase - A conversion from a C++ class</para>
+    /// <para>pointer/reference to a base class that can assume that the</para>
+    /// <para>derived pointer is not null.</para>
+    /// <para>const A &amp;a= B();</para>
+    /// <para>b-&gt;method_from_a();</para>
+    /// </summary>
+    UncheckedDerivedToBase = 8,
+    /// <summary>CK_Dynamic - A C++ dynamic_cast.</summary>
+    Dynamic = 9,
+    /// <summary>
+    /// <para>CK_ToUnion - The GCC cast-to-union extension.</para>
+    /// <para>int   -&gt; union { int x; float y; }</para>
+    /// <para>float -&gt; union { int x; float y; }</para>
+    /// </summary>
+    ToUnion = 10,
+    /// <summary>
+    /// <para>CK_ArrayToPointerDecay - Array to pointer decay.</para>
+    /// <para>int[10] -&gt; int*</para>
+    /// <para>char[5][6] -&gt; char(*)[6]</para>
+    /// </summary>
+    ArrayToPointerDecay = 11,
+    /// <summary>
+    /// <para>CK_FunctionToPointerDecay - Function to pointer decay.</para>
+    /// <para>void(int) -&gt; void(*)(int)</para>
+    /// </summary>
+    FunctionToPointerDecay = 12,
+    /// <summary>
+    /// <para>CK_NullToPointer - Null pointer constant to pointer, ObjC</para>
+    /// <para>pointer, block pointer, or std::nullptr_t.</para>
+    /// <para>(void*) 0</para>
+    /// <para>void (^block)() = 0;</para>
+    /// </summary>
+    NullToPointer = 13,
+    /// <summary>
+    /// <para>CK_NullToMemberPointer - Null pointer constant to member pointer.</para>
+    /// <para>int A::*mptr = 0;</para>
+    /// <para>int (A::*fptr)(int) = nullptr;</para>
+    /// </summary>
+    NullToMemberPointer = 14,
+    /// <summary>
+    /// <para>CK_BaseToDerivedMemberPointer - Member pointer in base class to</para>
+    /// <para>member pointer in derived class.</para>
+    /// <para>int B::*mptr = &amp;A::member;</para>
+    /// </summary>
+    BaseToDerivedMemberPointer = 15,
+    /// <summary>
+    /// <para>CK_DerivedToBaseMemberPointer - Member pointer in derived class to</para>
+    /// <para>member pointer in base class.</para>
+    /// <para>int A::*mptr = static_castA::*&gt;(&amp;B::member);</para>
+    /// </summary>
+    DerivedToBaseMemberPointer = 16,
+    /// <summary>
+    /// <para>CK_MemberPointerToBoolean - Member pointer to boolean.  A check</para>
+    /// <para>against the null member pointer.</para>
+    /// </summary>
+    MemberPointerToBoolean = 17,
+    /// <summary>
+    /// <para>CK_ReinterpretMemberPointer - Reinterpret a member pointer as a</para>
+    /// <para>different kind of member pointer.  C++ forbids this from</para>
+    /// <para>crossing between function and object types, but otherwise does</para>
+    /// <para>not restrict it.  However, the only operation that is permitted</para>
+    /// <para>on a &quot;punned&quot; member pointer is casting it back to the original</para>
+    /// <para>type, which is required to be a lossless operation (although</para>
+    /// <para>many ABIs do not guarantee this on all possible intermediate types).</para>
+    /// </summary>
+    ReinterpretMemberPointer = 18,
+    /// <summary>
+    /// <para>CK_UserDefinedConversion - Conversion using a user defined type</para>
+    /// <para>conversion function.</para>
+    /// <para>struct A { operator int(); }; int i = int(A());</para>
+    /// </summary>
+    UserDefinedConversion = 19,
+    /// <summary>
+    /// <para>CK_ConstructorConversion - Conversion by constructor.</para>
+    /// <para>struct A { A(int); }; A a = A(10);</para>
+    /// </summary>
+    ConstructorConversion = 20,
+    /// <summary>
+    /// <para>CK_IntegralToPointer - Integral to pointer.  A special kind of</para>
+    /// <para>reinterpreting conversion.  Applies to normal, ObjC, and block</para>
+    /// <para>pointers.</para>
+    /// <para>(char*) 0x1001aab0</para>
+    /// <para>reinterpret_cast*&gt;(0)</para>
+    /// </summary>
+    IntegralToPointer = 21,
+    /// <summary>
+    /// <para>CK_PointerToIntegral - Pointer to integral.  A special kind of</para>
+    /// <para>reinterpreting conversion.  Applies to normal, ObjC, and block</para>
+    /// <para>pointers.</para>
+    /// <para>(intptr_t) &quot;help!&quot;</para>
+    /// </summary>
+    PointerToIntegral = 22,
+    /// <summary>
+    /// <para>CK_PointerToBoolean - Pointer to boolean conversion.  A check</para>
+    /// <para>against null.  Applies to normal, ObjC, and block pointers.</para>
+    /// </summary>
+    PointerToBoolean = 23,
+    /// <summary>
+    /// <para>CK_ToVoid - Cast to void, discarding the computed value.</para>
+    /// <para>(void) malloc(2048)</para>
+    /// </summary>
+    ToVoid = 24,
+    /// <summary>CK_MatrixCast - A cast between matrix types of the same dimensions.</summary>
+    MatrixCast = 25,
+    /// <summary>
+    /// <para>CK_VectorSplat - A conversion from an arithmetic type to a</para>
+    /// <para>vector of that element type.  Fills all elements (&quot;splats&quot;) with</para>
+    /// <para>the source value.</para>
+    /// <para>__attribute__((ext_vector_type(4))) int v = 5;</para>
+    /// </summary>
+    VectorSplat = 26,
+    /// <summary>
+    /// <para>CK_IntegralCast - A cast between integral types (other than to</para>
+    /// <para>boolean).  Variously a bitcast, a truncation, a sign-extension,</para>
+    /// <para>or a zero-extension.</para>
+    /// <para>long l = 5;</para>
+    /// <para>(unsigned) i</para>
+    /// </summary>
+    IntegralCast = 27,
+    /// <summary>
+    /// <para>CK_IntegralToBoolean - Integral to boolean.  A check against zero.</para>
+    /// <para>(bool) i</para>
+    /// </summary>
+    IntegralToBoolean = 28,
+    /// <summary>
+    /// <para>CK_IntegralToFloating - Integral to floating point.</para>
+    /// <para>float f = i;</para>
+    /// </summary>
+    IntegralToFloating = 29,
+    /// <summary>
+    /// <para>CK_FloatingToFixedPoint - Floating to fixed point.</para>
+    /// <para>_Accum a = f;</para>
+    /// </summary>
+    FloatingToFixedPoint = 30,
+    /// <summary>
+    /// <para>CK_FixedPointToFloating - Fixed point to floating.</para>
+    /// <para>(float) 2.5k</para>
+    /// </summary>
+    FixedPointToFloating = 31,
+    /// <summary>
+    /// <para>CK_FixedPointCast - Fixed point to fixed point.</para>
+    /// <para>(_Accum) 0.5r</para>
+    /// </summary>
+    FixedPointCast = 32,
+    /// <summary>
+    /// <para>CK_FixedPointToIntegral - Fixed point to integral.</para>
+    /// <para>(int) 2.0k</para>
+    /// </summary>
+    FixedPointToIntegral = 33,
+    /// <summary>
+    /// <para>CK_IntegralToFixedPoint - Integral to a fixed point.</para>
+    /// <para>(_Accum) 2</para>
+    /// </summary>
+    IntegralToFixedPoint = 34,
+    /// <summary>
+    /// <para>CK_FixedPointToBoolean - Fixed point to boolean.</para>
+    /// <para>(bool) 0.5r</para>
+    /// </summary>
+    FixedPointToBoolean = 35,
+    /// <summary>
+    /// <para>CK_FloatingToIntegral - Floating point to integral.  Rounds</para>
+    /// <para>towards zero, discarding any fractional component.</para>
+    /// <para>(int) f</para>
+    /// </summary>
+    FloatingToIntegral = 36,
+    /// <summary>
+    /// <para>CK_FloatingToBoolean - Floating point to boolean.</para>
+    /// <para>(bool) f</para>
+    /// </summary>
+    FloatingToBoolean = 37,
+    /// <summary>
+    /// <para>CK_FloatingToBoolean - Floating point to boolean.</para>
+    /// <para>(bool) f</para>
+    /// </summary>
+    BooleanToSignedIntegral = 38,
+    /// <summary>
+    /// <para>CK_FloatingCast - Casting between floating types of different size.</para>
+    /// <para>(double) f</para>
+    /// <para>(float) ld</para>
+    /// </summary>
+    FloatingCast = 39,
+    /// <summary>
+    /// <para>CK_CPointerToObjCPointerCast - Casting a C pointer kind to an</para>
+    /// <para>Objective-C pointer.</para>
+    /// </summary>
+    CPointerToObjCPointerCast = 40,
+    /// <summary>
+    /// <para>CK_BlockPointerToObjCPointerCast - Casting a block pointer to an</para>
+    /// <para>ObjC pointer.</para>
+    /// </summary>
+    BlockPointerToObjCPointerCast = 41,
+    /// <summary>
+    /// <para>CK_AnyPointerToBlockPointerCast - Casting any non-block pointer</para>
+    /// <para>to a block pointer.  Block-to-block casts are bitcasts.</para>
+    /// </summary>
+    AnyPointerToBlockPointerCast = 42,
+    /// <summary>
+    /// <para>Converting between two Objective-C object types, which</para>
+    /// <para>can occur when performing reference binding to an Objective-C</para>
+    /// <para>object.</para>
+    /// </summary>
+    ObjCObjectLValueCast = 43,
+    /// <summary>
+    /// <para>A conversion of a floating point real to a floating point</para>
+    /// <para>complex of the original type.  Injects the value as the real</para>
+    /// <para>component with a zero imaginary component.</para>
+    /// <para>float -&gt; _Complex float</para>
+    /// </summary>
+    FloatingRealToComplex = 44,
+    /// <summary>
+    /// <para>Converts a floating point complex to floating point real</para>
+    /// <para>of the source's element type.  Just discards the imaginary</para>
+    /// <para>component.</para>
+    /// <para>_Complex long double -&gt; long double</para>
+    /// </summary>
+    FloatingComplexToReal = 45,
+    /// <summary>
+    /// <para>Converts a floating point complex to bool by comparing</para>
+    /// <para>against 0+0i.</para>
+    /// </summary>
+    FloatingComplexToBoolean = 46,
+    /// <summary>
+    /// <para>Converts between different floating point complex types.</para>
+    /// <para>_Complex float -&gt; _Complex double</para>
+    /// </summary>
+    FloatingComplexCast = 47,
+    /// <summary>
+    /// <para>Converts from a floating complex to an integral complex.</para>
+    /// <para>_Complex float -&gt; _Complex int</para>
+    /// </summary>
+    FloatingComplexToIntegralComplex = 48,
+    /// <summary>
+    /// <para>Converts from an integral real to an integral complex</para>
+    /// <para>whose element type matches the source.  Injects the value as</para>
+    /// <para>the real component with a zero imaginary component.</para>
+    /// <para>long -&gt; _Complex long</para>
+    /// </summary>
+    IntegralRealToComplex = 49,
+    /// <summary>
+    /// <para>Converts an integral complex to an integral real of the</para>
+    /// <para>source's element type by discarding the imaginary component.</para>
+    /// <para>_Complex short -&gt; short</para>
+    /// </summary>
+    IntegralComplexToReal = 50,
+    /// <summary>
+    /// <para>Converts an integral complex to bool by comparing against</para>
+    /// <para>0+0i.</para>
+    /// </summary>
+    IntegralComplexToBoolean = 51,
+    /// <summary>
+    /// <para>Converts between different integral complex types.</para>
+    /// <para>_Complex char -&gt; _Complex long long</para>
+    /// <para>_Complex unsigned int -&gt; _Complex signed int</para>
+    /// </summary>
+    IntegralComplexCast = 52,
+    /// <summary>
+    /// <para>Converts from an integral complex to a floating complex.</para>
+    /// <para>_Complex unsigned -&gt; _Complex float</para>
+    /// </summary>
+    IntegralComplexToFloatingComplex = 53,
+    /// <summary>
+    /// <para>[ARC] Produces a retainable object pointer so that it may</para>
+    /// <para>be consumed, e.g. by being passed to a consuming parameter.</para>
+    /// <para>Calls objc_retain.</para>
+    /// </summary>
+    ARCProduceObject = 54,
+    /// <summary>
+    /// <para>[ARC] Consumes a retainable object pointer that has just</para>
+    /// <para>been produced, e.g. as the return value of a retaining call.</para>
+    /// <para>Enters a cleanup to call objc_release at some indefinite time.</para>
+    /// </summary>
+    ARCConsumeObject = 55,
+    /// <summary>
+    /// <para>[ARC] Reclaim a retainable object pointer object that may</para>
+    /// <para>have been produced and autoreleased as part of a function return</para>
+    /// <para>sequence.</para>
+    /// </summary>
+    ARCReclaimReturnedObject = 56,
+    /// <summary>
+    /// <para>[ARC] Causes a value of block type to be copied to the</para>
+    /// <para>heap, if it is not already there.  A number of other operations</para>
+    /// <para>in ARC cause blocks to be copied; this is for cases where that</para>
+    /// <para>would not otherwise be guaranteed, such as when casting to a</para>
+    /// <para>non-block pointer type.</para>
+    /// </summary>
+    ARCExtendBlockObject = 57,
+    /// <summary>Converts from _Atomic(T) to T.</summary>
+    AtomicToNonAtomic = 58,
+    /// <summary>Converts from T to _Atomic(T).</summary>
+    NonAtomicToAtomic = 59,
+    /// <summary>
+    /// <para>Causes a block literal to by copied to the heap and then</para>
+    /// <para>autoreleased.</para>
+    /// </summary>
+    /// <remarks>
+    /// <para>This particular cast kind is used for the conversion from a C++11</para>
+    /// <para>lambda expression to a block pointer.</para>
+    /// </remarks>
+    CopyAndAutoreleaseBlockObject = 60,
+    BuiltinFnToFnPtr = 61,
+    ZeroToOCLOpaqueType = 62,
+    AddressSpaceConversion = 63,
+    IntToOCLSampler = 64,
+    HLSLVectorTruncation = 65,
+    HLSLMatrixTruncation = 66,
+    HLSLArrayRValue = 67,
+    HLSLElementwiseCast = 68,
+    HLSLAggregateSplatCast = 69
+};
+
+enum class UnaryOperatorKind
+{
+    PostInc = 0,
+    PostDec = 1,
+    PreInc = 2,
+    PreDec = 3,
+    AddrOf = 4,
+    Deref = 5,
+    Plus = 6,
+    Minus = 7,
+    Not = 8,
+    LNot = 9,
+    Real = 10,
+    Imag = 11,
+    Extension = 12,
+    Coawait = 13
 };
 
 /// <summary>The kind of bridging performed by the Objective-C bridge cast.</summary>
@@ -220,11 +528,15 @@ enum class OverloadedOperatorKind
 enum class UnaryExprOrTypeTrait
 {
     SizeOf = 0,
-    AlignOf = 1,
-    PreferredAlignOf = 2,
-    VecStep = 3,
-    OpenMPRequiredSimdAlign = 4,
-    Last = 4
+    DataSizeOf = 1,
+    CountOf = 2,
+    PreferredAlignOf = 3,
+    PtrAuthTypeDiscriminator = 4,
+    VecStep = 5,
+    OpenMPRequiredSimdAlign = 6,
+    VectorElements = 7,
+    AlignOf = 8,
+    Last = 8
 };
 
 /// <summary>The reason why a DeclRefExpr does not constitute an odr-use.</summary>
@@ -263,7 +575,7 @@ enum class ExprDependence : unsigned char
     LLVM_BITMASK_LARGEST_ENUMERATOR = 16
 };
 
-/// <summary>@{</summary>
+/// <remarks>Group: Floating Point Semantics.</remarks>
 enum class FloatSemantics
 {
     IEEEhalf = 0,
@@ -271,15 +583,83 @@ enum class FloatSemantics
     IEEEsingle = 2,
     IEEEdouble = 3,
     IEEEquad = 4,
-    PPCDoubleDouble = 5,
-    Float8E5M2 = 6,
-    Float8E5M2FNUZ = 7,
-    Float8E4M3FN = 8,
-    Float8E4M3FNUZ = 9,
-    Float8E4M3B11FNUZ = 10,
-    FloatTF32 = 11,
-    X87DoubleExtended = 12,
-    MaxSemantics = 12
+    X87DoubleExtended = 5,
+    PPCDoubleDouble = 6,
+    PPCDoubleDoubleLegacy = 7,
+    Float8E5M2 = 8,
+    Float8E5M2FNUZ = 9,
+    Float8E4M3 = 10,
+    Float8E4M3FN = 11,
+    Float8E4M3FNUZ = 12,
+    Float8E4M3B11FNUZ = 13,
+    Float8E3M4 = 14,
+    FloatTF32 = 15,
+    Float8E8M0FNU = 16,
+    Float6E3M2FN = 17,
+    Float6E2M3FN = 18,
+    Float4E2M1FN = 19,
+    Float8E5M3FNU = 20,
+    MaxSemantics = 20
+};
+
+/// <summary>Describes the kind of result that can be tail-allocated.</summary>
+enum class ConstantResultStorageKind
+{
+    None = 0,
+    Int64 = 1,
+    APValue = 2
+};
+
+enum class CharacterLiteralKind
+{
+    Ascii = 0,
+    Wide = 1,
+    UTF8 = 2,
+    UTF16 = 3,
+    UTF32 = 4
+};
+
+enum class PredefinedIdentKind
+{
+    Func = 0,
+    Function = 1,
+    LFunction = 2,
+    FuncDName = 3,
+    FuncSig = 4,
+    LFuncSig = 5,
+    PrettyFunction = 6,
+    /// <summary>
+    /// <para>The same as PrettyFunction, except that the</para>
+    /// <para>'virtual' keyword is omitted for virtual member functions.</para>
+    /// </summary>
+    PrettyFunctionNoVirtual = 7
+};
+
+enum class SourceLocIdentKind
+{
+    Function = 0,
+    FuncSig = 1,
+    File = 2,
+    FileName = 3,
+    Line = 4,
+    Column = 5,
+    SourceLocStruct = 6
+};
+
+enum class CXXNewInitializationStyle
+{
+    /// <summary>New-expression has no initializer as written.</summary>
+    None = 0,
+    /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
+    Parens = 1,
+    /// <summary>New-expression has a C++11 list-initializer.</summary>
+    Braces = 2
+};
+
+enum class ReflectionKind
+{
+    Null = 0,
+    Type = 1
 };
 
 class CS_API Expr : public ValueStmt
@@ -291,12 +671,13 @@ public:
         NotObjectType = 1,
         IncompleteVoidType = 2,
         DuplicateVectorComponents = 3,
-        InvalidExpression = 4,
-        InvalidMessageExpression = 5,
-        MemberFunction = 6,
-        SubObjCPropertySetting = 7,
-        ClassTemporary = 8,
-        ArrayTemporary = 9
+        DuplicateMatrixComponents = 4,
+        InvalidExpression = 5,
+        InvalidMessageExpression = 6,
+        MemberFunction = 7,
+        SubObjCPropertySetting = 8,
+        ClassTemporary = 9,
+        ArrayTemporary = 10
     };
 
     enum class isModifiableLvalueResult
@@ -305,19 +686,20 @@ public:
         NotObjectType = 1,
         IncompleteVoidType = 2,
         DuplicateVectorComponents = 3,
-        InvalidExpression = 4,
-        LValueCast = 5,
-        IncompleteType = 6,
-        ConstQualified = 7,
-        ConstQualifiedField = 8,
-        ConstAddrSpace = 9,
-        ArrayType = 10,
-        NoSetterProperty = 11,
-        MemberFunction = 12,
-        SubObjCPropertySetting = 13,
-        InvalidMessageExpression = 14,
-        ClassTemporary = 15,
-        ArrayTemporary = 16
+        DuplicateMatrixComponents = 4,
+        InvalidExpression = 5,
+        LValueCast = 6,
+        IncompleteType = 7,
+        ConstQualified = 8,
+        ConstQualifiedField = 9,
+        ConstAddrSpace = 10,
+        ArrayType = 11,
+        NoSetterProperty = 12,
+        MemberFunction = 13,
+        SubObjCPropertySetting = 14,
+        InvalidMessageExpression = 15,
+        ClassTemporary = 16,
+        ArrayTemporary = 17
     };
 
     enum class SideEffectsKind
@@ -352,12 +734,18 @@ public:
         /// <para>evaluation is not part of the evaluation, but all other temporaries</para>
         /// <para>are destroyed.</para>
         /// </summary>
-        ImmediateInvocation = 3
+        ImmediateInvocation = 3,
+        /// <summary>
+        /// <para>The initializer of an object with static storage duration. The object</para>
+        /// <para>is not destroyed, and undefined behavior is folded through like</para>
+        /// <para>isConstantInitializer allows.</para>
+        /// </summary>
+        Initializer = 4
     };
 
     /// <summary>
     /// <para>Enumeration used to describe the kind of Null pointer constant</para>
-    /// <para>returned from</para>
+    /// <para>returned from </para>
     /// </summary>
     enum class NullPointerConstantKind
     {
@@ -379,7 +767,7 @@ public:
         GNUNull = 4
     };
 
-    /// <summary>Enumeration used to describe howshould cope with value-dependent expressions.</summary>
+    /// <summary>Enumeration used to describe how should cope with value-dependent expressions.</summary>
     enum class NullPointerConstantValueDependence
     {
         /// <summary>Specifies that the expression should never be value-dependent.</summary>
@@ -408,12 +796,13 @@ public:
             Void = 3,
             AddressableVoid = 4,
             DuplicateVectorComponents = 5,
-            MemberFunction = 6,
-            SubObjCPropertySetting = 7,
-            ClassTemporary = 8,
-            ArrayTemporary = 9,
-            ObjCMessageRValue = 10,
-            PRValue = 11
+            DuplicateMatrixComponents = 6,
+            MemberFunction = 7,
+            SubObjCPropertySetting = 8,
+            ClassTemporary = 9,
+            ArrayTemporary = 10,
+            ObjCMessageRValue = 11,
+            PRValue = 12
         };
 
         /// <summary>The results of modification testing.</summary>
@@ -474,16 +863,8 @@ public:
 class CS_API ConstantExpr : public FullExpr
 {
 public:
-    /// <summary>Describes the kind of result that can be tail-allocated.</summary>
-    enum class ResultStorageKind
-    {
-        None = 0,
-        Int64 = 1,
-        APValue = 2
-    };
-
     ConstantExpr();
-    ResultStorageKind resultStorageKind;
+    ConstantResultStorageKind resultStorageKind;
     bool isImmediateInvocation;
     bool hasAPValueResult;
 };
@@ -515,6 +896,7 @@ public:
     NonOdrUseReason isNonOdrUse;
     bool refersToEnclosingVariableOrCapture;
     bool isImmediateEscalating;
+    bool isCapturedByCopyInLambdaWithExplicitObjectParameter;
 };
 
 class CS_API IntegerLiteral : public Expr
@@ -531,24 +913,14 @@ public:
     FixedPointLiteral();
     SourceLocation location;
     unsigned int scale;
-    unsigned long long value;
 };
 
 class CS_API CharacterLiteral : public Expr
 {
 public:
-    enum class CharacterKind
-    {
-        Ascii = 0,
-        Wide = 1,
-        UTF8 = 2,
-        UTF16 = 3,
-        UTF32 = 4
-    };
-
     CharacterLiteral();
     SourceLocation location;
-    CharacterKind kind;
+    CharacterLiteralKind kind;
     unsigned int value;
 };
 
@@ -572,35 +944,12 @@ public:
 class CS_API StringLiteral : public Expr
 {
 public:
-    /// <summary>StringLiteral is followed by several trailing objects. They are in order:</summary>
-    /// <remarks>
-    /// <para>* A single unsigned storing the length in characters of this string. The</para>
-    /// <para>length in bytes is this length times the width of a single character.</para>
-    /// <para>Always present and stored as a trailing objects because storing it in</para>
-    /// <para>StringLiteral would increase the size of StringLiteral by sizeof(void *)</para>
-    /// <para>due to alignment requirements. If you add some data to StringLiteral,</para>
-    /// <para>consider moving it inside StringLiteral.</para>
-    /// <para>* An array of getNumConcatenated() SourceLocation, one for each of the</para>
-    /// <para>token this string is made of.</para>
-    /// <para>* An array of getByteLength() char used to store the string data.</para>
-    /// </remarks>
-    enum class StringKind
-    {
-        Ordinary = 0,
-        Wide = 1,
-        UTF8 = 2,
-        UTF16 = 3,
-        UTF32 = 4,
-        Unevaluated = 5
-    };
-
     StringLiteral();
     std::string string;
     std::string bytes;
     unsigned int byteLength;
     unsigned int length;
     unsigned int charByteWidth;
-    StringKind kind;
     bool isOrdinary;
     bool isWide;
     bool isUTF8;
@@ -616,27 +965,18 @@ public:
 class CS_API PredefinedExpr : public Expr
 {
 public:
-    enum class IdentKind
-    {
-        Func = 0,
-        Function = 1,
-        LFunction = 2,
-        FuncDName = 3,
-        FuncSig = 4,
-        LFuncSig = 5,
-        PrettyFunction = 6,
-        /// <summary>
-        /// <para>The same as PrettyFunction, except that the</para>
-        /// <para>'virtual' keyword is omitted for virtual member functions.</para>
-        /// </summary>
-        PrettyFunctionNoVirtual = 7
-    };
-
     PredefinedExpr();
-    IdentKind identKind;
+    PredefinedIdentKind identKind;
     bool isTransparent;
     SourceLocation location;
     std::string identKindName;
+};
+
+class CS_API OpenACCAsteriskSizeExpr : public Expr
+{
+public:
+    OpenACCAsteriskSizeExpr();
+    SourceLocation location;
 };
 
 class CS_API SYCLUniqueStableNameExpr : public Expr
@@ -655,6 +995,7 @@ public:
     Expr* subExpr;
     SourceLocation lParen;
     SourceLocation rParen;
+    bool isProducedByFoldExpansion;
 };
 
 class CS_API UnaryOperator : public Expr
@@ -707,6 +1048,16 @@ public:
     SourceLocation exprLoc;
 };
 
+class CS_API MatrixSingleSubscriptExpr : public Expr
+{
+public:
+    MatrixSingleSubscriptExpr();
+    Expr* base;
+    Expr* rowIdx;
+    SourceLocation exprLoc;
+    SourceLocation rBracketLoc;
+};
+
 class CS_API MatrixSubscriptExpr : public Expr
 {
 public:
@@ -735,6 +1086,8 @@ public:
     ADLCallKind aDLCallKind;
     bool usesADL;
     bool hasStoredFPFeatures;
+    bool usesMemberSyntax;
+    bool coroElideSafe;
     unsigned int numArgs;
     unsigned int builtinCallee;
     SourceLocation rParenLoc;
@@ -769,6 +1122,7 @@ public:
     Expr* initializer;
     bool fileScope;
     SourceLocation lParenLoc;
+    bool hasStaticStorage;
 };
 
 class CS_API CastExpr : public Expr
@@ -783,6 +1137,7 @@ public:
     bool path_empty;
     unsigned int path_size;
     bool hasStoredFPFeatures;
+    bool changesVolatileQualification;
 };
 
 class CS_API ImplicitCastExpr : public CastExpr
@@ -838,6 +1193,7 @@ public:
     bool isCompoundAssignmentOp;
     bool isShiftAssignOp;
     bool hasStoredFPFeatures;
+    bool hasExcludedOverflowPattern;
 };
 
 class CS_API CompoundAssignOperator : public BinaryOperator
@@ -913,6 +1269,7 @@ class CS_API ConvertVectorExpr : public Expr
 {
 public:
     ConvertVectorExpr();
+    bool hasStoredFPFeatures;
     Expr* srcExpr;
     SourceLocation builtinLoc;
     SourceLocation rParenLoc;
@@ -942,9 +1299,18 @@ public:
 class CS_API VAArgExpr : public Expr
 {
 public:
+    enum class VarArgKind
+    {
+        Std = 0,
+        MS = 1,
+        ZOS = 2
+    };
+
     VAArgExpr();
     Expr* subExpr;
+    VarArgKind varargABI;
     bool isMicrosoftABI;
+    bool isZOSABI;
     SourceLocation builtinLoc;
     SourceLocation rParenLoc;
 };
@@ -952,22 +1318,21 @@ public:
 class CS_API SourceLocExpr : public Expr
 {
 public:
-    enum class IdentKind
-    {
-        Function = 0,
-        FuncSig = 1,
-        File = 2,
-        FileName = 3,
-        Line = 4,
-        Column = 5,
-        SourceLocStruct = 6
-    };
-
     SourceLocExpr();
     std::string builtinStr;
-    IdentKind identKind;
+    SourceLocIdentKind identKind;
     bool isIntType;
     SourceLocation location;
+};
+
+class CS_API EmbedExpr : public Expr
+{
+public:
+    EmbedExpr();
+    SourceLocation location;
+    std::string fileName;
+    unsigned int startingElementPos;
+    size_t dataElementCount;
 };
 
 class CS_API InitListExpr : public Expr
@@ -975,6 +1340,9 @@ class CS_API InitListExpr : public Expr
 public:
     InitListExpr();
     unsigned int numInits;
+    unsigned int numInitsWithEmbedExpanded;
+    bool hasZeroInits;
+    bool hasOneInit;
     Expr* arrayFiller;
     bool hasArrayFiller;
     bool hasDesignatedInit;
@@ -1107,6 +1475,16 @@ public:
     bool isArrow;
 };
 
+class CS_API MatrixElementExpr : public Expr
+{
+public:
+    MatrixElementExpr();
+    Expr* base;
+    SourceLocation accessorLoc;
+    unsigned int numElements;
+    bool containsDuplicateElements;
+};
+
 class CS_API BlockExpr : public Expr
 {
 public:
@@ -1137,69 +1515,107 @@ class CS_API AtomicExpr : public Expr
 public:
     enum class AtomicOp
     {
-        C11AtomicInit = 0,
-        C11AtomicLoad = 1,
-        C11AtomicStore = 2,
-        C11AtomicExchange = 3,
-        C11AtomicCompareExchangeStrong = 4,
-        C11AtomicCompareExchangeWeak = 5,
-        C11AtomicFetchAdd = 6,
-        C11AtomicFetchSub = 7,
-        C11AtomicFetchAnd = 8,
-        C11AtomicFetchOr = 9,
-        C11AtomicFetchXor = 10,
-        C11AtomicFetchNand = 11,
-        C11AtomicFetchMax = 12,
-        C11AtomicFetchMin = 13,
-        AtomicLoad = 14,
-        AtomicLoadN = 15,
-        AtomicStore = 16,
-        AtomicStoreN = 17,
-        AtomicExchange = 18,
-        AtomicExchangeN = 19,
-        AtomicCompareExchange = 20,
-        AtomicCompareExchangeN = 21,
-        AtomicFetchAdd = 22,
-        AtomicFetchSub = 23,
-        AtomicFetchAnd = 24,
-        AtomicFetchOr = 25,
-        AtomicFetchXor = 26,
-        AtomicFetchNand = 27,
-        AtomicAddFetch = 28,
+        AtomicAddFetch = 0,
+        AtomicAndFetch = 1,
+        AtomicClear = 2,
+        AtomicCompareExchange = 3,
+        AtomicCompareExchangeN = 4,
+        AtomicExchange = 5,
+        AtomicExchangeN = 6,
+        AtomicFetchAdd = 7,
+        AtomicFetchAnd = 8,
+        AtomicFetchFmaximum = 9,
+        AtomicFetchFmaximumNum = 10,
+        AtomicFetchFminimum = 11,
+        AtomicFetchFminimumNum = 12,
+        AtomicFetchMax = 13,
+        AtomicFetchMin = 14,
+        AtomicFetchNand = 15,
+        AtomicFetchOr = 16,
+        AtomicFetchSub = 17,
+        AtomicFetchUdec = 18,
+        AtomicFetchUinc = 19,
+        AtomicFetchXor = 20,
+        AtomicLoad = 21,
+        AtomicLoadN = 22,
+        AtomicMaxFetch = 23,
+        AtomicMinFetch = 24,
+        AtomicNandFetch = 25,
+        AtomicOrFetch = 26,
+        AtomicStore = 27,
+        AtomicStoreN = 28,
         AtomicSubFetch = 29,
-        AtomicAndFetch = 30,
-        AtomicOrFetch = 31,
-        AtomicXorFetch = 32,
-        AtomicMaxFetch = 33,
-        AtomicMinFetch = 34,
-        AtomicNandFetch = 35,
-        OpenclAtomicInit = 36,
-        OpenclAtomicLoad = 37,
-        OpenclAtomicStore = 38,
-        OpenclAtomicExchange = 39,
-        OpenclAtomicCompareExchangeStrong = 40,
-        OpenclAtomicCompareExchangeWeak = 41,
-        OpenclAtomicFetchAdd = 42,
-        OpenclAtomicFetchSub = 43,
-        OpenclAtomicFetchAnd = 44,
-        OpenclAtomicFetchOr = 45,
-        OpenclAtomicFetchXor = 46,
-        OpenclAtomicFetchMin = 47,
-        OpenclAtomicFetchMax = 48,
-        AtomicFetchMin = 49,
-        AtomicFetchMax = 50,
-        HipAtomicLoad = 51,
-        HipAtomicStore = 52,
-        HipAtomicCompareExchangeWeak = 53,
-        HipAtomicCompareExchangeStrong = 54,
-        HipAtomicExchange = 55,
-        HipAtomicFetchAdd = 56,
-        HipAtomicFetchSub = 57,
-        HipAtomicFetchAnd = 58,
-        HipAtomicFetchOr = 59,
-        HipAtomicFetchXor = 60,
-        HipAtomicFetchMin = 61,
-        HipAtomicFetchMax = 62,
+        AtomicTestAndSet = 30,
+        AtomicXorFetch = 31,
+        C11AtomicCompareExchangeStrong = 32,
+        C11AtomicCompareExchangeWeak = 33,
+        C11AtomicExchange = 34,
+        C11AtomicFetchAdd = 35,
+        C11AtomicFetchAnd = 36,
+        C11AtomicFetchMax = 37,
+        C11AtomicFetchMin = 38,
+        C11AtomicFetchNand = 39,
+        C11AtomicFetchOr = 40,
+        C11AtomicFetchSub = 41,
+        C11AtomicFetchXor = 42,
+        C11AtomicInit = 43,
+        C11AtomicLoad = 44,
+        C11AtomicStore = 45,
+        HipAtomicCompareExchangeStrong = 46,
+        HipAtomicCompareExchangeWeak = 47,
+        HipAtomicExchange = 48,
+        HipAtomicFetchAdd = 49,
+        HipAtomicFetchAnd = 50,
+        HipAtomicFetchMax = 51,
+        HipAtomicFetchMin = 52,
+        HipAtomicFetchOr = 53,
+        HipAtomicFetchSub = 54,
+        HipAtomicFetchXor = 55,
+        HipAtomicLoad = 56,
+        HipAtomicStore = 57,
+        OpenclAtomicCompareExchangeStrong = 58,
+        OpenclAtomicCompareExchangeWeak = 59,
+        OpenclAtomicExchange = 60,
+        OpenclAtomicFetchAdd = 61,
+        OpenclAtomicFetchAnd = 62,
+        OpenclAtomicFetchMax = 63,
+        OpenclAtomicFetchMin = 64,
+        OpenclAtomicFetchOr = 65,
+        OpenclAtomicFetchSub = 66,
+        OpenclAtomicFetchXor = 67,
+        OpenclAtomicInit = 68,
+        OpenclAtomicLoad = 69,
+        OpenclAtomicStore = 70,
+        ScopedAtomicAddFetch = 71,
+        ScopedAtomicAndFetch = 72,
+        ScopedAtomicCompareExchange = 73,
+        ScopedAtomicCompareExchangeN = 74,
+        ScopedAtomicExchange = 75,
+        ScopedAtomicExchangeN = 76,
+        ScopedAtomicFetchAdd = 77,
+        ScopedAtomicFetchAnd = 78,
+        ScopedAtomicFetchFmaximum = 79,
+        ScopedAtomicFetchFmaximumNum = 80,
+        ScopedAtomicFetchFminimum = 81,
+        ScopedAtomicFetchFminimumNum = 82,
+        ScopedAtomicFetchMax = 83,
+        ScopedAtomicFetchMin = 84,
+        ScopedAtomicFetchNand = 85,
+        ScopedAtomicFetchOr = 86,
+        ScopedAtomicFetchSub = 87,
+        ScopedAtomicFetchXor = 88,
+        ScopedAtomicLoad = 89,
+        ScopedAtomicLoadN = 90,
+        ScopedAtomicMaxFetch = 91,
+        ScopedAtomicMinFetch = 92,
+        ScopedAtomicNandFetch = 93,
+        ScopedAtomicOrFetch = 94,
+        ScopedAtomicStore = 95,
+        ScopedAtomicStoreN = 96,
+        ScopedAtomicSubFetch = 97,
+        ScopedAtomicFetchUdec = 98,
+        ScopedAtomicFetchUinc = 99,
+        ScopedAtomicXorFetch = 100,
     };
 
     AtomicExpr();
@@ -1212,18 +1628,43 @@ public:
     Expr* weak;
     QualifiedType valueType;
     AtomicOp op;
+    std::string opAsString;
     unsigned int numSubExprs;
     bool isVolatile;
     bool isCmpXChg;
+    bool hasVal1Operand;
     bool isOpenCL;
+    bool isHIP;
+    bool threadPrivateMemoryAtomicsAreUndefined;
     SourceLocation builtinLoc;
     SourceLocation rParenLoc;
 };
 
-class CS_API TypoExpr : public Expr
+class CS_API ArraySectionExpr : public Expr
 {
 public:
-    TypoExpr();
+    enum class ArraySectionType
+    {
+        OMPArraySection = 0,
+        OpenACCArraySection = 1
+    };
+
+    ArraySectionExpr();
+    QualifiedType elementType;
+    QualifiedType baseType;
+    bool isOMPArraySection;
+    bool isOpenACCArraySection;
+    SourceLocation colonLocFirst;
+    SourceLocation colonLocSecond;
+    SourceLocation rBracketLoc;
+    SourceLocation exprLoc;
+};
+
+class CS_API HLSLOutArgExpr : public Expr
+{
+public:
+    HLSLOutArgExpr();
+    bool isInOut;
 };
 
 class CS_API RecoveryExpr : public Expr
@@ -1239,6 +1680,7 @@ public:
     OverloadedOperatorKind _operator;
     bool isAssignmentOp;
     bool isComparisonOp;
+    bool isReversed;
     bool isInfixBinaryOp;
     SourceLocation operatorLoc;
     SourceLocation exprLoc;
@@ -1375,6 +1817,7 @@ public:
     bool isTypeOperand;
     Expr* exprOperand;
     SourceRange sourceRange;
+    bool hasNullCheck;
 };
 
 class CS_API MSPropertyRefExpr : public Expr
@@ -1412,6 +1855,7 @@ public:
     CXXThisExpr();
     SourceLocation location;
     bool implicit;
+    bool capturedByCopyInLambdaWithExplicitObjectParameter;
 };
 
 class CS_API CXXThrowExpr : public Expr
@@ -1449,14 +1893,6 @@ public:
 class CS_API CXXConstructExpr : public Expr
 {
 public:
-    enum class ConstructionKind
-    {
-        Complete = 0,
-        NonVirtualBase = 1,
-        VirtualBase = 2,
-        Delegating = 3
-    };
-
     CXXConstructExpr();
     CXXConstructExpr(StmtClass klass);
     VECTOR(Expr*, arguments)
@@ -1504,8 +1940,6 @@ public:
     unsigned int capture_size;
     SourceRange introducerRange;
     Method* callOperator;
-    FunctionTemplate* dependentCallOperator;
-    Expr* trailingRequiresClause;
     bool isGenericLambda;
     Stmt* body;
     bool isMutable;
@@ -1523,16 +1957,6 @@ public:
 class CS_API CXXNewExpr : public Expr
 {
 public:
-    enum class InitializationStyle
-    {
-        /// <summary>New-expression has no initializer as written.</summary>
-        NoInit = 0,
-        /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
-        CallInit = 1,
-        /// <summary>New-expression has a C++11 list-initializer.</summary>
-        ListInit = 2
-    };
-
     CXXNewExpr();
     VECTOR(Expr*, placement_arguments)
     QualifiedType allocatedType;
@@ -1540,11 +1964,12 @@ public:
     Function* operatorDelete;
     bool isArray;
     unsigned int numPlacementArgs;
+    unsigned int numImplicitArgs;
     bool isParenTypeId;
     SourceRange typeIdParens;
     bool isGlobalNew;
     bool hasInitializer;
-    InitializationStyle initializationStyle;
+    CXXNewInitializationStyle initializationStyle;
     CXXConstructExpr* constructExpr;
     SourceRange directInitRange;
     SourceRange sourceRange;
@@ -1579,7 +2004,9 @@ class CS_API TypeTraitExpr : public Expr
 {
 public:
     TypeTraitExpr();
-    bool value;
+    bool isStoredAsBoolean;
+    bool isStoredAsComparisonResult;
+    bool boolValue;
     unsigned int numArgs;
 };
 
@@ -1626,7 +2053,17 @@ class CS_API UnresolvedLookupExpr : public OverloadExpr
 public:
     UnresolvedLookupExpr();
     bool requiresADL;
-    bool isOverloaded;
+};
+
+class CS_API DependentTemplateIdExpr : public Expr
+{
+public:
+    DependentTemplateIdExpr();
+    SourceLocation nameLoc;
+    bool isConceptReference;
+    SourceLocation lAngleLoc;
+    SourceLocation rAngleLoc;
+    unsigned int numTemplateArgs;
 };
 
 class CS_API DependentScopeDeclRefExpr : public Expr
@@ -1722,6 +2159,21 @@ public:
     bool isPartiallySubstituted;
 };
 
+class CS_API PackIndexingExpr : public Expr
+{
+public:
+    PackIndexingExpr();
+    bool isFullySubstituted;
+    bool expandsToEmptyPack;
+    SourceLocation ellipsisLoc;
+    SourceLocation packLoc;
+    SourceLocation rSquareLoc;
+    Expr* packIdExpression;
+    Declaration* packDecl;
+    Expr* indexExpr;
+    Expr* selectedExpr;
+};
+
 class CS_API SubstNonTypeTemplateParmExpr : public Expr
 {
 public:
@@ -1730,7 +2182,8 @@ public:
     Expr* replacement;
     Declaration* associatedDecl;
     unsigned int index;
-    bool isReferenceParameter;
+    bool final;
+    QualifiedType parameterType;
 };
 
 class CS_API SubstNonTypeTemplateParmPackExpr : public Expr
@@ -1739,6 +2192,7 @@ public:
     SubstNonTypeTemplateParmPackExpr();
     Declaration* associatedDecl;
     unsigned int index;
+    bool final;
     SourceLocation parameterPackLocation;
     TemplateArgument argumentPack;
 };
@@ -1807,6 +2261,13 @@ public:
         Count = 5
     };
 
+    enum class SuspendReturnType
+    {
+        SuspendVoid = 0,
+        SuspendBool = 1,
+        SuspendHandle = 2
+    };
+
     CoroutineSuspendExpr();
     CoroutineSuspendExpr(StmtClass klass);
     Expr* commonExpr;
@@ -1815,6 +2276,7 @@ public:
     Expr* suspendExpr;
     Expr* resumeExpr;
     Expr* operand;
+    SuspendReturnType suspendReturnType;
     SourceLocation keywordLoc;
 };
 
@@ -1844,6 +2306,29 @@ class CS_API BuiltinBitCastExpr : public ExplicitCastExpr
 {
 public:
     BuiltinBitCastExpr();
+};
+
+class CS_API CXXReflectExpr : public Expr
+{
+public:
+    CXXReflectExpr();
+    SourceLocation operatorLoc;
+    ReflectionKind kind;
+};
+
+class CS_API CXXExpansionSelectExpr : public Expr
+{
+public:
+    enum class SubExpr
+    {
+        RANGE = 0,
+        INDEX = 1,
+        COUNT = 2
+    };
+
+    CXXExpansionSelectExpr();
+    InitListExpr* rangeExpr;
+    Expr* indexExpr;
 };
 
 }

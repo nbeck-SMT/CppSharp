@@ -71,7 +71,7 @@ FullExpr::FullExpr(StmtClass klass)
 
 ConstantExpr::ConstantExpr()
     : FullExpr(StmtClass::ConstantExpr)
-    , resultStorageKind(ConstantExpr::ResultStorageKind::None)
+    , resultStorageKind(ConstantResultStorageKind::None)
     , isImmediateInvocation(false)
     , hasAPValueResult(false)
 {
@@ -101,6 +101,7 @@ DeclRefExpr::DeclRefExpr()
     , isNonOdrUse(NonOdrUseReason::None)
     , refersToEnclosingVariableOrCapture(false)
     , isImmediateEscalating(false)
+    , isCapturedByCopyInLambdaWithExplicitObjectParameter(false)
 {
 }
 
@@ -115,14 +116,13 @@ FixedPointLiteral::FixedPointLiteral()
     : Expr(StmtClass::FixedPointLiteral)
     , location(SourceLocation())
     , scale(0)
-    , value(0)
 {
 }
 
 CharacterLiteral::CharacterLiteral()
     : Expr(StmtClass::CharacterLiteral)
     , location(SourceLocation())
-    , kind(CharacterLiteral::CharacterKind::Ascii)
+    , kind(CharacterLiteralKind::Ascii)
     , value(0)
 {
 }
@@ -147,7 +147,6 @@ StringLiteral::StringLiteral()
     , byteLength(0)
     , length(0)
     , charByteWidth(0)
-    , kind(StringLiteral::StringKind::Ordinary)
     , isOrdinary(false)
     , isWide(false)
     , isUTF8(false)
@@ -163,8 +162,14 @@ StringLiteral::StringLiteral()
 
 PredefinedExpr::PredefinedExpr()
     : Expr(StmtClass::PredefinedExpr)
-    , identKind(PredefinedExpr::IdentKind::Func)
+    , identKind(PredefinedIdentKind::Func)
     , isTransparent(false)
+    , location(SourceLocation())
+{
+}
+
+OpenACCAsteriskSizeExpr::OpenACCAsteriskSizeExpr()
+    : Expr(StmtClass::OpenACCAsteriskSizeExpr)
     , location(SourceLocation())
 {
 }
@@ -182,6 +187,7 @@ ParenExpr::ParenExpr()
     , subExpr(nullptr)
     , lParen(SourceLocation())
     , rParen(SourceLocation())
+    , isProducedByFoldExpansion(false)
 {
 }
 
@@ -231,6 +237,15 @@ ArraySubscriptExpr::ArraySubscriptExpr()
 {
 }
 
+MatrixSingleSubscriptExpr::MatrixSingleSubscriptExpr()
+    : Expr(StmtClass::MatrixSingleSubscriptExpr)
+    , base(nullptr)
+    , rowIdx(nullptr)
+    , exprLoc(SourceLocation())
+    , rBracketLoc(SourceLocation())
+{
+}
+
 MatrixSubscriptExpr::MatrixSubscriptExpr()
     : Expr(StmtClass::MatrixSubscriptExpr)
     , isIncomplete(false)
@@ -248,6 +263,8 @@ CallExpr::CallExpr()
     , aDLCallKind(CallExpr::ADLCallKind::NotADL)
     , usesADL(false)
     , hasStoredFPFeatures(false)
+    , usesMemberSyntax(false)
+    , coroElideSafe(false)
     , numArgs(0)
     , builtinCallee(0)
     , rParenLoc(SourceLocation())
@@ -261,6 +278,8 @@ CallExpr::CallExpr(StmtClass klass)
     , aDLCallKind(CallExpr::ADLCallKind::NotADL)
     , usesADL(false)
     , hasStoredFPFeatures(false)
+    , usesMemberSyntax(false)
+    , coroElideSafe(false)
     , numArgs(0)
     , builtinCallee(0)
     , rParenLoc(SourceLocation())
@@ -295,6 +314,7 @@ CompoundLiteralExpr::CompoundLiteralExpr()
     , initializer(nullptr)
     , fileScope(false)
     , lParenLoc(SourceLocation())
+    , hasStaticStorage(false)
 {
 }
 
@@ -307,6 +327,7 @@ CastExpr::CastExpr()
     , path_empty(false)
     , path_size(0)
     , hasStoredFPFeatures(false)
+    , changesVolatileQualification(false)
 {
 }
 
@@ -319,6 +340,7 @@ CastExpr::CastExpr(StmtClass klass)
     , path_empty(false)
     , path_size(0)
     , hasStoredFPFeatures(false)
+    , changesVolatileQualification(false)
 {
 }
 
@@ -368,6 +390,7 @@ BinaryOperator::BinaryOperator()
     , isCompoundAssignmentOp(false)
     , isShiftAssignOp(false)
     , hasStoredFPFeatures(false)
+    , hasExcludedOverflowPattern(false)
 {
 }
 
@@ -392,6 +415,7 @@ BinaryOperator::BinaryOperator(StmtClass klass)
     , isCompoundAssignmentOp(false)
     , isShiftAssignOp(false)
     , hasStoredFPFeatures(false)
+    , hasExcludedOverflowPattern(false)
 {
 }
 
@@ -468,6 +492,7 @@ ShuffleVectorExpr::ShuffleVectorExpr()
 
 ConvertVectorExpr::ConvertVectorExpr()
     : Expr(StmtClass::ConvertVectorExpr)
+    , hasStoredFPFeatures(false)
     , srcExpr(nullptr)
     , builtinLoc(SourceLocation())
     , rParenLoc(SourceLocation())
@@ -496,7 +521,9 @@ GNUNullExpr::GNUNullExpr()
 VAArgExpr::VAArgExpr()
     : Expr(StmtClass::VAArgExpr)
     , subExpr(nullptr)
+    , varargABI(VAArgExpr::VarArgKind::Std)
     , isMicrosoftABI(false)
+    , isZOSABI(false)
     , builtinLoc(SourceLocation())
     , rParenLoc(SourceLocation())
 {
@@ -504,15 +531,26 @@ VAArgExpr::VAArgExpr()
 
 SourceLocExpr::SourceLocExpr()
     : Expr(StmtClass::SourceLocExpr)
-    , identKind(SourceLocExpr::IdentKind::Function)
+    , identKind(SourceLocIdentKind::Function)
     , isIntType(false)
     , location(SourceLocation())
+{
+}
+
+EmbedExpr::EmbedExpr()
+    : Expr(StmtClass::EmbedExpr)
+    , location(SourceLocation())
+    , startingElementPos(0)
+    , dataElementCount(0)
 {
 }
 
 InitListExpr::InitListExpr()
     : Expr(StmtClass::InitListExpr)
     , numInits(0)
+    , numInitsWithEmbedExpanded(0)
+    , hasZeroInits(false)
+    , hasOneInit(false)
     , arrayFiller(nullptr)
     , hasArrayFiller(false)
     , hasDesignatedInit(false)
@@ -612,6 +650,15 @@ ExtVectorElementExpr::ExtVectorElementExpr()
 {
 }
 
+MatrixElementExpr::MatrixElementExpr()
+    : Expr(StmtClass::MatrixElementExpr)
+    , base(nullptr)
+    , accessorLoc(SourceLocation())
+    , numElements(0)
+    , containsDuplicateElements(false)
+{
+}
+
 BlockExpr::BlockExpr()
     : Expr(StmtClass::BlockExpr)
     , caretLocation(SourceLocation())
@@ -644,18 +691,35 @@ AtomicExpr::AtomicExpr()
     , val2(nullptr)
     , weak(nullptr)
     , valueType(QualifiedType())
-    , op(AtomicExpr::AtomicOp::C11AtomicInit)
+    , op(AtomicExpr::AtomicOp::AtomicAddFetch)
     , numSubExprs(0)
     , isVolatile(false)
     , isCmpXChg(false)
+    , hasVal1Operand(false)
     , isOpenCL(false)
+    , isHIP(false)
+    , threadPrivateMemoryAtomicsAreUndefined(false)
     , builtinLoc(SourceLocation())
     , rParenLoc(SourceLocation())
 {
 }
 
-TypoExpr::TypoExpr()
-    : Expr(StmtClass::TypoExpr)
+ArraySectionExpr::ArraySectionExpr()
+    : Expr(StmtClass::ArraySectionExpr)
+    , elementType(QualifiedType())
+    , baseType(QualifiedType())
+    , isOMPArraySection(false)
+    , isOpenACCArraySection(false)
+    , colonLocFirst(SourceLocation())
+    , colonLocSecond(SourceLocation())
+    , rBracketLoc(SourceLocation())
+    , exprLoc(SourceLocation())
+{
+}
+
+HLSLOutArgExpr::HLSLOutArgExpr()
+    : Expr(StmtClass::HLSLOutArgExpr)
+    , isInOut(false)
 {
 }
 
@@ -669,6 +733,7 @@ CXXOperatorCallExpr::CXXOperatorCallExpr()
     , _operator(OverloadedOperatorKind::None)
     , isAssignmentOp(false)
     , isComparisonOp(false)
+    , isReversed(false)
     , isInfixBinaryOp(false)
     , operatorLoc(SourceLocation())
     , exprLoc(SourceLocation())
@@ -781,6 +846,7 @@ CXXTypeidExpr::CXXTypeidExpr()
     , isTypeOperand(false)
     , exprOperand(nullptr)
     , sourceRange(SourceRange())
+    , hasNullCheck(false)
 {
 }
 
@@ -813,6 +879,7 @@ CXXThisExpr::CXXThisExpr()
     : Expr(StmtClass::CXXThisExpr)
     , location(SourceLocation())
     , implicit(false)
+    , capturedByCopyInLambdaWithExplicitObjectParameter(false)
 {
 }
 
@@ -901,8 +968,6 @@ LambdaExpr::LambdaExpr()
     , capture_size(0)
     , introducerRange(SourceRange())
     , callOperator(nullptr)
-    , dependentCallOperator(nullptr)
-    , trailingRequiresClause(nullptr)
     , isGenericLambda(false)
     , body(nullptr)
     , isMutable(false)
@@ -926,11 +991,12 @@ CXXNewExpr::CXXNewExpr()
     , operatorDelete(nullptr)
     , isArray(false)
     , numPlacementArgs(0)
+    , numImplicitArgs(0)
     , isParenTypeId(false)
     , typeIdParens(SourceRange())
     , isGlobalNew(false)
     , hasInitializer(false)
-    , initializationStyle(CXXNewExpr::InitializationStyle::NoInit)
+    , initializationStyle(CXXNewInitializationStyle::None)
     , constructExpr(nullptr)
     , directInitRange(SourceRange())
     , sourceRange(SourceRange())
@@ -964,7 +1030,9 @@ CXXPseudoDestructorExpr::CXXPseudoDestructorExpr()
 
 TypeTraitExpr::TypeTraitExpr()
     : Expr(StmtClass::TypeTraitExpr)
-    , value(false)
+    , isStoredAsBoolean(false)
+    , isStoredAsComparisonResult(false)
+    , boolValue(false)
     , numArgs(0)
 {
 }
@@ -1017,7 +1085,16 @@ OverloadExpr::OverloadExpr(StmtClass klass)
 UnresolvedLookupExpr::UnresolvedLookupExpr()
     : OverloadExpr(StmtClass::UnresolvedLookupExpr)
     , requiresADL(false)
-    , isOverloaded(false)
+{
+}
+
+DependentTemplateIdExpr::DependentTemplateIdExpr()
+    : Expr(StmtClass::DependentTemplateIdExpr)
+    , nameLoc(SourceLocation())
+    , isConceptReference(false)
+    , lAngleLoc(SourceLocation())
+    , rAngleLoc(SourceLocation())
+    , numTemplateArgs(0)
 {
 }
 
@@ -1107,13 +1184,28 @@ SizeOfPackExpr::SizeOfPackExpr()
 {
 }
 
+PackIndexingExpr::PackIndexingExpr()
+    : Expr(StmtClass::PackIndexingExpr)
+    , isFullySubstituted(false)
+    , expandsToEmptyPack(false)
+    , ellipsisLoc(SourceLocation())
+    , packLoc(SourceLocation())
+    , rSquareLoc(SourceLocation())
+    , packIdExpression(nullptr)
+    , packDecl(nullptr)
+    , indexExpr(nullptr)
+    , selectedExpr(nullptr)
+{
+}
+
 SubstNonTypeTemplateParmExpr::SubstNonTypeTemplateParmExpr()
     : Expr(StmtClass::SubstNonTypeTemplateParmExpr)
     , nameLoc(SourceLocation())
     , replacement(nullptr)
     , associatedDecl(nullptr)
     , index(0)
-    , isReferenceParameter(false)
+    , final(false)
+    , parameterType(QualifiedType())
 {
 }
 
@@ -1121,6 +1213,7 @@ SubstNonTypeTemplateParmPackExpr::SubstNonTypeTemplateParmPackExpr()
     : Expr(StmtClass::SubstNonTypeTemplateParmPackExpr)
     , associatedDecl(nullptr)
     , index(0)
+    , final(false)
     , parameterPackLocation(SourceLocation())
     , argumentPack(TemplateArgument())
 {
@@ -1173,6 +1266,7 @@ CoroutineSuspendExpr::CoroutineSuspendExpr()
     , suspendExpr(nullptr)
     , resumeExpr(nullptr)
     , operand(nullptr)
+    , suspendReturnType(CoroutineSuspendExpr::SuspendReturnType::SuspendVoid)
     , keywordLoc(SourceLocation())
 {
 }
@@ -1185,6 +1279,7 @@ CoroutineSuspendExpr::CoroutineSuspendExpr(StmtClass klass)
     , suspendExpr(nullptr)
     , resumeExpr(nullptr)
     , operand(nullptr)
+    , suspendReturnType(CoroutineSuspendExpr::SuspendReturnType::SuspendVoid)
     , keywordLoc(SourceLocation())
 {
 }
@@ -1210,6 +1305,20 @@ CoyieldExpr::CoyieldExpr()
 
 BuiltinBitCastExpr::BuiltinBitCastExpr()
     : ExplicitCastExpr(StmtClass::BuiltinBitCastExpr)
+{
+}
+
+CXXReflectExpr::CXXReflectExpr()
+    : Expr(StmtClass::CXXReflectExpr)
+    , operatorLoc(SourceLocation())
+    , kind(ReflectionKind::Null)
+{
+}
+
+CXXExpansionSelectExpr::CXXExpansionSelectExpr()
+    : Expr(StmtClass::CXXExpansionSelectExpr)
+    , rangeExpr(nullptr)
+    , indexExpr(nullptr)
 {
 }
 

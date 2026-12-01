@@ -17,10 +17,11 @@ namespace CppSharp.Passes
             if (!base.VisitDeclaration(decl))
                 return false;
 
-            if (decl.Comment == null)
+            // Clang does not parse the comments of invalid declarations.
+            var fullComment = decl.Comment?.FullComment;
+            if (fullComment == null)
                 return true;
 
-            var fullComment = decl.Comment.FullComment;
             VisitFull(fullComment);
             return true;
         }

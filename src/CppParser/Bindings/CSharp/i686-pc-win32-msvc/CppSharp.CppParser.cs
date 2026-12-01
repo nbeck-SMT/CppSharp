@@ -16243,141 +16243,169 @@ namespace CppSharp
             public enum StmtClass
             {
                 NoStmt = 0,
-                GCCAsmStmt = 1,
-                MSAsmStmt = 2,
-                BreakStmt = 3,
-                CXXCatchStmt = 4,
-                CXXForRangeStmt = 5,
-                CXXTryStmt = 6,
-                CapturedStmt = 7,
-                CompoundStmt = 8,
-                ContinueStmt = 9,
-                CoreturnStmt = 10,
-                CoroutineBodyStmt = 11,
-                DeclStmt = 12,
-                DoStmt = 13,
-                ForStmt = 14,
-                GotoStmt = 15,
-                IfStmt = 16,
-                IndirectGotoStmt = 17,
-                MSDependentExistsStmt = 18,
-                NullStmt = 19,
-                ReturnStmt = 99,
-                SEHExceptStmt = 100,
-                SEHFinallyStmt = 101,
-                SEHLeaveStmt = 102,
-                SEHTryStmt = 103,
-                CaseStmt = 104,
-                DefaultStmt = 105,
-                SwitchStmt = 106,
-                AttributedStmt = 107,
-                BinaryConditionalOperator = 108,
-                ConditionalOperator = 109,
-                AddrLabelExpr = 110,
-                ArrayInitIndexExpr = 111,
-                ArrayInitLoopExpr = 112,
-                ArraySubscriptExpr = 113,
-                ArrayTypeTraitExpr = 114,
-                AsTypeExpr = 115,
-                AtomicExpr = 116,
-                BinaryOperator = 117,
-                CompoundAssignOperator = 118,
-                BlockExpr = 119,
-                CXXBindTemporaryExpr = 120,
-                CXXBoolLiteralExpr = 121,
-                CXXConstructExpr = 122,
-                CXXTemporaryObjectExpr = 123,
-                CXXDefaultArgExpr = 124,
-                CXXDefaultInitExpr = 125,
-                CXXDeleteExpr = 126,
-                CXXDependentScopeMemberExpr = 127,
-                CXXFoldExpr = 128,
-                CXXInheritedCtorInitExpr = 129,
-                CXXNewExpr = 130,
-                CXXNoexceptExpr = 131,
-                CXXNullPtrLiteralExpr = 132,
-                CXXParenListInitExpr = 133,
-                CXXPseudoDestructorExpr = 134,
-                CXXRewrittenBinaryOperator = 135,
-                CXXScalarValueInitExpr = 136,
-                CXXStdInitializerListExpr = 137,
-                CXXThisExpr = 138,
-                CXXThrowExpr = 139,
-                CXXTypeidExpr = 140,
-                CXXUnresolvedConstructExpr = 141,
-                CXXUuidofExpr = 142,
-                CallExpr = 143,
-                CUDAKernelCallExpr = 144,
-                CXXMemberCallExpr = 145,
-                CXXOperatorCallExpr = 146,
-                UserDefinedLiteral = 147,
-                BuiltinBitCastExpr = 148,
-                CStyleCastExpr = 149,
-                CXXFunctionalCastExpr = 150,
-                CXXAddrspaceCastExpr = 151,
-                CXXConstCastExpr = 152,
-                CXXDynamicCastExpr = 153,
-                CXXReinterpretCastExpr = 154,
-                CXXStaticCastExpr = 155,
-                ImplicitCastExpr = 157,
-                CharacterLiteral = 158,
-                ChooseExpr = 159,
-                CompoundLiteralExpr = 160,
-                ConceptSpecializationExpr = 161,
-                ConvertVectorExpr = 162,
-                CoawaitExpr = 163,
-                CoyieldExpr = 164,
-                DeclRefExpr = 165,
-                DependentCoawaitExpr = 166,
-                DependentScopeDeclRefExpr = 167,
-                DesignatedInitExpr = 168,
-                DesignatedInitUpdateExpr = 169,
-                ExpressionTraitExpr = 170,
-                ExtVectorElementExpr = 171,
-                FixedPointLiteral = 172,
-                FloatingLiteral = 173,
-                ConstantExpr = 174,
-                ExprWithCleanups = 175,
-                FunctionParmPackExpr = 176,
-                GNUNullExpr = 177,
-                GenericSelectionExpr = 178,
-                ImaginaryLiteral = 179,
-                ImplicitValueInitExpr = 180,
-                InitListExpr = 181,
-                IntegerLiteral = 182,
-                LambdaExpr = 183,
-                MSPropertyRefExpr = 184,
-                MSPropertySubscriptExpr = 185,
-                MaterializeTemporaryExpr = 186,
-                MatrixSubscriptExpr = 187,
-                MemberExpr = 188,
-                NoInitExpr = 189,
-                OffsetOfExpr = 208,
-                OpaqueValueExpr = 209,
-                UnresolvedLookupExpr = 210,
-                UnresolvedMemberExpr = 211,
-                PackExpansionExpr = 212,
-                ParenExpr = 213,
-                ParenListExpr = 214,
-                PredefinedExpr = 215,
-                PseudoObjectExpr = 216,
-                RecoveryExpr = 217,
-                RequiresExpr = 218,
-                SYCLUniqueStableNameExpr = 219,
-                ShuffleVectorExpr = 220,
-                SizeOfPackExpr = 221,
-                SourceLocExpr = 222,
-                StmtExpr = 223,
-                StringLiteral = 224,
-                SubstNonTypeTemplateParmExpr = 225,
-                SubstNonTypeTemplateParmPackExpr = 226,
-                TypeTraitExpr = 227,
-                TypoExpr = 228,
-                UnaryExprOrTypeTraitExpr = 229,
-                UnaryOperator = 230,
-                VAArgExpr = 231,
-                LabelStmt = 232,
-                WhileStmt = 233
+                WhileStmt = 1,
+                LabelStmt = 2,
+                VAArgExpr = 3,
+                UnaryOperator = 4,
+                UnaryExprOrTypeTraitExpr = 5,
+                TypeTraitExpr = 6,
+                SubstNonTypeTemplateParmPackExpr = 7,
+                SubstNonTypeTemplateParmExpr = 8,
+                StringLiteral = 9,
+                StmtExpr = 10,
+                SourceLocExpr = 11,
+                SizeOfPackExpr = 12,
+                ShuffleVectorExpr = 13,
+                SYCLUniqueStableNameExpr = 14,
+                RequiresExpr = 15,
+                RecoveryExpr = 16,
+                PseudoObjectExpr = 17,
+                PredefinedExpr = 18,
+                ParenListExpr = 19,
+                ParenExpr = 20,
+                PackIndexingExpr = 21,
+                PackExpansionExpr = 22,
+                UnresolvedMemberExpr = 23,
+                UnresolvedLookupExpr = 24,
+                OpenACCAsteriskSizeExpr = 25,
+                OpaqueValueExpr = 26,
+                OffsetOfExpr = 27,
+                NoInitExpr = 45,
+                MemberExpr = 46,
+                MatrixSubscriptExpr = 47,
+                MatrixSingleSubscriptExpr = 48,
+                MatrixElementExpr = 49,
+                MaterializeTemporaryExpr = 50,
+                MSPropertySubscriptExpr = 51,
+                MSPropertyRefExpr = 52,
+                LambdaExpr = 53,
+                IntegerLiteral = 54,
+                InitListExpr = 55,
+                ImplicitValueInitExpr = 56,
+                ImaginaryLiteral = 57,
+                HLSLOutArgExpr = 58,
+                GenericSelectionExpr = 59,
+                GNUNullExpr = 60,
+                FunctionParmPackExpr = 61,
+                ExprWithCleanups = 62,
+                ConstantExpr = 63,
+                FloatingLiteral = 64,
+                FixedPointLiteral = 65,
+                ExtVectorElementExpr = 66,
+                ExpressionTraitExpr = 67,
+                EmbedExpr = 68,
+                DesignatedInitUpdateExpr = 69,
+                DesignatedInitExpr = 70,
+                DependentTemplateIdExpr = 71,
+                DependentScopeDeclRefExpr = 72,
+                DependentCoawaitExpr = 73,
+                DeclRefExpr = 74,
+                CoyieldExpr = 75,
+                CoawaitExpr = 76,
+                ConvertVectorExpr = 77,
+                ConceptSpecializationExpr = 78,
+                CompoundLiteralExpr = 79,
+                ChooseExpr = 80,
+                CharacterLiteral = 81,
+                ImplicitCastExpr = 82,
+                CXXStaticCastExpr = 84,
+                CXXReinterpretCastExpr = 85,
+                CXXDynamicCastExpr = 86,
+                CXXConstCastExpr = 87,
+                CXXAddrspaceCastExpr = 88,
+                CXXFunctionalCastExpr = 89,
+                CStyleCastExpr = 90,
+                BuiltinBitCastExpr = 91,
+                CallExpr = 92,
+                UserDefinedLiteral = 93,
+                CXXOperatorCallExpr = 94,
+                CXXMemberCallExpr = 95,
+                CUDAKernelCallExpr = 96,
+                CXXUuidofExpr = 97,
+                CXXUnresolvedConstructExpr = 98,
+                CXXTypeidExpr = 99,
+                CXXThrowExpr = 100,
+                CXXThisExpr = 101,
+                CXXStdInitializerListExpr = 102,
+                CXXScalarValueInitExpr = 103,
+                CXXRewrittenBinaryOperator = 104,
+                CXXReflectExpr = 105,
+                CXXPseudoDestructorExpr = 106,
+                CXXParenListInitExpr = 107,
+                CXXNullPtrLiteralExpr = 108,
+                CXXNoexceptExpr = 109,
+                CXXNewExpr = 110,
+                CXXInheritedCtorInitExpr = 111,
+                CXXFoldExpr = 112,
+                CXXExpansionSelectExpr = 113,
+                CXXDependentScopeMemberExpr = 114,
+                CXXDeleteExpr = 115,
+                CXXDefaultInitExpr = 116,
+                CXXDefaultArgExpr = 117,
+                CXXConstructExpr = 118,
+                CXXTemporaryObjectExpr = 119,
+                CXXBoolLiteralExpr = 120,
+                CXXBindTemporaryExpr = 121,
+                BlockExpr = 122,
+                BinaryOperator = 123,
+                CompoundAssignOperator = 124,
+                AtomicExpr = 125,
+                AsTypeExpr = 126,
+                ArrayTypeTraitExpr = 127,
+                ArraySubscriptExpr = 128,
+                ArraySectionExpr = 129,
+                ArrayInitLoopExpr = 130,
+                ArrayInitIndexExpr = 131,
+                AddrLabelExpr = 132,
+                ConditionalOperator = 133,
+                BinaryConditionalOperator = 134,
+                AttributedStmt = 135,
+                UnresolvedSYCLKernelCallStmt = 136,
+                SwitchStmt = 137,
+                DefaultStmt = 138,
+                CaseStmt = 139,
+                SYCLKernelCallStmt = 140,
+                SEHTryStmt = 141,
+                SEHLeaveStmt = 142,
+                SEHFinallyStmt = 143,
+                SEHExceptStmt = 144,
+                ReturnStmt = 145,
+                OpenACCWaitConstruct = 146,
+                OpenACCUpdateConstruct = 147,
+                OpenACCShutdownConstruct = 148,
+                OpenACCSetConstruct = 149,
+                OpenACCInitConstruct = 150,
+                OpenACCExitDataConstruct = 151,
+                OpenACCEnterDataConstruct = 152,
+                OpenACCCacheConstruct = 153,
+                OpenACCLoopConstruct = 154,
+                OpenACCHostDataConstruct = 155,
+                OpenACCDataConstruct = 156,
+                OpenACCComputeConstruct = 157,
+                OpenACCCombinedConstruct = 158,
+                OpenACCAtomicConstruct = 159,
+                NullStmt = 249,
+                MSDependentExistsStmt = 250,
+                ContinueStmt = 251,
+                BreakStmt = 252,
+                IndirectGotoStmt = 253,
+                IfStmt = 254,
+                GotoStmt = 255,
+                ForStmt = 256,
+                DoStmt = 257,
+                DeferStmt = 258,
+                DeclStmt = 259,
+                CoroutineBodyStmt = 260,
+                CoreturnStmt = 261,
+                CompoundStmt = 262,
+                CapturedStmt = 263,
+                CXXTryStmt = 264,
+                CXXForRangeStmt = 265,
+                CXXExpansionStmtPattern = 266,
+                CXXExpansionStmtInstantiation = 267,
+                CXXCatchStmt = 268,
+                MSAsmStmt = 269,
+                GCCAsmStmt = 270
             }
 
             /// <summary>
@@ -19125,16 +19153,172 @@ namespace CppSharp
                 }
             }
 
-            public unsafe partial class ContinueStmt : global::CppSharp.Parser.AST.Stmt, IDisposable
+            public unsafe partial class LoopControlStmt : global::CppSharp.Parser.AST.Stmt, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 24)]
+                [StructLayout(LayoutKind.Sequential, Size = 36)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
                     internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
                     internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
-                    internal global::CppSharp.Parser.SourceLocation.__Internal continueLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal kwLoc;
+                    internal byte isNamed;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal labelLoc;
+                    internal __IntPtr namedLoopOrSwitch;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0LoopControlStmt@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0LoopControlStmt@AST@CppParser@CppSharp@@QAE@W4StmtClass@123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance, global::CppSharp.Parser.AST.StmtClass klass);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0LoopControlStmt@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new LoopControlStmt __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new LoopControlStmt(native.ToPointer(), skipVTables);
+                }
+
+                internal static new LoopControlStmt __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (LoopControlStmt)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static LoopControlStmt __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new LoopControlStmt(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private LoopControlStmt(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected LoopControlStmt(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public LoopControlStmt()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.LoopControlStmt.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public LoopControlStmt(global::CppSharp.Parser.AST.StmtClass klass)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.LoopControlStmt.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance, klass);
+                }
+
+                public LoopControlStmt(global::CppSharp.Parser.AST.LoopControlStmt _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.LoopControlStmt.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.LoopControlStmt.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.LoopControlStmt.__Internal*) _0.__Instance);
+                }
+
+                public static implicit operator global::CppSharp.Parser.AST.LoopControlStmt(global::CppSharp.Parser.AST.StmtClass klass)
+                {
+                    return new global::CppSharp.Parser.AST.LoopControlStmt(klass);
+                }
+
+                public global::CppSharp.Parser.SourceLocation KwLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->kwLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->kwLoc = value.__Instance;
+                    }
+                }
+
+                public bool IsNamed
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isNamed != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isNamed = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation LabelLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->labelLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->labelLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Stmt NamedLoopOrSwitch
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Stmt.__GetOrCreateInstance(((__Internal*)__Instance)->namedLoopOrSwitch, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->namedLoopOrSwitch = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+            }
+
+            public unsafe partial class ContinueStmt : global::CppSharp.Parser.AST.LoopControlStmt, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 36)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal kwLoc;
+                    internal byte isNamed;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal labelLoc;
+                    internal __IntPtr namedLoopOrSwitch;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ContinueStmt@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -19203,31 +19387,21 @@ namespace CppSharp
                     __RecordNativeToManagedMapping(__Instance, this);
                     *((global::CppSharp.Parser.AST.ContinueStmt.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.ContinueStmt.__Internal*) _0.__Instance);
                 }
-
-                public global::CppSharp.Parser.SourceLocation ContinueLoc
-                {
-                    get
-                    {
-                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->continueLoc);
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->continueLoc = value.__Instance;
-                    }
-                }
             }
 
-            public unsafe partial class BreakStmt : global::CppSharp.Parser.AST.Stmt, IDisposable
+            public unsafe partial class BreakStmt : global::CppSharp.Parser.AST.LoopControlStmt, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 24)]
+                [StructLayout(LayoutKind.Sequential, Size = 36)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
                     internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
                     internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
-                    internal global::CppSharp.Parser.SourceLocation.__Internal breakLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal kwLoc;
+                    internal byte isNamed;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal labelLoc;
+                    internal __IntPtr namedLoopOrSwitch;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0BreakStmt@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -19295,19 +19469,6 @@ namespace CppSharp
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
                     *((global::CppSharp.Parser.AST.BreakStmt.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.BreakStmt.__Internal*) _0.__Instance);
-                }
-
-                public global::CppSharp.Parser.SourceLocation BreakLoc
-                {
-                    get
-                    {
-                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->breakLoc);
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->breakLoc = value.__Instance;
-                    }
                 }
             }
 
@@ -19415,6 +19576,114 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->returnLoc = value.__Instance;
+                    }
+                }
+            }
+
+            public unsafe partial class DeferStmt : global::CppSharp.Parser.AST.Stmt, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 28)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal deferLoc;
+                    internal __IntPtr body;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DeferStmt@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DeferStmt@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new DeferStmt __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new DeferStmt(native.ToPointer(), skipVTables);
+                }
+
+                internal static new DeferStmt __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (DeferStmt)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static DeferStmt __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new DeferStmt(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private DeferStmt(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected DeferStmt(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public DeferStmt()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DeferStmt.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public DeferStmt(global::CppSharp.Parser.AST.DeferStmt _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DeferStmt.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.DeferStmt.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.DeferStmt.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.SourceLocation DeferLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->deferLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->deferLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Stmt Body
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Stmt.__GetOrCreateInstance(((__Internal*)__Instance)->body, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->body = value is null ? __IntPtr.Zero : value.__Instance;
                     }
                 }
             }
@@ -19722,7 +19991,7 @@ namespace CppSharp
 
             public unsafe partial class GCCAsmStmt : global::CppSharp.Parser.AST.AsmStmt, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 92)]
+                [StructLayout(LayoutKind.Sequential, Size = 120)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -19740,6 +20009,8 @@ namespace CppSharp
                     internal uint numClobbers;
                     internal global::Std.Vector.__Internalc__N_std_S_vector_____N_CppSharp_N_CppParser_N_AST_S_AddrLabelExpr___N_std_S_allocator__S0_ labels;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
+                    internal __IntPtr asmStringExpr;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C asmString;
                     internal byte isAsmGoto;
                     internal uint numLabels;
 
@@ -20071,6 +20342,34 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->rParenLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr AsmStringExpr
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->asmStringExpr, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->asmStringExpr = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public string AsmString
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->asmString));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->asmString), value);
                     }
                 }
 
@@ -22359,6 +22658,458 @@ namespace CppSharp
                     }
                 }
             }
+
+            public unsafe partial class CXXExpansionStmtPattern : global::CppSharp.Parser.AST.Stmt, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 72)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal lParenLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal colonLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
+                    internal global::CppSharp.Parser.AST.CXXExpansionStmtPattern.ExpansionStmtKind kind;
+                    internal byte isDependent;
+                    internal byte isEnumerating;
+                    internal byte isIterating;
+                    internal byte isDestructuring;
+                    internal uint numSubStmts;
+                    internal __IntPtr init;
+                    internal __IntPtr body;
+                    internal __IntPtr rangeVarStmt;
+                    internal __IntPtr beginVarStmt;
+                    internal __IntPtr iterVarStmt;
+                    internal __IntPtr decompositionDeclStmt;
+                    internal __IntPtr expansionInitializer;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionStmtPattern@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionStmtPattern@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                public enum ExpansionStmtKind : byte
+                {
+                    Enumerating = 0,
+                    Iterating = 1,
+                    Destructuring = 2,
+                    Dependent = 3
+                }
+
+                /// <summary>Substatements of an unexpanded expansion statement.</summary>
+                /// <remarks>
+                /// <para><para>'INIT', 'VAR', and 'BODY' are common to all kinds of expansion statements;</para></para>
+                /// <para><para>the former may be null if there is no init-statement.</para></para>
+                /// <para><para>Depending on the kind of expansion statement, we may have to store</para></para>
+                /// <para><para>additional sub-statements, the first of which is denoted by</para></para>
+                /// <para><para>'FIRST_CHILD_STATEMENT'.</para></para>
+                /// <para><para>All of the sub-statements are allocated as 'TrailingObjects' so we can</para></para>
+                /// <para><para>return a single contiguous range from 'children()'.</para></para>
+                /// </remarks>
+                public enum SubStmt
+                {
+                    INIT = 0,
+                    VAR = 1,
+                    BODY = 2,
+                    FIRST_CHILD_STMT = 3,
+                    COUNT_Enumerating = 3,
+                    EXPANSION_INITIALIZER = 3,
+                    COUNT_Dependent = 4,
+                    DECOMP_DECL = 3,
+                    COUNT_Destructuring = 4,
+                    RANGE = 3,
+                    BEGIN = 4,
+                    ITER = 5,
+                    COUNT_Iterating = 6
+                }
+
+                internal static new CXXExpansionStmtPattern __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new CXXExpansionStmtPattern(native.ToPointer(), skipVTables);
+                }
+
+                internal static new CXXExpansionStmtPattern __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (CXXExpansionStmtPattern)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static CXXExpansionStmtPattern __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new CXXExpansionStmtPattern(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private CXXExpansionStmtPattern(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected CXXExpansionStmtPattern(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public CXXExpansionStmtPattern()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionStmtPattern.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public CXXExpansionStmtPattern(global::CppSharp.Parser.AST.CXXExpansionStmtPattern _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionStmtPattern.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.CXXExpansionStmtPattern.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.CXXExpansionStmtPattern.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.SourceLocation LParenLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->lParenLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->lParenLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation ColonLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->colonLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->colonLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation RParenLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->rParenLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rParenLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.CXXExpansionStmtPattern.ExpansionStmtKind Kind
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->kind;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->kind = value;
+                    }
+                }
+
+                public bool IsDependent
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isDependent != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isDependent = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsEnumerating
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isEnumerating != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isEnumerating = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsIterating
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isIterating != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isIterating = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsDestructuring
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isDestructuring != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isDestructuring = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public uint NumSubStmts
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numSubStmts;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numSubStmts = value;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Stmt Init
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Stmt.__GetOrCreateInstance(((__Internal*)__Instance)->init, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->init = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Stmt Body
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Stmt.__GetOrCreateInstance(((__Internal*)__Instance)->body, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->body = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.DeclStmt RangeVarStmt
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.DeclStmt.__GetOrCreateInstance(((__Internal*)__Instance)->rangeVarStmt, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rangeVarStmt = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.DeclStmt BeginVarStmt
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.DeclStmt.__GetOrCreateInstance(((__Internal*)__Instance)->beginVarStmt, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->beginVarStmt = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.DeclStmt IterVarStmt
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.DeclStmt.__GetOrCreateInstance(((__Internal*)__Instance)->iterVarStmt, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->iterVarStmt = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Stmt DecompositionDeclStmt
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Stmt.__GetOrCreateInstance(((__Internal*)__Instance)->decompositionDeclStmt, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->decompositionDeclStmt = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr ExpansionInitializer
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->expansionInitializer, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->expansionInitializer = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+            }
+
+            public unsafe partial class CXXExpansionStmtInstantiation : global::CppSharp.Parser.AST.Stmt, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 28)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal uint numSubStmts;
+                    internal byte shouldApplyLifetimeExtensionToPreamble;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionStmtInstantiation@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionStmtInstantiation@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new CXXExpansionStmtInstantiation __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new CXXExpansionStmtInstantiation(native.ToPointer(), skipVTables);
+                }
+
+                internal static new CXXExpansionStmtInstantiation __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (CXXExpansionStmtInstantiation)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static CXXExpansionStmtInstantiation __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new CXXExpansionStmtInstantiation(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private CXXExpansionStmtInstantiation(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected CXXExpansionStmtInstantiation(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public CXXExpansionStmtInstantiation()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionStmtInstantiation.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public CXXExpansionStmtInstantiation(global::CppSharp.Parser.AST.CXXExpansionStmtInstantiation _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionStmtInstantiation.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.CXXExpansionStmtInstantiation.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.CXXExpansionStmtInstantiation.__Internal*) _0.__Instance);
+                }
+
+                public uint NumSubStmts
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numSubStmts;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numSubStmts = value;
+                    }
+                }
+
+                public bool ShouldApplyLifetimeExtensionToPreamble
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->shouldApplyLifetimeExtensionToPreamble != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->shouldApplyLifetimeExtensionToPreamble = (byte) (value ? 1 : 0);
+                    }
+                }
+            }
         }
     }
 }
@@ -22384,94 +23135,6 @@ namespace CppSharp
                 TypeValueInstantiation = 14,
                 ErrorDependent = 26,
                 LLVM_BITMASK_LARGEST_ENUMERATOR = 16
-            }
-
-            /// <summary>CastKind - The kind of operation required for a conversion.</summary>
-            public enum CastKind
-            {
-                Dependent = 0,
-                BitCast = 1,
-                LValueBitCast = 2,
-                LValueToRValueBitCast = 3,
-                LValueToRValue = 4,
-                NoOp = 5,
-                BaseToDerived = 6,
-                DerivedToBase = 7,
-                UncheckedDerivedToBase = 8,
-                Dynamic = 9,
-                ToUnion = 10,
-                ArrayToPointerDecay = 11,
-                FunctionToPointerDecay = 12,
-                NullToPointer = 13,
-                NullToMemberPointer = 14,
-                BaseToDerivedMemberPointer = 15,
-                DerivedToBaseMemberPointer = 16,
-                MemberPointerToBoolean = 17,
-                ReinterpretMemberPointer = 18,
-                UserDefinedConversion = 19,
-                ConstructorConversion = 20,
-                IntegralToPointer = 21,
-                PointerToIntegral = 22,
-                PointerToBoolean = 23,
-                ToVoid = 24,
-                MatrixCast = 25,
-                VectorSplat = 26,
-                IntegralCast = 27,
-                IntegralToBoolean = 28,
-                IntegralToFloating = 29,
-                FloatingToFixedPoint = 30,
-                FixedPointToFloating = 31,
-                FixedPointCast = 32,
-                FixedPointToIntegral = 33,
-                IntegralToFixedPoint = 34,
-                FixedPointToBoolean = 35,
-                FloatingToIntegral = 36,
-                FloatingToBoolean = 37,
-                BooleanToSignedIntegral = 38,
-                FloatingCast = 39,
-                CPointerToObjCPointerCast = 40,
-                BlockPointerToObjCPointerCast = 41,
-                AnyPointerToBlockPointerCast = 42,
-                ObjCObjectLValueCast = 43,
-                FloatingRealToComplex = 44,
-                FloatingComplexToReal = 45,
-                FloatingComplexToBoolean = 46,
-                FloatingComplexCast = 47,
-                FloatingComplexToIntegralComplex = 48,
-                IntegralRealToComplex = 49,
-                IntegralComplexToReal = 50,
-                IntegralComplexToBoolean = 51,
-                IntegralComplexCast = 52,
-                IntegralComplexToFloatingComplex = 53,
-                ARCProduceObject = 54,
-                ARCConsumeObject = 55,
-                ARCReclaimReturnedObject = 56,
-                ARCExtendBlockObject = 57,
-                AtomicToNonAtomic = 58,
-                NonAtomicToAtomic = 59,
-                CopyAndAutoreleaseBlockObject = 60,
-                BuiltinFnToFnPtr = 61,
-                ZeroToOCLOpaqueType = 62,
-                AddressSpaceConversion = 63,
-                IntToOCLSampler = 64
-            }
-
-            public enum UnaryOperatorKind
-            {
-                PostInc = 0,
-                PostDec = 1,
-                PreInc = 2,
-                PreDec = 3,
-                AddrOf = 4,
-                Deref = 5,
-                Plus = 6,
-                Minus = 7,
-                Not = 8,
-                LNot = 9,
-                Real = 10,
-                Imag = 11,
-                Extension = 12,
-                Coawait = 13
             }
 
             public enum BinaryOperatorKind
@@ -22509,6 +23172,474 @@ namespace CppSharp
                 XorAssign = 30,
                 OrAssign = 31,
                 Comma = 32
+            }
+
+            /// <summary>CastKind - The kind of operation required for a conversion.</summary>
+            public enum CastKind
+            {
+                /// <summary>
+                /// <para><para>CK_Dependent - A conversion which cannot yet be analyzed because</para></para>
+                /// <para><para>either the expression or target type is dependent.  These are</para></para>
+                /// <para><para>created only for explicit casts; dependent ASTs aren't required</para></para>
+                /// <para><para>to even approximately type-check.</para></para>
+                /// <para><para>(T*) malloc(sizeof(T))</para></para>
+                /// <para><para>reinterpret_cast_t&gt;(A&gt;::alloc());</para></para>
+                /// </summary>
+                Dependent = 0,
+                /// <summary>
+                /// <para><para>CK_BitCast - A conversion which causes a bit pattern of one type</para></para>
+                /// <para><para>to be reinterpreted as a bit pattern of another type.  Generally</para></para>
+                /// <para><para>the operands must have equivalent size and unrelated types.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>The pointer conversion char* -&gt;int* is a bitcast.  A conversion</para></para>
+                /// <para><para>from any pointer type to a C pointer type is a bitcast unless</para></para>
+                /// <para><para>it's actually BaseToDerived or DerivedToBase.  A conversion to a</para></para>
+                /// <para><para>block pointer or ObjC pointer type is a bitcast only if the</para></para>
+                /// <para><para>operand has the same type kind; otherwise, it's one of the</para></para>
+                /// <para><para>specialized casts below.</para></para>
+                /// <para><para>Vector coercions are bitcasts.</para></para>
+                /// </remarks>
+                BitCast = 1,
+                /// <summary>
+                /// <para><para>CK_LValueBitCast - A conversion which reinterprets the address of</para></para>
+                /// <para><para>an l-value as an l-value of a different kind.  Used for</para></para>
+                /// <para><para>reinterpret_casts of l-value expressions to reference types.</para></para>
+                /// <para><para>bool b; reinterpret_cast&amp;&gt;(b) = 'a';</para></para>
+                /// </summary>
+                LValueBitCast = 2,
+                /// <summary>
+                /// <para><para>CK_LValueToRValueBitCast - A conversion that causes us to reinterpret the</para></para>
+                /// <para><para>object representation of an lvalue as an rvalue. Created by</para></para>
+                /// <para><para>__builtin_bit_cast.</para></para>
+                /// </summary>
+                LValueToRValueBitCast = 3,
+                /// <summary>
+                /// <para><para>CK_LValueToRValue - A conversion which causes the extraction of</para></para>
+                /// <para><para>an r-value from the operand gl-value.  The result of an r-value</para></para>
+                /// <para><para>conversion is always unqualified.</para></para>
+                /// </summary>
+                LValueToRValue = 4,
+                /// <summary>
+                /// <para><para>CK_NoOp - A conversion which does not affect the type other than</para></para>
+                /// <para><para>(possibly) adding qualifiers or removing noexcept.</para></para>
+                /// <para><para>int    -&gt;int</para></para>
+                /// <para><para>char** -&gt;const char * const *</para></para>
+                /// <para><para>int[1] -&gt;int[]</para></para>
+                /// <para><para>void () noexcept -&gt;void ()</para></para>
+                /// </summary>
+                NoOp = 5,
+                /// <summary>
+                /// <para><para>CK_BaseToDerived - A conversion from a C++ class pointer/reference</para></para>
+                /// <para><para>to a derived class pointer/reference.</para></para>
+                /// <para><para>B *b = static_cast*&gt;(a);</para></para>
+                /// </summary>
+                BaseToDerived = 6,
+                /// <summary>
+                /// <para><para>CK_DerivedToBase - A conversion from a C++ class pointer</para></para>
+                /// <para><para>to a base class pointer.</para></para>
+                /// <para><para>A *a = new B();</para></para>
+                /// </summary>
+                DerivedToBase = 7,
+                /// <summary>
+                /// <para><para>CK_UncheckedDerivedToBase - A conversion from a C++ class</para></para>
+                /// <para><para>pointer/reference to a base class that can assume that the</para></para>
+                /// <para><para>derived pointer is not null.</para></para>
+                /// <para><para>const A &amp;a= B();</para></para>
+                /// <para><para>b-&gt;method_from_a();</para></para>
+                /// </summary>
+                UncheckedDerivedToBase = 8,
+                /// <summary>CK_Dynamic - A C++ dynamic_cast.</summary>
+                Dynamic = 9,
+                /// <summary>
+                /// <para><para>CK_ToUnion - The GCC cast-to-union extension.</para></para>
+                /// <para><para>int   -&gt;union { int x; float y; }</para></para>
+                /// <para><para>float -&gt;union { int x; float y; }</para></para>
+                /// </summary>
+                ToUnion = 10,
+                /// <summary>
+                /// <para><para>CK_ArrayToPointerDecay - Array to pointer decay.</para></para>
+                /// <para><para>int[10] -&gt;int*</para></para>
+                /// <para><para>char[5][6] -&gt;char(*)[6]</para></para>
+                /// </summary>
+                ArrayToPointerDecay = 11,
+                /// <summary>
+                /// <para><para>CK_FunctionToPointerDecay - Function to pointer decay.</para></para>
+                /// <para><para>void(int) -&gt;void(*)(int)</para></para>
+                /// </summary>
+                FunctionToPointerDecay = 12,
+                /// <summary>
+                /// <para><para>CK_NullToPointer - Null pointer constant to pointer, ObjC</para></para>
+                /// <para><para>pointer, block pointer, or std::nullptr_t.</para></para>
+                /// <para><para>(void*) 0</para></para>
+                /// <para><para>void (^block)() = 0;</para></para>
+                /// </summary>
+                NullToPointer = 13,
+                /// <summary>
+                /// <para><para>CK_NullToMemberPointer - Null pointer constant to member pointer.</para></para>
+                /// <para><para>int A::*mptr = 0;</para></para>
+                /// <para><para>int (A::*fptr)(int) = nullptr;</para></para>
+                /// </summary>
+                NullToMemberPointer = 14,
+                /// <summary>
+                /// <para><para>CK_BaseToDerivedMemberPointer - Member pointer in base class to</para></para>
+                /// <para><para>member pointer in derived class.</para></para>
+                /// <para><para>int B::*mptr = &amp;A::member;</para></para>
+                /// </summary>
+                BaseToDerivedMemberPointer = 15,
+                /// <summary>
+                /// <para><para>CK_DerivedToBaseMemberPointer - Member pointer in derived class to</para></para>
+                /// <para><para>member pointer in base class.</para></para>
+                /// <para><para>int A::*mptr = static_castA::*&gt;(&amp;B::member);</para></para>
+                /// </summary>
+                DerivedToBaseMemberPointer = 16,
+                /// <summary>
+                /// <para><para>CK_MemberPointerToBoolean - Member pointer to boolean.  A check</para></para>
+                /// <para><para>against the null member pointer.</para></para>
+                /// </summary>
+                MemberPointerToBoolean = 17,
+                /// <summary>
+                /// <para><para>CK_ReinterpretMemberPointer - Reinterpret a member pointer as a</para></para>
+                /// <para><para>different kind of member pointer.  C++ forbids this from</para></para>
+                /// <para><para>crossing between function and object types, but otherwise does</para></para>
+                /// <para><para>not restrict it.  However, the only operation that is permitted</para></para>
+                /// <para><para>on a &quot;punned&quot;member pointer is casting it back to the original</para></para>
+                /// <para><para>type, which is required to be a lossless operation (although</para></para>
+                /// <para><para>many ABIs do not guarantee this on all possible intermediate types).</para></para>
+                /// </summary>
+                ReinterpretMemberPointer = 18,
+                /// <summary>
+                /// <para><para>CK_UserDefinedConversion - Conversion using a user defined type</para></para>
+                /// <para><para>conversion function.</para></para>
+                /// <para><para>struct A { operator int(); }; int i = int(A());</para></para>
+                /// </summary>
+                UserDefinedConversion = 19,
+                /// <summary>
+                /// <para><para>CK_ConstructorConversion - Conversion by constructor.</para></para>
+                /// <para><para>struct A { A(int); }; A a = A(10);</para></para>
+                /// </summary>
+                ConstructorConversion = 20,
+                /// <summary>
+                /// <para><para>CK_IntegralToPointer - Integral to pointer.  A special kind of</para></para>
+                /// <para><para>reinterpreting conversion.  Applies to normal, ObjC, and block</para></para>
+                /// <para><para>pointers.</para></para>
+                /// <para><para>(char*) 0x1001aab0</para></para>
+                /// <para><para>reinterpret_cast*&gt;(0)</para></para>
+                /// </summary>
+                IntegralToPointer = 21,
+                /// <summary>
+                /// <para><para>CK_PointerToIntegral - Pointer to integral.  A special kind of</para></para>
+                /// <para><para>reinterpreting conversion.  Applies to normal, ObjC, and block</para></para>
+                /// <para><para>pointers.</para></para>
+                /// <para><para>(intptr_t) &quot;help!&quot;</para></para>
+                /// </summary>
+                PointerToIntegral = 22,
+                /// <summary>
+                /// <para><para>CK_PointerToBoolean - Pointer to boolean conversion.  A check</para></para>
+                /// <para><para>against null.  Applies to normal, ObjC, and block pointers.</para></para>
+                /// </summary>
+                PointerToBoolean = 23,
+                /// <summary>
+                /// <para><para>CK_ToVoid - Cast to void, discarding the computed value.</para></para>
+                /// <para><para>(void) malloc(2048)</para></para>
+                /// </summary>
+                ToVoid = 24,
+                /// <summary>CK_MatrixCast - A cast between matrix types of the same dimensions.</summary>
+                MatrixCast = 25,
+                /// <summary>
+                /// <para><para>CK_VectorSplat - A conversion from an arithmetic type to a</para></para>
+                /// <para><para>vector of that element type.  Fills all elements (&quot;splats&quot;) with</para></para>
+                /// <para><para>the source value.</para></para>
+                /// <para><para>__attribute__((ext_vector_type(4))) int v = 5;</para></para>
+                /// </summary>
+                VectorSplat = 26,
+                /// <summary>
+                /// <para><para>CK_IntegralCast - A cast between integral types (other than to</para></para>
+                /// <para><para>boolean).  Variously a bitcast, a truncation, a sign-extension,</para></para>
+                /// <para><para>or a zero-extension.</para></para>
+                /// <para><para>long l = 5;</para></para>
+                /// <para><para>(unsigned) i</para></para>
+                /// </summary>
+                IntegralCast = 27,
+                /// <summary>
+                /// <para><para>CK_IntegralToBoolean - Integral to boolean.  A check against zero.</para></para>
+                /// <para><para>(bool) i</para></para>
+                /// </summary>
+                IntegralToBoolean = 28,
+                /// <summary>
+                /// <para><para>CK_IntegralToFloating - Integral to floating point.</para></para>
+                /// <para><para>float f = i;</para></para>
+                /// </summary>
+                IntegralToFloating = 29,
+                /// <summary>
+                /// <para><para>CK_FloatingToFixedPoint - Floating to fixed point.</para></para>
+                /// <para><para>_Accum a = f;</para></para>
+                /// </summary>
+                FloatingToFixedPoint = 30,
+                /// <summary>
+                /// <para><para>CK_FixedPointToFloating - Fixed point to floating.</para></para>
+                /// <para><para>(float) 2.5k</para></para>
+                /// </summary>
+                FixedPointToFloating = 31,
+                /// <summary>
+                /// <para><para>CK_FixedPointCast - Fixed point to fixed point.</para></para>
+                /// <para><para>(_Accum) 0.5r</para></para>
+                /// </summary>
+                FixedPointCast = 32,
+                /// <summary>
+                /// <para><para>CK_FixedPointToIntegral - Fixed point to integral.</para></para>
+                /// <para><para>(int) 2.0k</para></para>
+                /// </summary>
+                FixedPointToIntegral = 33,
+                /// <summary>
+                /// <para><para>CK_IntegralToFixedPoint - Integral to a fixed point.</para></para>
+                /// <para><para>(_Accum) 2</para></para>
+                /// </summary>
+                IntegralToFixedPoint = 34,
+                /// <summary>
+                /// <para><para>CK_FixedPointToBoolean - Fixed point to boolean.</para></para>
+                /// <para><para>(bool) 0.5r</para></para>
+                /// </summary>
+                FixedPointToBoolean = 35,
+                /// <summary>
+                /// <para><para>CK_FloatingToIntegral - Floating point to integral.  Rounds</para></para>
+                /// <para><para>towards zero, discarding any fractional component.</para></para>
+                /// <para><para>(int) f</para></para>
+                /// </summary>
+                FloatingToIntegral = 36,
+                /// <summary>
+                /// <para><para>CK_FloatingToBoolean - Floating point to boolean.</para></para>
+                /// <para><para>(bool) f</para></para>
+                /// </summary>
+                FloatingToBoolean = 37,
+                /// <summary>
+                /// <para><para>CK_FloatingToBoolean - Floating point to boolean.</para></para>
+                /// <para><para>(bool) f</para></para>
+                /// </summary>
+                BooleanToSignedIntegral = 38,
+                /// <summary>
+                /// <para><para>CK_FloatingCast - Casting between floating types of different size.</para></para>
+                /// <para><para>(double) f</para></para>
+                /// <para><para>(float) ld</para></para>
+                /// </summary>
+                FloatingCast = 39,
+                /// <summary>
+                /// <para><para>CK_CPointerToObjCPointerCast - Casting a C pointer kind to an</para></para>
+                /// <para><para>Objective-C pointer.</para></para>
+                /// </summary>
+                CPointerToObjCPointerCast = 40,
+                /// <summary>
+                /// <para><para>CK_BlockPointerToObjCPointerCast - Casting a block pointer to an</para></para>
+                /// <para><para>ObjC pointer.</para></para>
+                /// </summary>
+                BlockPointerToObjCPointerCast = 41,
+                /// <summary>
+                /// <para><para>CK_AnyPointerToBlockPointerCast - Casting any non-block pointer</para></para>
+                /// <para><para>to a block pointer.  Block-to-block casts are bitcasts.</para></para>
+                /// </summary>
+                AnyPointerToBlockPointerCast = 42,
+                /// <summary>
+                /// <para><para>Converting between two Objective-C object types, which</para></para>
+                /// <para><para>can occur when performing reference binding to an Objective-C</para></para>
+                /// <para><para>object.</para></para>
+                /// </summary>
+                ObjCObjectLValueCast = 43,
+                /// <summary>
+                /// <para><para>A conversion of a floating point real to a floating point</para></para>
+                /// <para><para>complex of the original type.  Injects the value as the real</para></para>
+                /// <para><para>component with a zero imaginary component.</para></para>
+                /// <para><para>float -&gt;_Complex float</para></para>
+                /// </summary>
+                FloatingRealToComplex = 44,
+                /// <summary>
+                /// <para><para>Converts a floating point complex to floating point real</para></para>
+                /// <para><para>of the source's element type.  Just discards the imaginary</para></para>
+                /// <para><para>component.</para></para>
+                /// <para><para>_Complex long double -&gt;long double</para></para>
+                /// </summary>
+                FloatingComplexToReal = 45,
+                /// <summary>
+                /// <para><para>Converts a floating point complex to bool by comparing</para></para>
+                /// <para><para>against 0+0i.</para></para>
+                /// </summary>
+                FloatingComplexToBoolean = 46,
+                /// <summary>
+                /// <para><para>Converts between different floating point complex types.</para></para>
+                /// <para><para>_Complex float -&gt;_Complex double</para></para>
+                /// </summary>
+                FloatingComplexCast = 47,
+                /// <summary>
+                /// <para><para>Converts from a floating complex to an integral complex.</para></para>
+                /// <para><para>_Complex float -&gt;_Complex int</para></para>
+                /// </summary>
+                FloatingComplexToIntegralComplex = 48,
+                /// <summary>
+                /// <para><para>Converts from an integral real to an integral complex</para></para>
+                /// <para><para>whose element type matches the source.  Injects the value as</para></para>
+                /// <para><para>the real component with a zero imaginary component.</para></para>
+                /// <para><para>long -&gt;_Complex long</para></para>
+                /// </summary>
+                IntegralRealToComplex = 49,
+                /// <summary>
+                /// <para><para>Converts an integral complex to an integral real of the</para></para>
+                /// <para><para>source's element type by discarding the imaginary component.</para></para>
+                /// <para><para>_Complex short -&gt;short</para></para>
+                /// </summary>
+                IntegralComplexToReal = 50,
+                /// <summary>
+                /// <para><para>Converts an integral complex to bool by comparing against</para></para>
+                /// <para><para>0+0i.</para></para>
+                /// </summary>
+                IntegralComplexToBoolean = 51,
+                /// <summary>
+                /// <para><para>Converts between different integral complex types.</para></para>
+                /// <para><para>_Complex char -&gt;_Complex long long</para></para>
+                /// <para><para>_Complex unsigned int -&gt;_Complex signed int</para></para>
+                /// </summary>
+                IntegralComplexCast = 52,
+                /// <summary>
+                /// <para><para>Converts from an integral complex to a floating complex.</para></para>
+                /// <para><para>_Complex unsigned -&gt;_Complex float</para></para>
+                /// </summary>
+                IntegralComplexToFloatingComplex = 53,
+                /// <summary>
+                /// <para><para>[ARC] Produces a retainable object pointer so that it may</para></para>
+                /// <para><para>be consumed, e.g. by being passed to a consuming parameter.</para></para>
+                /// <para><para>Calls objc_retain.</para></para>
+                /// </summary>
+                ARCProduceObject = 54,
+                /// <summary>
+                /// <para><para>[ARC] Consumes a retainable object pointer that has just</para></para>
+                /// <para><para>been produced, e.g. as the return value of a retaining call.</para></para>
+                /// <para><para>Enters a cleanup to call objc_release at some indefinite time.</para></para>
+                /// </summary>
+                ARCConsumeObject = 55,
+                /// <summary>
+                /// <para><para>[ARC] Reclaim a retainable object pointer object that may</para></para>
+                /// <para><para>have been produced and autoreleased as part of a function return</para></para>
+                /// <para><para>sequence.</para></para>
+                /// </summary>
+                ARCReclaimReturnedObject = 56,
+                /// <summary>
+                /// <para><para>[ARC] Causes a value of block type to be copied to the</para></para>
+                /// <para><para>heap, if it is not already there.  A number of other operations</para></para>
+                /// <para><para>in ARC cause blocks to be copied; this is for cases where that</para></para>
+                /// <para><para>would not otherwise be guaranteed, such as when casting to a</para></para>
+                /// <para><para>non-block pointer type.</para></para>
+                /// </summary>
+                ARCExtendBlockObject = 57,
+                /// <summary>Converts from _Atomic(T) to T.</summary>
+                AtomicToNonAtomic = 58,
+                /// <summary>Converts from T to _Atomic(T).</summary>
+                NonAtomicToAtomic = 59,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                CopyAndAutoreleaseBlockObject = 60,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                BuiltinFnToFnPtr = 61,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                ZeroToOCLOpaqueType = 62,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                AddressSpaceConversion = 63,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                IntToOCLSampler = 64,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                HLSLVectorTruncation = 65,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                HLSLMatrixTruncation = 66,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                HLSLArrayRValue = 67,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                HLSLElementwiseCast = 68,
+                /// <summary>
+                /// <para><para>Causes a block literal to by copied to the heap and then</para></para>
+                /// <para><para>autoreleased.</para></para>
+                /// </summary>
+                /// <remarks>
+                /// <para><para>This particular cast kind is used for the conversion from a C++11</para></para>
+                /// <para><para>lambda expression to a block pointer.</para></para>
+                /// </remarks>
+                HLSLAggregateSplatCast = 69
+            }
+
+            public enum UnaryOperatorKind
+            {
+                PostInc = 0,
+                PostDec = 1,
+                PreInc = 2,
+                PreDec = 3,
+                AddrOf = 4,
+                Deref = 5,
+                Plus = 6,
+                Minus = 7,
+                Not = 8,
+                LNot = 9,
+                Real = 10,
+                Imag = 11,
+                Extension = 12,
+                Coawait = 13
             }
 
             /// <summary>The kind of bridging performed by the Objective-C bridge cast.</summary>
@@ -22635,11 +23766,15 @@ namespace CppSharp
             public enum UnaryExprOrTypeTrait
             {
                 SizeOf = 0,
-                AlignOf = 1,
-                PreferredAlignOf = 2,
-                VecStep = 3,
-                OpenMPRequiredSimdAlign = 4,
-                Last = 4
+                DataSizeOf = 1,
+                CountOf = 2,
+                PreferredAlignOf = 3,
+                PtrAuthTypeDiscriminator = 4,
+                VecStep = 5,
+                OpenMPRequiredSimdAlign = 6,
+                VectorElements = 7,
+                AlignOf = 8,
+                Last = 8
             }
 
             /// <summary>The reason why a DeclRefExpr does not constitute an odr-use.</summary>
@@ -22661,6 +23796,7 @@ namespace CppSharp
                 Discarded = 3
             }
 
+            /// <remarks>Group: Floating Point Semantics.</remarks>
             public enum FloatSemantics
             {
                 IEEEhalf = 0,
@@ -22668,15 +23804,83 @@ namespace CppSharp
                 IEEEsingle = 2,
                 IEEEdouble = 3,
                 IEEEquad = 4,
-                PPCDoubleDouble = 5,
-                Float8E5M2 = 6,
-                Float8E5M2FNUZ = 7,
-                Float8E4M3FN = 8,
-                Float8E4M3FNUZ = 9,
-                Float8E4M3B11FNUZ = 10,
-                FloatTF32 = 11,
-                X87DoubleExtended = 12,
-                MaxSemantics = 12
+                X87DoubleExtended = 5,
+                PPCDoubleDouble = 6,
+                PPCDoubleDoubleLegacy = 7,
+                Float8E5M2 = 8,
+                Float8E5M2FNUZ = 9,
+                Float8E4M3 = 10,
+                Float8E4M3FN = 11,
+                Float8E4M3FNUZ = 12,
+                Float8E4M3B11FNUZ = 13,
+                Float8E3M4 = 14,
+                FloatTF32 = 15,
+                Float8E8M0FNU = 16,
+                Float6E3M2FN = 17,
+                Float6E2M3FN = 18,
+                Float4E2M1FN = 19,
+                Float8E5M3FNU = 20,
+                MaxSemantics = 20
+            }
+
+            /// <summary>Describes the kind of result that can be tail-allocated.</summary>
+            public enum ConstantResultStorageKind
+            {
+                None = 0,
+                Int64 = 1,
+                APValue = 2
+            }
+
+            public enum CharacterLiteralKind
+            {
+                Ascii = 0,
+                Wide = 1,
+                UTF8 = 2,
+                UTF16 = 3,
+                UTF32 = 4
+            }
+
+            public enum PredefinedIdentKind
+            {
+                Func = 0,
+                Function = 1,
+                LFunction = 2,
+                FuncDName = 3,
+                FuncSig = 4,
+                LFuncSig = 5,
+                PrettyFunction = 6,
+                /// <summary>
+                /// <para><para>The same as PrettyFunction, except that the</para></para>
+                /// <para><para>'virtual' keyword is omitted for virtual member functions.</para></para>
+                /// </summary>
+                PrettyFunctionNoVirtual = 7
+            }
+
+            public enum SourceLocIdentKind
+            {
+                Function = 0,
+                FuncSig = 1,
+                File = 2,
+                FileName = 3,
+                Line = 4,
+                Column = 5,
+                SourceLocStruct = 6
+            }
+
+            public enum CXXNewInitializationStyle
+            {
+                /// <summary>New-expression has no initializer as written.</summary>
+                None = 0,
+                /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
+                Parens = 1,
+                /// <summary>New-expression has a C++11 list-initializer.</summary>
+                Braces = 2
+            }
+
+            public enum ReflectionKind
+            {
+                Null = 0,
+                Type = 1
             }
 
             public unsafe partial class Expr : global::CppSharp.Parser.AST.ValueStmt, IDisposable
@@ -22721,12 +23925,13 @@ namespace CppSharp
                     NotObjectType = 1,
                     IncompleteVoidType = 2,
                     DuplicateVectorComponents = 3,
-                    InvalidExpression = 4,
-                    InvalidMessageExpression = 5,
-                    MemberFunction = 6,
-                    SubObjCPropertySetting = 7,
-                    ClassTemporary = 8,
-                    ArrayTemporary = 9
+                    DuplicateMatrixComponents = 4,
+                    InvalidExpression = 5,
+                    InvalidMessageExpression = 6,
+                    MemberFunction = 7,
+                    SubObjCPropertySetting = 8,
+                    ClassTemporary = 9,
+                    ArrayTemporary = 10
                 }
 
                 public enum IsModifiableLvalueResult
@@ -22735,19 +23940,20 @@ namespace CppSharp
                     NotObjectType = 1,
                     IncompleteVoidType = 2,
                     DuplicateVectorComponents = 3,
-                    InvalidExpression = 4,
-                    LValueCast = 5,
-                    IncompleteType = 6,
-                    ConstQualified = 7,
-                    ConstQualifiedField = 8,
-                    ConstAddrSpace = 9,
-                    ArrayType = 10,
-                    NoSetterProperty = 11,
-                    MemberFunction = 12,
-                    SubObjCPropertySetting = 13,
-                    InvalidMessageExpression = 14,
-                    ClassTemporary = 15,
-                    ArrayTemporary = 16
+                    DuplicateMatrixComponents = 4,
+                    InvalidExpression = 5,
+                    LValueCast = 6,
+                    IncompleteType = 7,
+                    ConstQualified = 8,
+                    ConstQualifiedField = 9,
+                    ConstAddrSpace = 10,
+                    ArrayType = 11,
+                    NoSetterProperty = 12,
+                    MemberFunction = 13,
+                    SubObjCPropertySetting = 14,
+                    InvalidMessageExpression = 15,
+                    ClassTemporary = 16,
+                    ArrayTemporary = 17
                 }
 
                 public enum SideEffectsKind
@@ -22782,12 +23988,18 @@ namespace CppSharp
                     /// <para><para>evaluation is not part of the evaluation, but all other temporaries</para></para>
                     /// <para><para>are destroyed.</para></para>
                     /// </summary>
-                    ImmediateInvocation = 3
+                    ImmediateInvocation = 3,
+                    /// <summary>
+                    /// <para><para>The initializer of an object with static storage duration. The object</para></para>
+                    /// <para><para>is not destroyed, and undefined behavior is folded through like</para></para>
+                    /// <para><para>isConstantInitializer allows.</para></para>
+                    /// </summary>
+                    Initializer = 4
                 }
 
                 /// <summary>
                 /// <para><para>Enumeration used to describe the kind of Null pointer constant</para></para>
-                /// <para><para>returned from</para></para>
+                /// <para><para>returned from </para></para>
                 /// </summary>
                 public enum NullPointerConstantKind
                 {
@@ -22809,7 +24021,7 @@ namespace CppSharp
                     GNUNull = 4
                 }
 
-                /// <summary>Enumeration used to describe howshould cope with value-dependent expressions.</summary>
+                /// <summary>Enumeration used to describe how should cope with value-dependent expressions.</summary>
                 public enum NullPointerConstantValueDependence
                 {
                     /// <summary>Specifies that the expression should never be value-dependent.</summary>
@@ -22856,12 +24068,13 @@ namespace CppSharp
                         Void = 3,
                         AddressableVoid = 4,
                         DuplicateVectorComponents = 5,
-                        MemberFunction = 6,
-                        SubObjCPropertySetting = 7,
-                        ClassTemporary = 8,
-                        ArrayTemporary = 9,
-                        ObjCMessageRValue = 10,
-                        PRValue = 11
+                        DuplicateMatrixComponents = 6,
+                        MemberFunction = 7,
+                        SubObjCPropertySetting = 8,
+                        ClassTemporary = 9,
+                        ArrayTemporary = 10,
+                        ObjCMessageRValue = 11,
+                        PRValue = 12
                     }
 
                     /// <summary>The results of modification testing.</summary>
@@ -23521,7 +24734,7 @@ namespace CppSharp
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
                     internal __IntPtr subExpr;
-                    internal global::CppSharp.Parser.AST.ConstantExpr.ResultStorageKind resultStorageKind;
+                    internal global::CppSharp.Parser.AST.ConstantResultStorageKind resultStorageKind;
                     internal byte isImmediateInvocation;
                     internal byte hasAPValueResult;
 
@@ -23530,14 +24743,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ConstantExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
-                }
-
-                /// <summary>Describes the kind of result that can be tail-allocated.</summary>
-                public enum ResultStorageKind
-                {
-                    None = 0,
-                    Int64 = 1,
-                    APValue = 2
                 }
 
                 internal static new ConstantExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -23601,7 +24806,7 @@ namespace CppSharp
                     *((global::CppSharp.Parser.AST.ConstantExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.ConstantExpr.__Internal*) _0.__Instance);
                 }
 
-                public global::CppSharp.Parser.AST.ConstantExpr.ResultStorageKind resultStorageKind
+                public global::CppSharp.Parser.AST.ConstantResultStorageKind ResultStorageKind
                 {
                     get
                     {
@@ -23831,6 +25036,7 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.NonOdrUseReason isNonOdrUse;
                     internal byte refersToEnclosingVariableOrCapture;
                     internal byte isImmediateEscalating;
+                    internal byte isCapturedByCopyInLambdaWithExplicitObjectParameter;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DeclRefExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -24068,6 +25274,19 @@ namespace CppSharp
                         ((__Internal*)__Instance)->isImmediateEscalating = (byte) (value ? 1 : 0);
                     }
                 }
+
+                public bool IsCapturedByCopyInLambdaWithExplicitObjectParameter
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isCapturedByCopyInLambdaWithExplicitObjectParameter != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isCapturedByCopyInLambdaWithExplicitObjectParameter = (byte) (value ? 1 : 0);
+                    }
+                }
             }
 
             public unsafe partial class IntegerLiteral : global::CppSharp.Parser.AST.Expr, IDisposable
@@ -24195,7 +25414,7 @@ namespace CppSharp
 
             public unsafe partial class FixedPointLiteral : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 72)]
+                [StructLayout(LayoutKind.Sequential, Size = 60)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -24220,7 +25439,6 @@ namespace CppSharp
                     internal byte hasPlaceholderType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal location;
                     internal uint scale;
-                    internal ulong value;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0FixedPointLiteral@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -24315,19 +25533,6 @@ namespace CppSharp
                         ((__Internal*)__Instance)->scale = value;
                     }
                 }
-
-                public ulong Value
-                {
-                    get
-                    {
-                        return ((__Internal*)__Instance)->value;
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->value = value;
-                    }
-                }
             }
 
             public unsafe partial class CharacterLiteral : global::CppSharp.Parser.AST.Expr, IDisposable
@@ -24356,7 +25561,7 @@ namespace CppSharp
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal location;
-                    internal global::CppSharp.Parser.AST.CharacterLiteral.CharacterKind kind;
+                    internal global::CppSharp.Parser.AST.CharacterLiteralKind kind;
                     internal uint value;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CharacterLiteral@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -24364,15 +25569,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CharacterLiteral@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
-                }
-
-                public enum CharacterKind
-                {
-                    Ascii = 0,
-                    Wide = 1,
-                    UTF8 = 2,
-                    UTF16 = 3,
-                    UTF32 = 4
                 }
 
                 internal static new CharacterLiteral __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -24449,7 +25645,7 @@ namespace CppSharp
                     }
                 }
 
-                public global::CppSharp.Parser.AST.CharacterLiteral.CharacterKind Kind
+                public global::CppSharp.Parser.AST.CharacterLiteralKind Kind
                 {
                     get
                     {
@@ -24739,7 +25935,7 @@ namespace CppSharp
 
             public unsafe partial class StringLiteral : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 132)]
+                [StructLayout(LayoutKind.Sequential, Size = 128)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -24767,7 +25963,6 @@ namespace CppSharp
                     internal uint byteLength;
                     internal uint length;
                     internal uint charByteWidth;
-                    internal global::CppSharp.Parser.AST.StringLiteral.StringKind kind;
                     internal byte isOrdinary;
                     internal byte isWide;
                     internal byte isUTF8;
@@ -24787,28 +25982,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1StringLiteral@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern void dtor(__IntPtr __instance);
-                }
-
-                /// <summary>StringLiteral is followed by several trailing objects. They are in order:</summary>
-                /// <remarks>
-                /// <para><para>* A single unsigned storing the length in characters of this string. The</para></para>
-                /// <para><para>length in bytes is this length times the width of a single character.</para></para>
-                /// <para><para>Always present and stored as a trailing objects because storing it in</para></para>
-                /// <para><para>StringLiteral would increase the size of StringLiteral by sizeof(void *)</para></para>
-                /// <para><para>due to alignment requirements. If you add some data to StringLiteral,</para></para>
-                /// <para><para>consider moving it inside StringLiteral.</para></para>
-                /// <para><para>* An array of getNumConcatenated() SourceLocation, one for each of the</para></para>
-                /// <para><para>token this string is made of.</para></para>
-                /// <para><para>* An array of getByteLength() char used to store the string data.</para></para>
-                /// </remarks>
-                public enum StringKind
-                {
-                    Ordinary = 0,
-                    Wide = 1,
-                    UTF8 = 2,
-                    UTF16 = 3,
-                    UTF32 = 4,
-                    Unevaluated = 5
                 }
 
                 internal static new StringLiteral __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -24954,19 +26127,6 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->charByteWidth = value;
-                    }
-                }
-
-                public global::CppSharp.Parser.AST.StringLiteral.StringKind Kind
-                {
-                    get
-                    {
-                        return ((__Internal*)__Instance)->kind;
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->kind = value;
                     }
                 }
 
@@ -25126,7 +26286,7 @@ namespace CppSharp
                     internal byte isOrdinaryOrBitFieldObject;
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
-                    internal global::CppSharp.Parser.AST.PredefinedExpr.IdentKind identKind;
+                    internal global::CppSharp.Parser.AST.PredefinedIdentKind identKind;
                     internal byte isTransparent;
                     internal global::CppSharp.Parser.SourceLocation.__Internal location;
                     internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C identKindName;
@@ -25139,22 +26299,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1PredefinedExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern void dtor(__IntPtr __instance);
-                }
-
-                public enum IdentKind
-                {
-                    Func = 0,
-                    Function = 1,
-                    LFunction = 2,
-                    FuncDName = 3,
-                    FuncSig = 4,
-                    LFuncSig = 5,
-                    PrettyFunction = 6,
-                    /// <summary>
-                    /// <para><para>The same as PrettyFunction, except that the</para></para>
-                    /// <para><para>'virtual' keyword is omitted for virtual member functions.</para></para>
-                    /// </summary>
-                    PrettyFunctionNoVirtual = 7
                 }
 
                 internal static new PredefinedExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -25236,7 +26380,7 @@ namespace CppSharp
                     __Instance = IntPtr.Zero;
                 }
 
-                public global::CppSharp.Parser.AST.PredefinedExpr.IdentKind identKind
+                public global::CppSharp.Parser.AST.PredefinedIdentKind IdentKind
                 {
                     get
                     {
@@ -25286,6 +26430,115 @@ namespace CppSharp
                     set
                     {
                         global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->identKindName), value);
+                    }
+                }
+            }
+
+            public unsafe partial class OpenACCAsteriskSizeExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 56)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal location;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0OpenACCAsteriskSizeExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0OpenACCAsteriskSizeExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new OpenACCAsteriskSizeExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new OpenACCAsteriskSizeExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new OpenACCAsteriskSizeExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (OpenACCAsteriskSizeExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static OpenACCAsteriskSizeExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new OpenACCAsteriskSizeExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private OpenACCAsteriskSizeExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected OpenACCAsteriskSizeExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public OpenACCAsteriskSizeExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.OpenACCAsteriskSizeExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public OpenACCAsteriskSizeExpr(global::CppSharp.Parser.AST.OpenACCAsteriskSizeExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.OpenACCAsteriskSizeExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.OpenACCAsteriskSizeExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.OpenACCAsteriskSizeExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.SourceLocation Location
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->location);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->location = value.__Instance;
                     }
                 }
             }
@@ -25429,7 +26682,7 @@ namespace CppSharp
 
             public unsafe partial class ParenExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 64)]
+                [StructLayout(LayoutKind.Sequential, Size = 68)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -25455,6 +26708,7 @@ namespace CppSharp
                     internal __IntPtr subExpr;
                     internal global::CppSharp.Parser.SourceLocation.__Internal lParen;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParen;
+                    internal byte isProducedByFoldExpansion;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ParenExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -25561,6 +26815,19 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->rParen = value.__Instance;
+                    }
+                }
+
+                public bool IsProducedByFoldExpansion
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isProducedByFoldExpansion != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isProducedByFoldExpansion = (byte) (value ? 1 : 0);
                     }
                 }
             }
@@ -26316,6 +27583,159 @@ namespace CppSharp
                 }
             }
 
+            public unsafe partial class MatrixSingleSubscriptExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 68)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal __IntPtr @base;
+                    internal __IntPtr rowIdx;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc1;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal rBracketLoc;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0MatrixSingleSubscriptExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0MatrixSingleSubscriptExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new MatrixSingleSubscriptExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new MatrixSingleSubscriptExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new MatrixSingleSubscriptExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (MatrixSingleSubscriptExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static MatrixSingleSubscriptExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new MatrixSingleSubscriptExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private MatrixSingleSubscriptExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected MatrixSingleSubscriptExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public MatrixSingleSubscriptExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.MatrixSingleSubscriptExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public MatrixSingleSubscriptExpr(global::CppSharp.Parser.AST.MatrixSingleSubscriptExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.MatrixSingleSubscriptExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.MatrixSingleSubscriptExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.MatrixSingleSubscriptExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.AST.Expr Base
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->@base, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->@base = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr RowIdx
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->rowIdx, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rowIdx = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation ExprLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->exprLoc1);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->exprLoc1 = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation RBracketLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->rBracketLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rBracketLoc = value.__Instance;
+                    }
+                }
+            }
+
             public unsafe partial class MatrixSubscriptExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
                 [StructLayout(LayoutKind.Sequential, Size = 76)]
@@ -26500,7 +27920,7 @@ namespace CppSharp
 
             public unsafe partial class CallExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 88)]
+                [StructLayout(LayoutKind.Sequential, Size = 92)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -26528,6 +27948,8 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.CallExpr.ADLCallKind aDLCallKind;
                     internal byte usesADL;
                     internal byte hasStoredFPFeatures;
+                    internal byte usesMemberSyntax;
+                    internal byte coroElideSafe;
                     internal uint numArgs;
                     internal uint builtinCallee;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -26728,6 +28150,32 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->hasStoredFPFeatures = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool UsesMemberSyntax
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->usesMemberSyntax != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->usesMemberSyntax = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool CoroElideSafe
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->coroElideSafe != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->coroElideSafe = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -27101,7 +28549,7 @@ namespace CppSharp
 
             public unsafe partial class CompoundLiteralExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 64)]
+                [StructLayout(LayoutKind.Sequential, Size = 68)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -27127,6 +28575,7 @@ namespace CppSharp
                     internal __IntPtr initializer;
                     internal byte fileScope;
                     internal global::CppSharp.Parser.SourceLocation.__Internal lParenLoc;
+                    internal byte hasStaticStorage;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CompoundLiteralExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -27235,6 +28684,19 @@ namespace CppSharp
                         ((__Internal*)__Instance)->lParenLoc = value.__Instance;
                     }
                 }
+
+                public bool HasStaticStorage
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasStaticStorage != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasStaticStorage = (byte) (value ? 1 : 0);
+                    }
+                }
             }
 
             public unsafe partial class CastExpr : global::CppSharp.Parser.AST.Expr, IDisposable
@@ -27269,6 +28731,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CastExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -27462,6 +28925,19 @@ namespace CppSharp
                         ((__Internal*)__Instance)->hasStoredFPFeatures = (byte) (value ? 1 : 0);
                     }
                 }
+
+                public bool ChangesVolatileQualification
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->changesVolatileQualification != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->changesVolatileQualification = (byte) (value ? 1 : 0);
+                    }
+                }
             }
 
             public unsafe partial class ImplicitCastExpr : global::CppSharp.Parser.AST.CastExpr, IDisposable
@@ -27496,7 +28972,8 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
-                    internal fixed byte isPartOfExplicitCastPadding[3];
+                    internal byte changesVolatileQualification;
+                    internal fixed byte isPartOfExplicitCastPadding[2];
                     internal byte isPartOfExplicitCast;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ImplicitCastExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -27618,6 +29095,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ExplicitCastExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -27753,6 +29231,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal global::CppSharp.Parser.SourceLocation.__Internal lParenLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -27897,6 +29376,7 @@ namespace CppSharp
                     internal byte isCompoundAssignmentOp;
                     internal byte isShiftAssignOp;
                     internal byte hasStoredFPFeatures;
+                    internal byte hasExcludedOverflowPattern;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0BinaryOperator@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -28266,6 +29746,19 @@ namespace CppSharp
                         ((__Internal*)__Instance)->hasStoredFPFeatures = (byte) (value ? 1 : 0);
                     }
                 }
+
+                public bool HasExcludedOverflowPattern
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasExcludedOverflowPattern != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasExcludedOverflowPattern = (byte) (value ? 1 : 0);
+                    }
+                }
             }
 
             public unsafe partial class CompoundAssignOperator : global::CppSharp.Parser.AST.BinaryOperator, IDisposable
@@ -28313,6 +29806,7 @@ namespace CppSharp
                     internal byte isCompoundAssignmentOp;
                     internal byte isShiftAssignOp;
                     internal byte hasStoredFPFeatures;
+                    internal byte hasExcludedOverflowPattern;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal computationLHSType;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal computationResultType;
 
@@ -29385,7 +30879,7 @@ namespace CppSharp
 
             public unsafe partial class ConvertVectorExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 64)]
+                [StructLayout(LayoutKind.Sequential, Size = 68)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -29408,6 +30902,7 @@ namespace CppSharp
                     internal byte isOrdinaryOrBitFieldObject;
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
+                    internal byte hasStoredFPFeatures;
                     internal __IntPtr srcExpr;
                     internal global::CppSharp.Parser.SourceLocation.__Internal builtinLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -29478,6 +30973,19 @@ namespace CppSharp
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
                     *((global::CppSharp.Parser.AST.ConvertVectorExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.ConvertVectorExpr.__Internal*) _0.__Instance);
+                }
+
+                public bool HasStoredFPFeatures
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasStoredFPFeatures != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasStoredFPFeatures = (byte) (value ? 1 : 0);
+                    }
                 }
 
                 public global::CppSharp.Parser.AST.Expr SrcExpr
@@ -29843,7 +31351,7 @@ namespace CppSharp
 
             public unsafe partial class VAArgExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 68)]
+                [StructLayout(LayoutKind.Sequential, Size = 72)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -29867,7 +31375,9 @@ namespace CppSharp
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
                     internal __IntPtr subExpr;
+                    internal global::CppSharp.Parser.AST.VAArgExpr.VarArgKind varargABI;
                     internal byte isMicrosoftABI;
+                    internal byte isZOSABI;
                     internal global::CppSharp.Parser.SourceLocation.__Internal builtinLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
 
@@ -29876,6 +31386,13 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0VAArgExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                public enum VarArgKind
+                {
+                    Std = 0,
+                    MS = 1,
+                    ZOS = 2
                 }
 
                 internal static new VAArgExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -29953,6 +31470,19 @@ namespace CppSharp
                     }
                 }
 
+                public global::CppSharp.Parser.AST.VAArgExpr.VarArgKind VarargABI
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->varargABI;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->varargABI = value;
+                    }
+                }
+
                 public bool IsMicrosoftABI
                 {
                     get
@@ -29963,6 +31493,19 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->isMicrosoftABI = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsZOSABI
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isZOSABI != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isZOSABI = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -30019,7 +31562,7 @@ namespace CppSharp
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
                     internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C builtinStr;
-                    internal global::CppSharp.Parser.AST.SourceLocExpr.IdentKind identKind;
+                    internal global::CppSharp.Parser.AST.SourceLocIdentKind identKind;
                     internal byte isIntType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal location;
 
@@ -30031,17 +31574,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1SourceLocExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern void dtor(__IntPtr __instance);
-                }
-
-                public enum IdentKind
-                {
-                    Function = 0,
-                    FuncSig = 1,
-                    File = 2,
-                    FileName = 3,
-                    Line = 4,
-                    Column = 5,
-                    SourceLocStruct = 6
                 }
 
                 internal static new SourceLocExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -30137,7 +31669,7 @@ namespace CppSharp
                     }
                 }
 
-                public global::CppSharp.Parser.AST.SourceLocExpr.IdentKind identKind
+                public global::CppSharp.Parser.AST.SourceLocIdentKind IdentKind
                 {
                     get
                     {
@@ -30177,9 +31709,182 @@ namespace CppSharp
                 }
             }
 
+            public unsafe partial class EmbedExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 88)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal location;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C fileName;
+                    internal uint startingElementPos;
+                    internal uint dataElementCount;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0EmbedExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0EmbedExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1EmbedExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern void dtor(__IntPtr __instance);
+                }
+
+                internal static new EmbedExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new EmbedExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new EmbedExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (EmbedExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static EmbedExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new EmbedExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    global::CppSharp.Parser.AST.EmbedExpr.__Internal.cctor(ret, new __IntPtr(&native));
+                    return ret.ToPointer();
+                }
+
+                private EmbedExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected EmbedExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public EmbedExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.EmbedExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public EmbedExpr(global::CppSharp.Parser.AST.EmbedExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.EmbedExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    if (ReferenceEquals(_0, null))
+                        throw new global::System.ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+                    var __arg0 = _0.__Instance;
+                    __Internal.cctor(__Instance, __arg0);
+                }
+
+                partial void DisposePartial(bool disposing);
+
+                internal protected override void Dispose(bool disposing, bool callNativeDtor)
+                {
+                    if (__Instance == IntPtr.Zero)
+                        return;
+                    NativeToManagedMap.TryRemove(__Instance, out _);
+                    DisposePartial(disposing);
+                    if (callNativeDtor)
+                        __Internal.dtor(__Instance);
+                    if (__ownsNativeInstance)
+                        Marshal.FreeHGlobal(__Instance);
+                    __Instance = IntPtr.Zero;
+                }
+
+                public global::CppSharp.Parser.SourceLocation Location
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->location);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->location = value.__Instance;
+                    }
+                }
+
+                public string FileName
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->fileName));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->fileName), value);
+                    }
+                }
+
+                public uint StartingElementPos
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->startingElementPos;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->startingElementPos = value;
+                    }
+                }
+
+                public uint DataElementCount
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->dataElementCount;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->dataElementCount = value;
+                    }
+                }
+            }
+
             public unsafe partial class InitListExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 92)]
+                [StructLayout(LayoutKind.Sequential, Size = 100)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -30203,6 +31908,9 @@ namespace CppSharp
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
                     internal uint numInits;
+                    internal uint numInitsWithEmbedExpanded;
+                    internal byte hasZeroInits;
+                    internal byte hasOneInit;
                     internal __IntPtr arrayFiller;
                     internal byte hasArrayFiller;
                     internal byte hasDesignatedInit;
@@ -30294,6 +32002,45 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->numInits = value;
+                    }
+                }
+
+                public uint NumInitsWithEmbedExpanded
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numInitsWithEmbedExpanded;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numInitsWithEmbedExpanded = value;
+                    }
+                }
+
+                public bool HasZeroInits
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasZeroInits != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasZeroInits = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool HasOneInit
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasOneInit != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasOneInit = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -32194,6 +33941,158 @@ namespace CppSharp
                 }
             }
 
+            public unsafe partial class MatrixElementExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 68)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal __IntPtr @base;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal accessorLoc;
+                    internal uint numElements;
+                    internal byte containsDuplicateElements;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0MatrixElementExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0MatrixElementExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new MatrixElementExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new MatrixElementExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new MatrixElementExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (MatrixElementExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static MatrixElementExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new MatrixElementExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private MatrixElementExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected MatrixElementExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public MatrixElementExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.MatrixElementExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public MatrixElementExpr(global::CppSharp.Parser.AST.MatrixElementExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.MatrixElementExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.MatrixElementExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.MatrixElementExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.AST.Expr Base
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->@base, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->@base = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation AccessorLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->accessorLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->accessorLoc = value.__Instance;
+                    }
+                }
+
+                public uint NumElements
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numElements;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numElements = value;
+                    }
+                }
+
+                public bool ContainsDuplicateElements
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->containsDuplicateElements != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->containsDuplicateElements = (byte) (value ? 1 : 0);
+                    }
+                }
+            }
+
             public unsafe partial class BlockExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
                 [StructLayout(LayoutKind.Sequential, Size = 56)]
@@ -32580,7 +34479,7 @@ namespace CppSharp
 
             public unsafe partial class AtomicExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 108)]
+                [StructLayout(LayoutKind.Sequential, Size = 136)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -32612,10 +34511,14 @@ namespace CppSharp
                     internal __IntPtr weak;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal valueType;
                     internal global::CppSharp.Parser.AST.AtomicExpr.AtomicOp op;
+                    internal global::Std.BasicString.__Internalc__N_std_S_basic_string__C___N_std_S_char_traits__C___N_std_S_allocator__C opAsString;
                     internal uint numSubExprs;
                     internal byte isVolatile;
                     internal byte isCmpXChg;
+                    internal byte hasVal1Operand;
                     internal byte isOpenCL;
+                    internal byte isHIP;
+                    internal byte threadPrivateMemoryAtomicsAreUndefined;
                     internal global::CppSharp.Parser.SourceLocation.__Internal builtinLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
 
@@ -32624,73 +34527,114 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0AtomicExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??1AtomicExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern void dtor(__IntPtr __instance);
                 }
 
                 public enum AtomicOp
                 {
-                    C11AtomicInit = 0,
-                    C11AtomicLoad = 1,
-                    C11AtomicStore = 2,
-                    C11AtomicExchange = 3,
-                    C11AtomicCompareExchangeStrong = 4,
-                    C11AtomicCompareExchangeWeak = 5,
-                    C11AtomicFetchAdd = 6,
-                    C11AtomicFetchSub = 7,
-                    C11AtomicFetchAnd = 8,
-                    C11AtomicFetchOr = 9,
-                    C11AtomicFetchXor = 10,
-                    C11AtomicFetchNand = 11,
-                    C11AtomicFetchMax = 12,
-                    C11AtomicFetchMin = 13,
-                    AtomicLoad = 14,
-                    AtomicLoadN = 15,
-                    AtomicStore = 16,
-                    AtomicStoreN = 17,
-                    AtomicExchange = 18,
-                    AtomicExchangeN = 19,
-                    AtomicCompareExchange = 20,
-                    AtomicCompareExchangeN = 21,
-                    AtomicFetchAdd = 22,
-                    AtomicFetchSub = 23,
-                    AtomicFetchAnd = 24,
-                    AtomicFetchOr = 25,
-                    AtomicFetchXor = 26,
-                    AtomicFetchNand = 27,
-                    AtomicAddFetch = 28,
+                    AtomicAddFetch = 0,
+                    AtomicAndFetch = 1,
+                    AtomicClear = 2,
+                    AtomicCompareExchange = 3,
+                    AtomicCompareExchangeN = 4,
+                    AtomicExchange = 5,
+                    AtomicExchangeN = 6,
+                    AtomicFetchAdd = 7,
+                    AtomicFetchAnd = 8,
+                    AtomicFetchFmaximum = 9,
+                    AtomicFetchFmaximumNum = 10,
+                    AtomicFetchFminimum = 11,
+                    AtomicFetchFminimumNum = 12,
+                    AtomicFetchMax = 13,
+                    AtomicFetchMin = 14,
+                    AtomicFetchNand = 15,
+                    AtomicFetchOr = 16,
+                    AtomicFetchSub = 17,
+                    AtomicFetchUdec = 18,
+                    AtomicFetchUinc = 19,
+                    AtomicFetchXor = 20,
+                    AtomicLoad = 21,
+                    AtomicLoadN = 22,
+                    AtomicMaxFetch = 23,
+                    AtomicMinFetch = 24,
+                    AtomicNandFetch = 25,
+                    AtomicOrFetch = 26,
+                    AtomicStore = 27,
+                    AtomicStoreN = 28,
                     AtomicSubFetch = 29,
-                    AtomicAndFetch = 30,
-                    AtomicOrFetch = 31,
-                    AtomicXorFetch = 32,
-                    AtomicMaxFetch = 33,
-                    AtomicMinFetch = 34,
-                    AtomicNandFetch = 35,
-                    OpenclAtomicInit = 36,
-                    OpenclAtomicLoad = 37,
-                    OpenclAtomicStore = 38,
-                    OpenclAtomicExchange = 39,
-                    OpenclAtomicCompareExchangeStrong = 40,
-                    OpenclAtomicCompareExchangeWeak = 41,
-                    OpenclAtomicFetchAdd = 42,
-                    OpenclAtomicFetchSub = 43,
-                    OpenclAtomicFetchAnd = 44,
-                    OpenclAtomicFetchOr = 45,
-                    OpenclAtomicFetchXor = 46,
-                    OpenclAtomicFetchMin = 47,
-                    OpenclAtomicFetchMax = 48,
-                    AtomicFetchMin = 49,
-                    AtomicFetchMax = 50,
-                    HipAtomicLoad = 51,
-                    HipAtomicStore = 52,
-                    HipAtomicCompareExchangeWeak = 53,
-                    HipAtomicCompareExchangeStrong = 54,
-                    HipAtomicExchange = 55,
-                    HipAtomicFetchAdd = 56,
-                    HipAtomicFetchSub = 57,
-                    HipAtomicFetchAnd = 58,
-                    HipAtomicFetchOr = 59,
-                    HipAtomicFetchXor = 60,
-                    HipAtomicFetchMin = 61,
-                    HipAtomicFetchMax = 62
+                    AtomicTestAndSet = 30,
+                    AtomicXorFetch = 31,
+                    C11AtomicCompareExchangeStrong = 32,
+                    C11AtomicCompareExchangeWeak = 33,
+                    C11AtomicExchange = 34,
+                    C11AtomicFetchAdd = 35,
+                    C11AtomicFetchAnd = 36,
+                    C11AtomicFetchMax = 37,
+                    C11AtomicFetchMin = 38,
+                    C11AtomicFetchNand = 39,
+                    C11AtomicFetchOr = 40,
+                    C11AtomicFetchSub = 41,
+                    C11AtomicFetchXor = 42,
+                    C11AtomicInit = 43,
+                    C11AtomicLoad = 44,
+                    C11AtomicStore = 45,
+                    HipAtomicCompareExchangeStrong = 46,
+                    HipAtomicCompareExchangeWeak = 47,
+                    HipAtomicExchange = 48,
+                    HipAtomicFetchAdd = 49,
+                    HipAtomicFetchAnd = 50,
+                    HipAtomicFetchMax = 51,
+                    HipAtomicFetchMin = 52,
+                    HipAtomicFetchOr = 53,
+                    HipAtomicFetchSub = 54,
+                    HipAtomicFetchXor = 55,
+                    HipAtomicLoad = 56,
+                    HipAtomicStore = 57,
+                    OpenclAtomicCompareExchangeStrong = 58,
+                    OpenclAtomicCompareExchangeWeak = 59,
+                    OpenclAtomicExchange = 60,
+                    OpenclAtomicFetchAdd = 61,
+                    OpenclAtomicFetchAnd = 62,
+                    OpenclAtomicFetchMax = 63,
+                    OpenclAtomicFetchMin = 64,
+                    OpenclAtomicFetchOr = 65,
+                    OpenclAtomicFetchSub = 66,
+                    OpenclAtomicFetchXor = 67,
+                    OpenclAtomicInit = 68,
+                    OpenclAtomicLoad = 69,
+                    OpenclAtomicStore = 70,
+                    ScopedAtomicAddFetch = 71,
+                    ScopedAtomicAndFetch = 72,
+                    ScopedAtomicCompareExchange = 73,
+                    ScopedAtomicCompareExchangeN = 74,
+                    ScopedAtomicExchange = 75,
+                    ScopedAtomicExchangeN = 76,
+                    ScopedAtomicFetchAdd = 77,
+                    ScopedAtomicFetchAnd = 78,
+                    ScopedAtomicFetchFmaximum = 79,
+                    ScopedAtomicFetchFmaximumNum = 80,
+                    ScopedAtomicFetchFminimum = 81,
+                    ScopedAtomicFetchFminimumNum = 82,
+                    ScopedAtomicFetchMax = 83,
+                    ScopedAtomicFetchMin = 84,
+                    ScopedAtomicFetchNand = 85,
+                    ScopedAtomicFetchOr = 86,
+                    ScopedAtomicFetchSub = 87,
+                    ScopedAtomicFetchXor = 88,
+                    ScopedAtomicLoad = 89,
+                    ScopedAtomicLoadN = 90,
+                    ScopedAtomicMaxFetch = 91,
+                    ScopedAtomicMinFetch = 92,
+                    ScopedAtomicNandFetch = 93,
+                    ScopedAtomicOrFetch = 94,
+                    ScopedAtomicStore = 95,
+                    ScopedAtomicStoreN = 96,
+                    ScopedAtomicSubFetch = 97,
+                    ScopedAtomicFetchUdec = 98,
+                    ScopedAtomicFetchUinc = 99,
+                    ScopedAtomicXorFetch = 100
                 }
 
                 internal static new AtomicExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -32720,7 +34664,7 @@ namespace CppSharp
                 private static void* __CopyValue(__Internal native)
                 {
                     var ret = Marshal.AllocHGlobal(sizeof(__Internal));
-                    *(__Internal*) ret = native;
+                    global::CppSharp.Parser.AST.AtomicExpr.__Internal.cctor(ret, new __IntPtr(&native));
                     return ret.ToPointer();
                 }
 
@@ -32751,7 +34695,25 @@ namespace CppSharp
                     __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.AtomicExpr.__Internal));
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
-                    *((global::CppSharp.Parser.AST.AtomicExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.AtomicExpr.__Internal*) _0.__Instance);
+                    if (ReferenceEquals(_0, null))
+                        throw new global::System.ArgumentNullException("_0", "Cannot be null because it is a C++ reference (&).");
+                    var __arg0 = _0.__Instance;
+                    __Internal.cctor(__Instance, __arg0);
+                }
+
+                partial void DisposePartial(bool disposing);
+
+                internal protected override void Dispose(bool disposing, bool callNativeDtor)
+                {
+                    if (__Instance == IntPtr.Zero)
+                        return;
+                    NativeToManagedMap.TryRemove(__Instance, out _);
+                    DisposePartial(disposing);
+                    if (callNativeDtor)
+                        __Internal.dtor(__Instance);
+                    if (__ownsNativeInstance)
+                        Marshal.FreeHGlobal(__Instance);
+                    __Instance = IntPtr.Zero;
                 }
 
                 public global::CppSharp.Parser.AST.Expr Ptr
@@ -32880,6 +34842,20 @@ namespace CppSharp
                     }
                 }
 
+                public string OpAsString
+                {
+                    get
+                    {
+                        var __basicStringRet0 = global::Std.BasicString<sbyte, global::Std.CharTraits<sbyte>, global::Std.Allocator<sbyte>>.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->opAsString));
+                        return global::Std.BasicStringExtensions.Data(__basicStringRet0);
+                    }
+
+                    set
+                    {
+                        global::Std.BasicStringExtensions.__Internal.Assign(new __IntPtr(&((__Internal*)__Instance)->opAsString), value);
+                    }
+                }
+
                 public uint NumSubExprs
                 {
                     get
@@ -32919,6 +34895,19 @@ namespace CppSharp
                     }
                 }
 
+                public bool HasVal1Operand
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasVal1Operand != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasVal1Operand = (byte) (value ? 1 : 0);
+                    }
+                }
+
                 public bool IsOpenCL
                 {
                     get
@@ -32929,6 +34918,32 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->isOpenCL = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsHIP
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isHIP != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isHIP = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool ThreadPrivateMemoryAtomicsAreUndefined
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->threadPrivateMemoryAtomicsAreUndefined != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->threadPrivateMemoryAtomicsAreUndefined = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -32959,9 +34974,9 @@ namespace CppSharp
                 }
             }
 
-            public unsafe partial class TypoExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            public unsafe partial class ArraySectionExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 52)]
+                [StructLayout(LayoutKind.Sequential, Size = 88)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -32984,36 +34999,50 @@ namespace CppSharp
                     internal byte isOrdinaryOrBitFieldObject;
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal elementType;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal baseType;
+                    internal byte isOMPArraySection;
+                    internal byte isOpenACCArraySection;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal colonLocFirst;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal colonLocSecond;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal rBracketLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc1;
 
-                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0TypoExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ArraySectionExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
 
-                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0TypoExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0ArraySectionExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
                 }
 
-                internal static new TypoExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                public enum ArraySectionType
+                {
+                    OMPArraySection = 0,
+                    OpenACCArraySection = 1
+                }
+
+                internal static new ArraySectionExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
                 {
                     if (native == __IntPtr.Zero)
                         return null;
-                    return new TypoExpr(native.ToPointer(), skipVTables);
+                    return new ArraySectionExpr(native.ToPointer(), skipVTables);
                 }
 
-                internal static new TypoExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                internal static new ArraySectionExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
                 {
                     if (native == __IntPtr.Zero)
                         return null;
                     if (__TryGetNativeToManagedMapping(native, out var managed))
-                        return (TypoExpr)managed;
+                        return (ArraySectionExpr)managed;
                     var result = __CreateInstance(native, skipVTables);
                     if (saveInstance)
                         __RecordNativeToManagedMapping(native, result);
                     return result;
                 }
 
-                internal static TypoExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                internal static ArraySectionExpr __CreateInstance(__Internal native, bool skipVTables = false)
                 {
-                    return new TypoExpr(native, skipVTables);
+                    return new ArraySectionExpr(native, skipVTables);
                 }
 
                 private static void* __CopyValue(__Internal native)
@@ -33023,34 +35052,251 @@ namespace CppSharp
                     return ret.ToPointer();
                 }
 
-                private TypoExpr(__Internal native, bool skipVTables = false)
+                private ArraySectionExpr(__Internal native, bool skipVTables = false)
                     : this(__CopyValue(native), skipVTables)
                 {
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
                 }
 
-                protected TypoExpr(void* native, bool skipVTables = false)
+                protected ArraySectionExpr(void* native, bool skipVTables = false)
                     : base((void*) native)
                 {
                 }
 
-                public TypoExpr()
+                public ArraySectionExpr()
                     : this((void*) null)
                 {
-                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.TypoExpr.__Internal));
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.ArraySectionExpr.__Internal));
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
                     __Internal.ctor(__Instance);
                 }
 
-                public TypoExpr(global::CppSharp.Parser.AST.TypoExpr _0)
+                public ArraySectionExpr(global::CppSharp.Parser.AST.ArraySectionExpr _0)
                     : this((void*) null)
                 {
-                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.TypoExpr.__Internal));
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.ArraySectionExpr.__Internal));
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
-                    *((global::CppSharp.Parser.AST.TypoExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.TypoExpr.__Internal*) _0.__Instance);
+                    *((global::CppSharp.Parser.AST.ArraySectionExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.ArraySectionExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.AST.QualifiedType ElementType
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.AST.QualifiedType.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->elementType));
+                    }
+
+                    set
+                    {
+                        if (ReferenceEquals(value, null))
+                            throw new global::System.ArgumentNullException("value", "Cannot be null because it is passed by value.");
+                        ((__Internal*)__Instance)->elementType = *(global::CppSharp.Parser.AST.QualifiedType.__Internal*) value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.QualifiedType BaseType
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.AST.QualifiedType.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->baseType));
+                    }
+
+                    set
+                    {
+                        if (ReferenceEquals(value, null))
+                            throw new global::System.ArgumentNullException("value", "Cannot be null because it is passed by value.");
+                        ((__Internal*)__Instance)->baseType = *(global::CppSharp.Parser.AST.QualifiedType.__Internal*) value.__Instance;
+                    }
+                }
+
+                public bool IsOMPArraySection
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isOMPArraySection != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isOMPArraySection = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsOpenACCArraySection
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isOpenACCArraySection != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isOpenACCArraySection = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation ColonLocFirst
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->colonLocFirst);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->colonLocFirst = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation ColonLocSecond
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->colonLocSecond);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->colonLocSecond = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation RBracketLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->rBracketLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rBracketLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation ExprLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->exprLoc1);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->exprLoc1 = value.__Instance;
+                    }
+                }
+            }
+
+            public unsafe partial class HLSLOutArgExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 56)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal byte isInOut;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0HLSLOutArgExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0HLSLOutArgExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new HLSLOutArgExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new HLSLOutArgExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new HLSLOutArgExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (HLSLOutArgExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static HLSLOutArgExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new HLSLOutArgExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private HLSLOutArgExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected HLSLOutArgExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public HLSLOutArgExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.HLSLOutArgExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public HLSLOutArgExpr(global::CppSharp.Parser.AST.HLSLOutArgExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.HLSLOutArgExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.HLSLOutArgExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.HLSLOutArgExpr.__Internal*) _0.__Instance);
+                }
+
+                public bool IsInOut
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isInOut != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isInOut = (byte) (value ? 1 : 0);
+                    }
                 }
             }
 
@@ -33151,7 +35397,7 @@ namespace CppSharp
 
             public unsafe partial class CXXOperatorCallExpr : global::CppSharp.Parser.AST.CallExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 112)]
+                [StructLayout(LayoutKind.Sequential, Size = 116)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -33179,6 +35425,8 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.CallExpr.ADLCallKind aDLCallKind;
                     internal byte usesADL;
                     internal byte hasStoredFPFeatures;
+                    internal byte usesMemberSyntax;
+                    internal byte coroElideSafe;
                     internal uint numArgs;
                     internal uint builtinCallee;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -33186,6 +35434,7 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.OverloadedOperatorKind _operator;
                     internal byte isAssignmentOp;
                     internal byte isComparisonOp;
+                    internal byte isReversed;
                     internal byte isInfixBinaryOp;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc1;
@@ -33319,6 +35568,19 @@ namespace CppSharp
                     }
                 }
 
+                public bool IsReversed
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isReversed != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isReversed = (byte) (value ? 1 : 0);
+                    }
+                }
+
                 public bool IsInfixBinaryOp
                 {
                     get
@@ -33376,7 +35638,7 @@ namespace CppSharp
 
             public unsafe partial class CXXMemberCallExpr : global::CppSharp.Parser.AST.CallExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 108)]
+                [StructLayout(LayoutKind.Sequential, Size = 112)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -33404,6 +35666,8 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.CallExpr.ADLCallKind aDLCallKind;
                     internal byte usesADL;
                     internal byte hasStoredFPFeatures;
+                    internal byte usesMemberSyntax;
+                    internal byte coroElideSafe;
                     internal uint numArgs;
                     internal uint builtinCallee;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -33561,7 +35825,7 @@ namespace CppSharp
 
             public unsafe partial class CUDAKernelCallExpr : global::CppSharp.Parser.AST.CallExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 88)]
+                [StructLayout(LayoutKind.Sequential, Size = 92)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -33589,6 +35853,8 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.CallExpr.ADLCallKind aDLCallKind;
                     internal byte usesADL;
                     internal byte hasStoredFPFeatures;
+                    internal byte usesMemberSyntax;
+                    internal byte coroElideSafe;
                     internal uint numArgs;
                     internal uint builtinCallee;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -33991,6 +36257,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34184,6 +36451,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34291,6 +36559,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34412,6 +36681,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34519,6 +36789,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34626,6 +36897,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal __IntPtr castName;
                     internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
@@ -34703,7 +36975,7 @@ namespace CppSharp
 
             public unsafe partial class UserDefinedLiteral : global::CppSharp.Parser.AST.CallExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 96)]
+                [StructLayout(LayoutKind.Sequential, Size = 100)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -34731,6 +37003,8 @@ namespace CppSharp
                     internal global::CppSharp.Parser.AST.CallExpr.ADLCallKind aDLCallKind;
                     internal byte usesADL;
                     internal byte hasStoredFPFeatures;
+                    internal byte usesMemberSyntax;
+                    internal byte coroElideSafe;
                     internal uint numArgs;
                     internal uint builtinCallee;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -35216,7 +37490,7 @@ namespace CppSharp
 
             public unsafe partial class CXXTypeidExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 68)]
+                [StructLayout(LayoutKind.Sequential, Size = 72)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -35243,6 +37517,7 @@ namespace CppSharp
                     internal byte isTypeOperand;
                     internal __IntPtr exprOperand;
                     internal global::CppSharp.Parser.SourceRange.__Internal sourceRange1;
+                    internal byte hasNullCheck;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXTypeidExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -35364,6 +37639,19 @@ namespace CppSharp
                         if (ReferenceEquals(value, null))
                             throw new global::System.ArgumentNullException("value", "Cannot be null because it is passed by value.");
                         ((__Internal*)__Instance)->sourceRange1 = *(global::CppSharp.Parser.SourceRange.__Internal*) value.__Instance;
+                    }
+                }
+
+                public bool HasNullCheck
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->hasNullCheck != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->hasNullCheck = (byte) (value ? 1 : 0);
                     }
                 }
             }
@@ -35862,6 +38150,7 @@ namespace CppSharp
                     internal byte hasPlaceholderType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal location;
                     internal byte @implicit;
+                    internal byte capturedByCopyInLambdaWithExplicitObjectParameter;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXThisExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -35954,6 +38243,19 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->@implicit = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool CapturedByCopyInLambdaWithExplicitObjectParameter
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->capturedByCopyInLambdaWithExplicitObjectParameter != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->capturedByCopyInLambdaWithExplicitObjectParameter = (byte) (value ? 1 : 0);
                     }
                 }
             }
@@ -36512,14 +38814,6 @@ namespace CppSharp
                     internal static extern uint GetargumentsCount(__IntPtr __instance);
                 }
 
-                public enum ConstructionKind
-                {
-                    Complete = 0,
-                    NonVirtualBase = 1,
-                    VirtualBase = 2,
-                    Delegating = 3
-                }
-
                 internal static new CXXConstructExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
                 {
                     if (native == __IntPtr.Zero)
@@ -36932,6 +39226,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
                     internal global::CppSharp.Parser.SourceLocation.__Internal lParenLoc;
                     internal global::CppSharp.Parser.SourceLocation.__Internal rParenLoc;
@@ -37173,7 +39468,7 @@ namespace CppSharp
 
             public unsafe partial class LambdaExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 104)]
+                [StructLayout(LayoutKind.Sequential, Size = 96)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -37201,8 +39496,6 @@ namespace CppSharp
                     internal uint capture_size;
                     internal global::CppSharp.Parser.SourceRange.__Internal introducerRange;
                     internal __IntPtr callOperator;
-                    internal __IntPtr dependentCallOperator;
-                    internal __IntPtr trailingRequiresClause;
                     internal byte isGenericLambda;
                     internal __IntPtr body;
                     internal byte isMutable;
@@ -37383,34 +39676,6 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->callOperator = value is null ? __IntPtr.Zero : value.__Instance;
-                    }
-                }
-
-                public global::CppSharp.Parser.AST.FunctionTemplate DependentCallOperator
-                {
-                    get
-                    {
-                        var __result0 = global::CppSharp.Parser.AST.FunctionTemplate.__GetOrCreateInstance(((__Internal*)__Instance)->dependentCallOperator, false);
-                        return __result0;
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->dependentCallOperator = value is null ? __IntPtr.Zero : value.__Instance;
-                    }
-                }
-
-                public global::CppSharp.Parser.AST.Expr TrailingRequiresClause
-                {
-                    get
-                    {
-                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->trailingRequiresClause, false);
-                        return __result0;
-                    }
-
-                    set
-                    {
-                        ((__Internal*)__Instance)->trailingRequiresClause = value is null ? __IntPtr.Zero : value.__Instance;
                     }
                 }
 
@@ -37601,7 +39866,7 @@ namespace CppSharp
 
             public unsafe partial class CXXNewExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 128)]
+                [StructLayout(LayoutKind.Sequential, Size = 132)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -37630,11 +39895,12 @@ namespace CppSharp
                     internal __IntPtr operatorDelete;
                     internal byte isArray;
                     internal uint numPlacementArgs;
+                    internal uint numImplicitArgs;
                     internal byte isParenTypeId;
                     internal global::CppSharp.Parser.SourceRange.__Internal typeIdParens;
                     internal byte isGlobalNew;
                     internal byte hasInitializer;
-                    internal global::CppSharp.Parser.AST.CXXNewExpr.InitializationStyle initializationStyle;
+                    internal global::CppSharp.Parser.AST.CXXNewInitializationStyle initializationStyle;
                     internal __IntPtr constructExpr;
                     internal global::CppSharp.Parser.SourceRange.__Internal directInitRange;
                     internal global::CppSharp.Parser.SourceRange.__Internal sourceRange1;
@@ -37659,16 +39925,6 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "?getplacement_argumentsCount@CXXNewExpr@AST@CppParser@CppSharp@@QAEIXZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern uint GetplacementArgumentsCount(__IntPtr __instance);
-                }
-
-                public enum InitializationStyle
-                {
-                    /// <summary>New-expression has no initializer as written.</summary>
-                    NoInit = 0,
-                    /// <summary>New-expression has a C++98 paren-delimited initializer.</summary>
-                    CallInit = 1,
-                    /// <summary>New-expression has a C++11 list-initializer.</summary>
-                    ListInit = 2
                 }
 
                 internal static new CXXNewExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
@@ -37840,6 +40096,19 @@ namespace CppSharp
                     }
                 }
 
+                public uint NumImplicitArgs
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numImplicitArgs;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numImplicitArgs = value;
+                    }
+                }
+
                 public bool IsParenTypeId
                 {
                     get
@@ -37894,7 +40163,7 @@ namespace CppSharp
                     }
                 }
 
-                public global::CppSharp.Parser.AST.CXXNewExpr.InitializationStyle initializationStyle
+                public global::CppSharp.Parser.AST.CXXNewInitializationStyle InitializationStyle
                 {
                     get
                     {
@@ -38364,7 +40633,9 @@ namespace CppSharp
                     internal byte isOrdinaryOrBitFieldObject;
                     internal byte refersToMatrixElement;
                     internal byte hasPlaceholderType;
-                    internal byte value;
+                    internal byte isStoredAsBoolean;
+                    internal byte isStoredAsComparisonResult;
+                    internal byte boolValue;
                     internal uint numArgs;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0TypeTraitExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -38435,16 +40706,42 @@ namespace CppSharp
                     *((global::CppSharp.Parser.AST.TypeTraitExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.TypeTraitExpr.__Internal*) _0.__Instance);
                 }
 
-                public bool Value
+                public bool IsStoredAsBoolean
                 {
                     get
                     {
-                        return ((__Internal*)__Instance)->value != 0;
+                        return ((__Internal*)__Instance)->isStoredAsBoolean != 0;
                     }
 
                     set
                     {
-                        ((__Internal*)__Instance)->value = (byte) (value ? 1 : 0);
+                        ((__Internal*)__Instance)->isStoredAsBoolean = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool IsStoredAsComparisonResult
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isStoredAsComparisonResult != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isStoredAsComparisonResult = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool BoolValue
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->boolValue != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->boolValue = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -39094,7 +41391,6 @@ namespace CppSharp
                     internal byte hasExplicitTemplateArgs;
                     internal uint numTemplateArgs;
                     internal byte requiresADL;
-                    internal byte isOverloaded;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0UnresolvedLookupExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -39176,17 +41472,169 @@ namespace CppSharp
                         ((__Internal*)__Instance)->requiresADL = (byte) (value ? 1 : 0);
                     }
                 }
+            }
 
-                public bool IsOverloaded
+            public unsafe partial class DependentTemplateIdExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 72)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal nameLoc;
+                    internal byte isConceptReference;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal lAngleLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal rAngleLoc;
+                    internal uint numTemplateArgs;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DependentTemplateIdExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0DependentTemplateIdExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new DependentTemplateIdExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new DependentTemplateIdExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new DependentTemplateIdExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (DependentTemplateIdExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static DependentTemplateIdExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new DependentTemplateIdExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private DependentTemplateIdExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected DependentTemplateIdExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public DependentTemplateIdExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DependentTemplateIdExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public DependentTemplateIdExpr(global::CppSharp.Parser.AST.DependentTemplateIdExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.DependentTemplateIdExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.DependentTemplateIdExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.DependentTemplateIdExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.SourceLocation NameLoc
                 {
                     get
                     {
-                        return ((__Internal*)__Instance)->isOverloaded != 0;
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->nameLoc);
                     }
 
                     set
                     {
-                        ((__Internal*)__Instance)->isOverloaded = (byte) (value ? 1 : 0);
+                        ((__Internal*)__Instance)->nameLoc = value.__Instance;
+                    }
+                }
+
+                public bool IsConceptReference
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isConceptReference != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isConceptReference = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation LAngleLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->lAngleLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->lAngleLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation RAngleLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->rAngleLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rAngleLoc = value.__Instance;
+                    }
+                }
+
+                public uint NumTemplateArgs
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->numTemplateArgs;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->numTemplateArgs = value;
                     }
                 }
             }
@@ -40652,9 +43100,234 @@ namespace CppSharp
                 }
             }
 
+            public unsafe partial class PackIndexingExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 84)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal byte isFullySubstituted;
+                    internal byte expandsToEmptyPack;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal ellipsisLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal packLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal rSquareLoc;
+                    internal __IntPtr packIdExpression;
+                    internal __IntPtr packDecl;
+                    internal __IntPtr indexExpr;
+                    internal __IntPtr selectedExpr;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0PackIndexingExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0PackIndexingExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new PackIndexingExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new PackIndexingExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new PackIndexingExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (PackIndexingExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static PackIndexingExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new PackIndexingExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private PackIndexingExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected PackIndexingExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public PackIndexingExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.PackIndexingExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public PackIndexingExpr(global::CppSharp.Parser.AST.PackIndexingExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.PackIndexingExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.PackIndexingExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.PackIndexingExpr.__Internal*) _0.__Instance);
+                }
+
+                public bool IsFullySubstituted
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->isFullySubstituted != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->isFullySubstituted = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public bool ExpandsToEmptyPack
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->expandsToEmptyPack != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->expandsToEmptyPack = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation EllipsisLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->ellipsisLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->ellipsisLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation PackLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->packLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->packLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.SourceLocation RSquareLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->rSquareLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rSquareLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr PackIdExpression
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->packIdExpression, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->packIdExpression = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Declaration PackDecl
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Declaration.__GetOrCreateInstance(((__Internal*)__Instance)->packDecl, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->packDecl = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr IndexExpr
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->indexExpr, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->indexExpr = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr SelectedExpr
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->selectedExpr, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->selectedExpr = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+            }
+
             public unsafe partial class SubstNonTypeTemplateParmExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 72)]
+                [StructLayout(LayoutKind.Sequential, Size = 80)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -40681,7 +43354,8 @@ namespace CppSharp
                     internal __IntPtr replacement;
                     internal __IntPtr associatedDecl;
                     internal uint index;
-                    internal byte isReferenceParameter;
+                    internal byte final;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal parameterType;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0SubstNonTypeTemplateParmExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr ctor(__IntPtr __instance);
@@ -40805,23 +43479,38 @@ namespace CppSharp
                     }
                 }
 
-                public bool IsReferenceParameter
+                public bool Final
                 {
                     get
                     {
-                        return ((__Internal*)__Instance)->isReferenceParameter != 0;
+                        return ((__Internal*)__Instance)->final != 0;
                     }
 
                     set
                     {
-                        ((__Internal*)__Instance)->isReferenceParameter = (byte) (value ? 1 : 0);
+                        ((__Internal*)__Instance)->final = (byte) (value ? 1 : 0);
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.QualifiedType ParameterType
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.AST.QualifiedType.__CreateInstance(new __IntPtr(&((__Internal*)__Instance)->parameterType));
+                    }
+
+                    set
+                    {
+                        if (ReferenceEquals(value, null))
+                            throw new global::System.ArgumentNullException("value", "Cannot be null because it is passed by value.");
+                        ((__Internal*)__Instance)->parameterType = *(global::CppSharp.Parser.AST.QualifiedType.__Internal*) value.__Instance;
                     }
                 }
             }
 
             public unsafe partial class SubstNonTypeTemplateParmPackExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 84)]
+                [StructLayout(LayoutKind.Sequential, Size = 88)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -40846,6 +43535,7 @@ namespace CppSharp
                     internal byte hasPlaceholderType;
                     internal __IntPtr associatedDecl;
                     internal uint index;
+                    internal byte final;
                     internal global::CppSharp.Parser.SourceLocation.__Internal parameterPackLocation;
                     internal global::CppSharp.Parser.AST.TemplateArgument.__Internal argumentPack;
 
@@ -40941,6 +43631,19 @@ namespace CppSharp
                     set
                     {
                         ((__Internal*)__Instance)->index = value;
+                    }
+                }
+
+                public bool Final
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->final != 0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->final = (byte) (value ? 1 : 0);
                     }
                 }
 
@@ -41638,7 +44341,7 @@ namespace CppSharp
 
             public unsafe partial class CoroutineSuspendExpr : global::CppSharp.Parser.AST.Expr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 80)]
+                [StructLayout(LayoutKind.Sequential, Size = 84)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -41667,6 +44370,7 @@ namespace CppSharp
                     internal __IntPtr suspendExpr;
                     internal __IntPtr resumeExpr;
                     internal __IntPtr operand;
+                    internal global::CppSharp.Parser.AST.CoroutineSuspendExpr.SuspendReturnType suspendReturnType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal keywordLoc;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CoroutineSuspendExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -41677,6 +44381,13 @@ namespace CppSharp
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CoroutineSuspendExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
                     internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                public enum SuspendReturnType
+                {
+                    SuspendVoid = 0,
+                    SuspendBool = 1,
+                    SuspendHandle = 2
                 }
 
                 public enum SubExpr
@@ -41848,6 +44559,19 @@ namespace CppSharp
                     }
                 }
 
+                public global::CppSharp.Parser.AST.CoroutineSuspendExpr.SuspendReturnType suspendReturnType
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->suspendReturnType;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->suspendReturnType = value;
+                    }
+                }
+
                 public global::CppSharp.Parser.SourceLocation KeywordLoc
                 {
                     get
@@ -41864,7 +44588,7 @@ namespace CppSharp
 
             public unsafe partial class CoawaitExpr : global::CppSharp.Parser.AST.CoroutineSuspendExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 84)]
+                [StructLayout(LayoutKind.Sequential, Size = 88)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -41893,6 +44617,7 @@ namespace CppSharp
                     internal __IntPtr suspendExpr;
                     internal __IntPtr resumeExpr;
                     internal __IntPtr operand;
+                    internal global::CppSharp.Parser.AST.CoroutineSuspendExpr.SuspendReturnType suspendReturnType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal keywordLoc;
                     internal byte isImplicit;
 
@@ -42119,7 +44844,7 @@ namespace CppSharp
 
             public unsafe partial class CoyieldExpr : global::CppSharp.Parser.AST.CoroutineSuspendExpr, IDisposable
             {
-                [StructLayout(LayoutKind.Sequential, Size = 80)]
+                [StructLayout(LayoutKind.Sequential, Size = 84)]
                 public new partial struct __Internal
                 {
                     internal global::CppSharp.Parser.AST.StmtClass stmtClass;
@@ -42148,6 +44873,7 @@ namespace CppSharp
                     internal __IntPtr suspendExpr;
                     internal __IntPtr resumeExpr;
                     internal __IntPtr operand;
+                    internal global::CppSharp.Parser.AST.CoroutineSuspendExpr.SuspendReturnType suspendReturnType;
                     internal global::CppSharp.Parser.SourceLocation.__Internal keywordLoc;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CoyieldExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -42251,6 +44977,7 @@ namespace CppSharp
                     internal byte path_empty;
                     internal uint path_size;
                     internal byte hasStoredFPFeatures;
+                    internal byte changesVolatileQualification;
                     internal global::CppSharp.Parser.AST.QualifiedType.__Internal typeAsWritten;
 
                     [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0BuiltinBitCastExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
@@ -42319,6 +45046,261 @@ namespace CppSharp
                     __ownsNativeInstance = true;
                     __RecordNativeToManagedMapping(__Instance, this);
                     *((global::CppSharp.Parser.AST.BuiltinBitCastExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.BuiltinBitCastExpr.__Internal*) _0.__Instance);
+                }
+            }
+
+            public unsafe partial class CXXReflectExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 60)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal operatorLoc;
+                    internal global::CppSharp.Parser.AST.ReflectionKind kind;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXReflectExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXReflectExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                internal static new CXXReflectExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new CXXReflectExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new CXXReflectExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (CXXReflectExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static CXXReflectExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new CXXReflectExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private CXXReflectExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected CXXReflectExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public CXXReflectExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXReflectExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public CXXReflectExpr(global::CppSharp.Parser.AST.CXXReflectExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXReflectExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.CXXReflectExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.CXXReflectExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.SourceLocation OperatorLoc
+                {
+                    get
+                    {
+                        return global::CppSharp.Parser.SourceLocation.__CreateInstance(((__Internal*)__Instance)->operatorLoc);
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->operatorLoc = value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.ReflectionKind Kind
+                {
+                    get
+                    {
+                        return ((__Internal*)__Instance)->kind;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->kind = value;
+                    }
+                }
+            }
+
+            public unsafe partial class CXXExpansionSelectExpr : global::CppSharp.Parser.AST.Expr, IDisposable
+            {
+                [StructLayout(LayoutKind.Sequential, Size = 60)]
+                public new partial struct __Internal
+                {
+                    internal global::CppSharp.Parser.AST.StmtClass stmtClass;
+                    internal global::CppSharp.Parser.SourceRange.__Internal sourceRange;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal beginLoc;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal endLoc;
+                    internal global::CppSharp.Parser.AST.ExprDependence dependence;
+                    internal global::CppSharp.Parser.AST.QualifiedType.__Internal type;
+                    internal byte isValueDependent;
+                    internal byte isTypeDependent;
+                    internal byte isInstantiationDependent;
+                    internal byte containsUnexpandedParameterPack;
+                    internal byte containsErrors;
+                    internal global::CppSharp.Parser.SourceLocation.__Internal exprLoc;
+                    internal byte isReadIfDiscardedInCPlusPlus11;
+                    internal byte isLValue;
+                    internal byte isPRValue;
+                    internal byte isXValue;
+                    internal byte isGLValue;
+                    internal byte isOrdinaryOrBitFieldObject;
+                    internal byte refersToMatrixElement;
+                    internal byte hasPlaceholderType;
+                    internal __IntPtr rangeExpr;
+                    internal __IntPtr indexExpr;
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionSelectExpr@AST@CppParser@CppSharp@@QAE@XZ", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr ctor(__IntPtr __instance);
+
+                    [SuppressUnmanagedCodeSecurity, DllImport("CppSharp.CppParser.dll", EntryPoint = "??0CXXExpansionSelectExpr@AST@CppParser@CppSharp@@QAE@ABV0123@@Z", CallingConvention = __CallingConvention.ThisCall)]
+                    internal static extern __IntPtr cctor(__IntPtr __instance, __IntPtr _0);
+                }
+
+                public enum SubExpr
+                {
+                    RANGE = 0,
+                    INDEX = 1,
+                    COUNT = 2
+                }
+
+                internal static new CXXExpansionSelectExpr __CreateInstance(__IntPtr native, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    return new CXXExpansionSelectExpr(native.ToPointer(), skipVTables);
+                }
+
+                internal static new CXXExpansionSelectExpr __GetOrCreateInstance(__IntPtr native, bool saveInstance = false, bool skipVTables = false)
+                {
+                    if (native == __IntPtr.Zero)
+                        return null;
+                    if (__TryGetNativeToManagedMapping(native, out var managed))
+                        return (CXXExpansionSelectExpr)managed;
+                    var result = __CreateInstance(native, skipVTables);
+                    if (saveInstance)
+                        __RecordNativeToManagedMapping(native, result);
+                    return result;
+                }
+
+                internal static CXXExpansionSelectExpr __CreateInstance(__Internal native, bool skipVTables = false)
+                {
+                    return new CXXExpansionSelectExpr(native, skipVTables);
+                }
+
+                private static void* __CopyValue(__Internal native)
+                {
+                    var ret = Marshal.AllocHGlobal(sizeof(__Internal));
+                    *(__Internal*) ret = native;
+                    return ret.ToPointer();
+                }
+
+                private CXXExpansionSelectExpr(__Internal native, bool skipVTables = false)
+                    : this(__CopyValue(native), skipVTables)
+                {
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                }
+
+                protected CXXExpansionSelectExpr(void* native, bool skipVTables = false)
+                    : base((void*) native)
+                {
+                }
+
+                public CXXExpansionSelectExpr()
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionSelectExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    __Internal.ctor(__Instance);
+                }
+
+                public CXXExpansionSelectExpr(global::CppSharp.Parser.AST.CXXExpansionSelectExpr _0)
+                    : this((void*) null)
+                {
+                    __Instance = Marshal.AllocHGlobal(sizeof(global::CppSharp.Parser.AST.CXXExpansionSelectExpr.__Internal));
+                    __ownsNativeInstance = true;
+                    __RecordNativeToManagedMapping(__Instance, this);
+                    *((global::CppSharp.Parser.AST.CXXExpansionSelectExpr.__Internal*) __Instance) = *((global::CppSharp.Parser.AST.CXXExpansionSelectExpr.__Internal*) _0.__Instance);
+                }
+
+                public global::CppSharp.Parser.AST.InitListExpr RangeExpr
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.InitListExpr.__GetOrCreateInstance(((__Internal*)__Instance)->rangeExpr, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->rangeExpr = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
+                }
+
+                public global::CppSharp.Parser.AST.Expr IndexExpr
+                {
+                    get
+                    {
+                        var __result0 = global::CppSharp.Parser.AST.Expr.__GetOrCreateInstance(((__Internal*)__Instance)->indexExpr, false);
+                        return __result0;
+                    }
+
+                    set
+                    {
+                        ((__Internal*)__Instance)->indexExpr = value is null ? __IntPtr.Zero : value.__Instance;
+                    }
                 }
             }
         }

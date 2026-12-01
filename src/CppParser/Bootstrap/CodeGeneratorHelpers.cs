@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CppSharp.AST;
 using CppSharp.AST.Extensions;
 using CppSharp.Generators;
@@ -29,7 +30,8 @@ namespace CppSharp
                 or "AbstractConditionalOperator"
                 or "CXXNamedCastExpr"
                 or "OverloadExpr"
-                or "CoroutineSuspendExpr";
+                or "CoroutineSuspendExpr"
+                or "LoopControlStmt";
 
         public static bool SkipProperty(Property property, bool skipBaseCheck = false)
         {
@@ -236,6 +238,24 @@ namespace CppSharp
             if (typeName.Contains("optional"))
                 return true;
 
+            // Types without a counterpart in the CppSharp AST (Clang 24).
+            // CallExpr, CompoundLiteralExpr, EmbedExpr, LambdaExpr, CXXNewExpr,
+            // TypeTraitExpr, OverloadExpr, DependentTemplateIdExpr, PackExpansionExpr, ...
+            if (typeName.Contains("AllocSizeAttr") ||
+                typeName.Contains("APValue") ||
+                typeName.Contains("EmbedDataStorage") ||
+                typeName.Contains("AssociatedConstraint") ||
+                typeName.Contains("ImplicitAllocationParameters") ||
+                typeName.Contains("TemplateDecl") ||
+                typeName.Contains("TemplateTemplateParmDecl") ||
+                typeName.Contains("TemplateName") ||
+                typeName.Contains("UnsignedOrNone"))
+                return true;
+
+            // CXXReflectExpr::opaqueValue
+            if (property.Type.GetPointee()?.Desugar() is BuiltinType { Type: PrimitiveType.Void })
+                return true;
+
             // ConstantExpr (TODO: Fix this properly)
             if (property.Name.Contains("resultAsAP") ||
                 property.Name.Contains("aPValueResult") ||
@@ -280,7 +300,12 @@ namespace CppSharp
             if (method.Name == "captures")
                 return true;
 
+            // Ranges of member template iterators (EmbedExpr::ChildElementIter) are
+            // not supported.
             var iteratorType = GetIteratorType(method);
+            if (iteratorType == null)
+                return true;
+
             string iteratorTypeName = GetIteratorTypeName(iteratorType, CppTypePrinter);
             if (iteratorTypeName.Contains("LambdaCapture"))
                 return true;
@@ -339,23 +364,18 @@ namespace CppSharp
             }
             else if (kind == GeneratorKind.CSharp)
             {
-                bool hasConflict = false;
-                switch (name)
-                {
-                    case "identKind":
-                    case "literalOperatorKind":
-                    case "resultStorageKind":
-                    case "aDLCallKind":
-                    case "initializationStyle":
-                    case "capturedStmt":
-                        hasConflict = true;
-                        break;
-                }
+                // Like the parser bindings, keep the name of a member that would
+                // otherwise clash with its class or a type nested in it (for example
+                // CallExpr::ADLCallKind and getADLCallKind()).
+                var upperName = CaseRenamePass.ConvertCaseString(decl,
+                    RenameCasePattern.UpperCamelCase);
+                var hasConflict = name == "capturedStmt" ||
+                    (decl.Namespace is Class @class && (@class.Name == upperName ||
+                        @class.Declarations.Any(d => d is Enumeration or Class &&
+                            d.IsGenerated && d.Name == upperName)));
 
                 if (!hasConflict)
-                    name = CSharpSources.SafeIdentifier(
-                        CaseRenamePass.ConvertCaseString(decl,
-                            RenameCasePattern.UpperCamelCase));
+                    name = CSharpSources.SafeIdentifier(upperName);
             }
             else throw new NotImplementedException();
 
@@ -454,7 +474,7 @@ namespace CppSharp
             {
                 templateSpecType = retType as TemplateSpecializationType;
                 typedefType = templateSpecType.Arguments[0].Type.Type as TypedefType;
-                typedefNameDecl = typedefType.Declaration as TypedefNameDecl;
+                typedefNameDecl = typedefType?.Declaration as TypedefNameDecl;
             }
             else
             {
@@ -462,11 +482,15 @@ namespace CppSharp
                 typedefNameDecl = typedefType.Declaration as TypedefNameDecl;
                 templateSpecType = typedefNameDecl.Type as TemplateSpecializationType;
                 typedefType = templateSpecType.Arguments[0].Type.Type as TypedefType;
-                typedefNameDecl = typedefType.Declaration as TypedefNameDecl;
-                typedefType = typedefNameDecl.Type as TypedefType;
+                typedefNameDecl = typedefType?.Declaration as TypedefNameDecl;
+                typedefType = typedefNameDecl?.Type as TypedefType;
                 if (typedefType != null)
                     typedefNameDecl = typedefType.Declaration as TypedefNameDecl;
             }
+
+            // The iterator is not a typedef, for example a member template.
+            if (typedefNameDecl == null)
+                return null;
 
             var iteratorType = typedefNameDecl.Type;
             if (iteratorType.IsPointerTo(out PointerType pointee))

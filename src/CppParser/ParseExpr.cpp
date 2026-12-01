@@ -42,7 +42,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->subExpr = static_cast<AST::Expr*>(WalkExpression(S->getSubExpr()));
-        _S->resultStorageKind = (AST::ConstantExpr::ResultStorageKind)S->getResultStorageKind();
+        _S->resultStorageKind = (AST::ConstantResultStorageKind)S->getResultStorageKind();
         _S->isImmediateInvocation = S->isImmediateInvocation();
         _S->hasAPValueResult = S->hasAPValueResult();
         _Expr = _S;
@@ -100,6 +100,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isNonOdrUse = (AST::NonOdrUseReason)S->isNonOdrUse();
         _S->refersToEnclosingVariableOrCapture = S->refersToEnclosingVariableOrCapture();
         _S->isImmediateEscalating = S->isImmediateEscalating();
+        _S->isCapturedByCopyInLambdaWithExplicitObjectParameter = S->isCapturedByCopyInLambdaWithExplicitObjectParameter();
         _Expr = _S;
         break;
     }
@@ -146,7 +147,6 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->scale = S->getScale();
-        _S->value = S->getValue().getLimitedValue();
         _Expr = _S;
         break;
     }
@@ -169,7 +169,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
-        _S->kind = (AST::CharacterLiteral::CharacterKind)S->getKind();
+        _S->kind = (AST::CharacterLiteralKind)S->getKind();
         _S->value = S->getValue();
         _Expr = _S;
         break;
@@ -246,7 +246,6 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->byteLength = S->getByteLength();
         _S->length = S->getLength();
         _S->charByteWidth = S->getCharByteWidth();
-        _S->kind = (AST::StringLiteral::StringKind)S->getKind();
         _S->isOrdinary = S->isOrdinary();
         _S->isWide = S->isWide();
         _S->isUTF8 = S->isUTF8();
@@ -279,9 +278,31 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
-        _S->identKind = (AST::PredefinedExpr::IdentKind)S->getIdentKind();
+        _S->identKind = (AST::PredefinedIdentKind)S->getIdentKind();
         _S->isTransparent = S->isTransparent();
         _S->identKindName = S->getIdentKindName();
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::OpenACCAsteriskSizeExprClass:
+    {
+        auto S = const_cast<clang::OpenACCAsteriskSizeExpr*>(llvm::cast<clang::OpenACCAsteriskSizeExpr>(Expr));
+        auto _S = new AST::OpenACCAsteriskSizeExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
         _Expr = _S;
         break;
     }
@@ -327,6 +348,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->subExpr = static_cast<AST::Expr*>(WalkExpression(S->getSubExpr()));
+        _S->isProducedByFoldExpansion = S->isProducedByFoldExpansion();
         _Expr = _S;
         break;
     }
@@ -437,6 +459,30 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _Expr = _S;
         break;
     }
+    case clang::Stmt::MatrixSingleSubscriptExprClass:
+    {
+        auto S = const_cast<clang::MatrixSingleSubscriptExpr*>(llvm::cast<clang::MatrixSingleSubscriptExpr>(Expr));
+        auto _S = new AST::MatrixSingleSubscriptExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->base = static_cast<AST::Expr*>(WalkExpression(S->getBase()));
+        _S->rowIdx = static_cast<AST::Expr*>(WalkExpression(S->getRowIdx()));
+        _Expr = _S;
+        break;
+    }
     case clang::Stmt::MatrixSubscriptExprClass:
     {
         auto S = const_cast<clang::MatrixSubscriptExpr*>(llvm::cast<clang::MatrixSubscriptExpr>(Expr));
@@ -486,6 +532,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->aDLCallKind = (AST::CallExpr::ADLCallKind)S->getADLCallKind();
         _S->usesADL = S->usesADL();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->usesMemberSyntax = S->usesMemberSyntax();
+        _S->coroElideSafe = S->isCoroElideSafe();
         _S->numArgs = S->getNumArgs();
         _S->builtinCallee = S->getBuiltinCallee();
         _S->isCallToStdMove = S->isCallToStdMove();
@@ -549,6 +597,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->initializer = static_cast<AST::Expr*>(WalkExpression(S->getInitializer()));
         _S->fileScope = S->isFileScope();
+        _S->hasStaticStorage = S->hasStaticStorage();
         _Expr = _S;
         break;
     }
@@ -578,6 +627,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->isPartOfExplicitCast = S->isPartOfExplicitCast();
         _Expr = _S;
         break;
@@ -608,6 +658,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _Expr = _S;
         break;
@@ -649,6 +700,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isCompoundAssignmentOp = S->isCompoundAssignmentOp();
         _S->isShiftAssignOp = S->isShiftAssignOp();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->hasExcludedOverflowPattern = S->hasExcludedOverflowPattern();
         _Expr = _S;
         break;
     }
@@ -689,6 +741,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isCompoundAssignmentOp = S->isCompoundAssignmentOp();
         _S->isShiftAssignOp = S->isShiftAssignOp();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->hasExcludedOverflowPattern = S->hasExcludedOverflowPattern();
         _S->computationLHSType = GetQualifiedType(S->getComputationLHSType());
         _S->computationResultType = GetQualifiedType(S->getComputationResultType());
         _Expr = _S;
@@ -842,6 +895,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
         _S->srcExpr = static_cast<AST::Expr*>(WalkExpression(S->getSrcExpr()));
         _Expr = _S;
         break;
@@ -916,7 +970,9 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->subExpr = static_cast<AST::Expr*>(WalkExpression(S->getSubExpr()));
+        _S->varargABI = (AST::VAArgExpr::VarArgKind)S->getVarargABI();
         _S->isMicrosoftABI = S->isMicrosoftABI();
+        _S->isZOSABI = S->isZOSABI();
         _Expr = _S;
         break;
     }
@@ -940,8 +996,33 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->builtinStr = S->getBuiltinStr();
-        _S->identKind = (AST::SourceLocExpr::IdentKind)S->getIdentKind();
+        _S->identKind = (AST::SourceLocIdentKind)S->getIdentKind();
         _S->isIntType = S->isIntType();
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::EmbedExprClass:
+    {
+        auto S = const_cast<clang::EmbedExpr*>(llvm::cast<clang::EmbedExpr>(Expr));
+        auto _S = new AST::EmbedExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->fileName = S->getFileName();
+        _S->startingElementPos = S->getStartingElementPos();
+        _S->dataElementCount = S->getDataElementCount();
         _Expr = _S;
         break;
     }
@@ -965,6 +1046,9 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->numInits = S->getNumInits();
+        _S->numInitsWithEmbedExpanded = S->getNumInitsWithEmbedExpanded();
+        _S->hasZeroInits = S->hasZeroInits();
+        _S->hasOneInit = S->hasOneInit();
         _S->arrayFiller = static_cast<AST::Expr*>(WalkExpression(S->getArrayFiller()));
         _S->hasArrayFiller = S->hasArrayFiller();
         _S->hasDesignatedInit = S->hasDesignatedInit();
@@ -1197,6 +1281,31 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _Expr = _S;
         break;
     }
+    case clang::Stmt::MatrixElementExprClass:
+    {
+        auto S = const_cast<clang::MatrixElementExpr*>(llvm::cast<clang::MatrixElementExpr>(Expr));
+        auto _S = new AST::MatrixElementExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->base = static_cast<AST::Expr*>(WalkExpression(S->getBase()));
+        _S->numElements = S->getNumElements();
+        _S->containsDuplicateElements = S->containsDuplicateElements();
+        _Expr = _S;
+        break;
+    }
     case clang::Stmt::BlockExprClass:
     {
         auto S = const_cast<clang::BlockExpr*>(llvm::cast<clang::BlockExpr>(Expr));
@@ -1294,10 +1403,63 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->weak = static_cast<AST::Expr*>(WalkExpression(S->getWeak()));
         _S->valueType = GetQualifiedType(S->getValueType());
         _S->op = (AST::AtomicExpr::AtomicOp)S->getOp();
+        _S->opAsString = S->getOpAsString();
         _S->numSubExprs = S->getNumSubExprs();
         _S->isVolatile = S->isVolatile();
         _S->isCmpXChg = S->isCmpXChg();
+        _S->hasVal1Operand = S->hasVal1Operand();
         _S->isOpenCL = S->isOpenCL();
+        _S->isHIP = S->isHIP();
+        _S->threadPrivateMemoryAtomicsAreUndefined = S->threadPrivateMemoryAtomicsAreUndefined();
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::ArraySectionExprClass:
+    {
+        auto S = const_cast<clang::ArraySectionExpr*>(llvm::cast<clang::ArraySectionExpr>(Expr));
+        auto _S = new AST::ArraySectionExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->elementType = GetQualifiedType(S->getElementType());
+        _S->baseType = GetQualifiedType(S->getBaseType());
+        _S->isOMPArraySection = S->isOMPArraySection();
+        _S->isOpenACCArraySection = S->isOpenACCArraySection();
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::HLSLOutArgExprClass:
+    {
+        auto S = const_cast<clang::HLSLOutArgExpr*>(llvm::cast<clang::HLSLOutArgExpr>(Expr));
+        auto _S = new AST::HLSLOutArgExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->isInOut = S->isInOut();
         _Expr = _S;
         break;
     }
@@ -1346,6 +1508,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->aDLCallKind = (AST::CallExpr::ADLCallKind)S->getADLCallKind();
         _S->usesADL = S->usesADL();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->usesMemberSyntax = S->usesMemberSyntax();
+        _S->coroElideSafe = S->isCoroElideSafe();
         _S->numArgs = S->getNumArgs();
         _S->builtinCallee = S->getBuiltinCallee();
         _S->isCallToStdMove = S->isCallToStdMove();
@@ -1357,6 +1521,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->_operator = (AST::OverloadedOperatorKind)S->getOperator();
         _S->isAssignmentOp = S->isAssignmentOp();
         _S->isComparisonOp = S->isComparisonOp();
+        _S->isReversed = S->isReversed();
         _S->isInfixBinaryOp = S->isInfixBinaryOp();
         _Expr = _S;
         break;
@@ -1384,6 +1549,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->aDLCallKind = (AST::CallExpr::ADLCallKind)S->getADLCallKind();
         _S->usesADL = S->usesADL();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->usesMemberSyntax = S->usesMemberSyntax();
+        _S->coroElideSafe = S->isCoroElideSafe();
         _S->numArgs = S->getNumArgs();
         _S->builtinCallee = S->getBuiltinCallee();
         _S->isCallToStdMove = S->isCallToStdMove();
@@ -1421,6 +1588,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->aDLCallKind = (AST::CallExpr::ADLCallKind)S->getADLCallKind();
         _S->usesADL = S->usesADL();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->usesMemberSyntax = S->usesMemberSyntax();
+        _S->coroElideSafe = S->isCoroElideSafe();
         _S->numArgs = S->getNumArgs();
         _S->builtinCallee = S->getBuiltinCallee();
         _S->isCallToStdMove = S->isCallToStdMove();
@@ -1488,6 +1657,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->castName = S->getCastName();
         _Expr = _S;
@@ -1519,6 +1689,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->castName = S->getCastName();
         _S->isAlwaysNull = S->isAlwaysNull();
@@ -1551,6 +1722,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->castName = S->getCastName();
         _Expr = _S;
@@ -1582,6 +1754,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->castName = S->getCastName();
         _Expr = _S;
@@ -1613,6 +1786,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->castName = S->getCastName();
         _Expr = _S;
@@ -1641,6 +1815,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->aDLCallKind = (AST::CallExpr::ADLCallKind)S->getADLCallKind();
         _S->usesADL = S->usesADL();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->usesMemberSyntax = S->usesMemberSyntax();
+        _S->coroElideSafe = S->isCoroElideSafe();
         _S->numArgs = S->getNumArgs();
         _S->builtinCallee = S->getBuiltinCallee();
         _S->isCallToStdMove = S->isCallToStdMove();
@@ -1742,6 +1918,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isPotentiallyEvaluated = S->isPotentiallyEvaluated();
         _S->isTypeOperand = S->isTypeOperand();
         _S->exprOperand = static_cast<AST::Expr*>(WalkExpression(S->getExprOperand()));
+        _S->hasNullCheck = S->hasNullCheck();
         _Expr = _S;
         break;
     }
@@ -1837,6 +2014,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->implicit = S->isImplicit();
+        _S->capturedByCopyInLambdaWithExplicitObjectParameter = S->isCapturedByCopyInLambdaWithExplicitObjectParameter();
         _Expr = _S;
         break;
     }
@@ -2016,6 +2194,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
         _S->isListInitialization = S->isListInitialization();
         _Expr = _S;
@@ -2076,8 +2255,6 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->capture_size = S->capture_size();
         _S->callOperator = static_cast<AST::Method*>(WalkDeclaration(S->getCallOperator()));
-        _S->dependentCallOperator = static_cast<AST::FunctionTemplate*>(WalkDeclaration(S->getDependentCallOperator()));
-        _S->trailingRequiresClause = static_cast<AST::Expr*>(WalkExpression(S->getTrailingRequiresClause().ConstraintExpr));
         _S->isGenericLambda = S->isGenericLambda();
         _S->body = static_cast<AST::Stmt*>(WalkStatement(S->getBody()));
         _S->isMutable = S->isMutable();
@@ -2137,10 +2314,11 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->operatorDelete = static_cast<AST::Function*>(WalkDeclaration(S->getOperatorDelete()));
         _S->isArray = S->isArray();
         _S->numPlacementArgs = S->getNumPlacementArgs();
+        _S->numImplicitArgs = S->getNumImplicitArgs();
         _S->isParenTypeId = S->isParenTypeId();
         _S->isGlobalNew = S->isGlobalNew();
         _S->hasInitializer = S->hasInitializer();
-        _S->initializationStyle = (AST::CXXNewExpr::InitializationStyle)S->getInitializationStyle();
+        _S->initializationStyle = (AST::CXXNewInitializationStyle)S->getInitializationStyle();
         _S->constructExpr = static_cast<AST::CXXConstructExpr*>(WalkExpression(S->getConstructExpr()));
         for (auto _E : S->placement_arguments())
         {
@@ -2222,7 +2400,9 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
         _S->refersToMatrixElement = S->refersToMatrixElement();
         _S->hasPlaceholderType = S->hasPlaceholderType();
-        _S->value = !S->isValueDependent() && S->isStoredAsBoolean() && S->getBoolValue();
+        _S->isStoredAsBoolean = S->isStoredAsBoolean();
+        _S->isStoredAsComparisonResult = S->isStoredAsComparisonResult();
+        _S->boolValue = S->getBoolValue();
         _S->numArgs = S->getNumArgs();
         _Expr = _S;
         break;
@@ -2300,7 +2480,30 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->hasExplicitTemplateArgs = S->hasExplicitTemplateArgs();
         _S->numTemplateArgs = S->getNumTemplateArgs();
         _S->requiresADL = S->requiresADL();
-        _S->isOverloaded = S->getNumDecls() > 1;
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::DependentTemplateIdExprClass:
+    {
+        auto S = const_cast<clang::DependentTemplateIdExpr*>(llvm::cast<clang::DependentTemplateIdExpr>(Expr));
+        auto _S = new AST::DependentTemplateIdExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->isConceptReference = S->isConceptReference();
+        _S->numTemplateArgs = S->getNumTemplateArgs();
         _Expr = _S;
         break;
     }
@@ -2516,6 +2719,34 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _Expr = _S;
         break;
     }
+    case clang::Stmt::PackIndexingExprClass:
+    {
+        auto S = const_cast<clang::PackIndexingExpr*>(llvm::cast<clang::PackIndexingExpr>(Expr));
+        auto _S = new AST::PackIndexingExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->isFullySubstituted = S->isFullySubstituted();
+        _S->expandsToEmptyPack = S->expandsToEmptyPack();
+        _S->packIdExpression = static_cast<AST::Expr*>(WalkExpression(S->getPackIdExpression()));
+        _S->packDecl = static_cast<AST::Declaration*>(WalkDeclaration(S->getPackDecl()));
+        _S->indexExpr = static_cast<AST::Expr*>(WalkExpression(S->getIndexExpr()));
+        _S->selectedExpr = static_cast<AST::Expr*>(WalkExpression(S->getSelectedExpr()));
+        _Expr = _S;
+        break;
+    }
     case clang::Stmt::SubstNonTypeTemplateParmExprClass:
     {
         auto S = const_cast<clang::SubstNonTypeTemplateParmExpr*>(llvm::cast<clang::SubstNonTypeTemplateParmExpr>(Expr));
@@ -2538,7 +2769,8 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->replacement = static_cast<AST::Expr*>(WalkExpression(S->getReplacement()));
         _S->associatedDecl = static_cast<AST::Declaration*>(WalkDeclaration(S->getAssociatedDecl()));
         _S->index = S->getIndex();
-        _S->isReferenceParameter = S->getParameterType()->isReferenceType();
+        _S->final = S->getFinal();
+        _S->parameterType = GetQualifiedType(S->getParameterType());
         _Expr = _S;
         break;
     }
@@ -2563,6 +2795,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->hasPlaceholderType = S->hasPlaceholderType();
         _S->associatedDecl = static_cast<AST::Declaration*>(WalkDeclaration(S->getAssociatedDecl()));
         _S->index = S->getIndex();
+        _S->final = S->getFinal();
         _S->argumentPack = WalkTemplateArgument(S->getArgumentPack());
         _Expr = _S;
         break;
@@ -2693,6 +2926,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->suspendExpr = static_cast<AST::Expr*>(WalkExpression(S->getSuspendExpr()));
         _S->resumeExpr = static_cast<AST::Expr*>(WalkExpression(S->getResumeExpr()));
         _S->operand = static_cast<AST::Expr*>(WalkExpression(S->getOperand()));
+        _S->suspendReturnType = (AST::CoroutineSuspendExpr::SuspendReturnType)S->getSuspendReturnType();
         _S->isImplicit = S->isImplicit();
         _Expr = _S;
         break;
@@ -2746,6 +2980,7 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->suspendExpr = static_cast<AST::Expr*>(WalkExpression(S->getSuspendExpr()));
         _S->resumeExpr = static_cast<AST::Expr*>(WalkExpression(S->getResumeExpr()));
         _S->operand = static_cast<AST::Expr*>(WalkExpression(S->getOperand()));
+        _S->suspendReturnType = (AST::CoroutineSuspendExpr::SuspendReturnType)S->getSuspendReturnType();
         _Expr = _S;
         break;
     }
@@ -2775,7 +3010,55 @@ AST::Expr* Parser::WalkExpression(const clang::Expr* Expr)
         _S->path_empty = S->path_empty();
         _S->path_size = S->path_size();
         _S->hasStoredFPFeatures = S->hasStoredFPFeatures();
+        _S->changesVolatileQualification = S->changesVolatileQualification();
         _S->typeAsWritten = GetQualifiedType(S->getTypeAsWritten());
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::CXXReflectExprClass:
+    {
+        auto S = const_cast<clang::CXXReflectExpr*>(llvm::cast<clang::CXXReflectExpr>(Expr));
+        auto _S = new AST::CXXReflectExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->kind = (AST::ReflectionKind)S->getKind();
+        _Expr = _S;
+        break;
+    }
+    case clang::Stmt::CXXExpansionSelectExprClass:
+    {
+        auto S = const_cast<clang::CXXExpansionSelectExpr*>(llvm::cast<clang::CXXExpansionSelectExpr>(Expr));
+        auto _S = new AST::CXXExpansionSelectExpr();
+        _S->dependence = (AST::ExprDependence)S->getDependence();
+        _S->type = GetQualifiedType(S->getType());
+        _S->isValueDependent = S->isValueDependent();
+        _S->isTypeDependent = S->isTypeDependent();
+        _S->isInstantiationDependent = S->isInstantiationDependent();
+        _S->containsUnexpandedParameterPack = S->containsUnexpandedParameterPack();
+        _S->containsErrors = S->containsErrors();
+        _S->isReadIfDiscardedInCPlusPlus11 = S->isReadIfDiscardedInCPlusPlus11();
+        _S->isLValue = S->isLValue();
+        _S->isPRValue = S->isPRValue();
+        _S->isXValue = S->isXValue();
+        _S->isGLValue = S->isGLValue();
+        _S->isOrdinaryOrBitFieldObject = S->isOrdinaryOrBitFieldObject();
+        _S->refersToMatrixElement = S->refersToMatrixElement();
+        _S->hasPlaceholderType = S->hasPlaceholderType();
+        _S->rangeExpr = static_cast<AST::InitListExpr*>(WalkExpression(S->getRangeExpr()));
+        _S->indexExpr = static_cast<AST::Expr*>(WalkExpression(S->getIndexExpr()));
         _Expr = _S;
         break;
     }

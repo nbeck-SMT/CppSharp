@@ -199,15 +199,31 @@ IndirectGotoStmt::IndirectGotoStmt()
 {
 }
 
+LoopControlStmt::LoopControlStmt()
+    : Stmt(StmtClass::NoStmt)
+    , kwLoc(SourceLocation())
+    , isNamed(false)
+    , labelLoc(SourceLocation())
+    , namedLoopOrSwitch(nullptr)
+{
+}
+
+LoopControlStmt::LoopControlStmt(StmtClass klass)
+    : Stmt(klass)
+    , kwLoc(SourceLocation())
+    , isNamed(false)
+    , labelLoc(SourceLocation())
+    , namedLoopOrSwitch(nullptr)
+{
+}
+
 ContinueStmt::ContinueStmt()
-    : Stmt(StmtClass::ContinueStmt)
-    , continueLoc(SourceLocation())
+    : LoopControlStmt(StmtClass::ContinueStmt)
 {
 }
 
 BreakStmt::BreakStmt()
-    : Stmt(StmtClass::BreakStmt)
-    , breakLoc(SourceLocation())
+    : LoopControlStmt(StmtClass::BreakStmt)
 {
 }
 
@@ -215,6 +231,13 @@ ReturnStmt::ReturnStmt()
     : Stmt(StmtClass::ReturnStmt)
     , retValue(nullptr)
     , returnLoc(SourceLocation())
+{
+}
+
+DeferStmt::DeferStmt()
+    : Stmt(StmtClass::DeferStmt)
+    , deferLoc(SourceLocation())
+    , body(nullptr)
 {
 }
 
@@ -253,6 +276,7 @@ GCCAsmStmt::AsmStringPiece::AsmStringPiece()
 GCCAsmStmt::GCCAsmStmt()
     : AsmStmt(StmtClass::GCCAsmStmt)
     , rParenLoc(SourceLocation())
+    , asmStringExpr(nullptr)
     , isAsmGoto(false)
     , numLabels(0)
 {
@@ -382,6 +406,34 @@ CoreturnStmt::CoreturnStmt()
     , operand(nullptr)
     , promiseCall(nullptr)
     , isImplicit(false)
+{
+}
+
+CXXExpansionStmtPattern::CXXExpansionStmtPattern()
+    : Stmt(StmtClass::CXXExpansionStmtPattern)
+    , lParenLoc(SourceLocation())
+    , colonLoc(SourceLocation())
+    , rParenLoc(SourceLocation())
+    , kind(CXXExpansionStmtPattern::ExpansionStmtKind::Enumerating)
+    , isDependent(false)
+    , isEnumerating(false)
+    , isIterating(false)
+    , isDestructuring(false)
+    , numSubStmts(0)
+    , init(nullptr)
+    , body(nullptr)
+    , rangeVarStmt(nullptr)
+    , beginVarStmt(nullptr)
+    , iterVarStmt(nullptr)
+    , decompositionDeclStmt(nullptr)
+    , expansionInitializer(nullptr)
+{
+}
+
+CXXExpansionStmtInstantiation::CXXExpansionStmtInstantiation()
+    : Stmt(StmtClass::CXXExpansionStmtInstantiation)
+    , numSubStmts(0)
+    , shouldApplyLifetimeExtensionToPreamble(false)
 {
 }
 

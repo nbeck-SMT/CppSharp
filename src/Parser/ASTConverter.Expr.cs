@@ -27,12 +27,14 @@ namespace CppSharp
         public abstract TRet VisitImaginaryLiteral(ImaginaryLiteral expr);
         public abstract TRet VisitStringLiteral(StringLiteral expr);
         public abstract TRet VisitPredefinedExpr(PredefinedExpr expr);
+        public abstract TRet VisitOpenACCAsteriskSizeExpr(OpenACCAsteriskSizeExpr expr);
         public abstract TRet VisitSYCLUniqueStableNameExpr(SYCLUniqueStableNameExpr expr);
         public abstract TRet VisitParenExpr(ParenExpr expr);
         public abstract TRet VisitUnaryOperator(UnaryOperator expr);
         public abstract TRet VisitOffsetOfExpr(OffsetOfExpr expr);
         public abstract TRet VisitUnaryExprOrTypeTraitExpr(UnaryExprOrTypeTraitExpr expr);
         public abstract TRet VisitArraySubscriptExpr(ArraySubscriptExpr expr);
+        public abstract TRet VisitMatrixSingleSubscriptExpr(MatrixSingleSubscriptExpr expr);
         public abstract TRet VisitMatrixSubscriptExpr(MatrixSubscriptExpr expr);
         public abstract TRet VisitCallExpr(CallExpr expr);
         public abstract TRet VisitMemberExpr(MemberExpr expr);
@@ -51,6 +53,7 @@ namespace CppSharp
         public abstract TRet VisitGNUNullExpr(GNUNullExpr expr);
         public abstract TRet VisitVAArgExpr(VAArgExpr expr);
         public abstract TRet VisitSourceLocExpr(SourceLocExpr expr);
+        public abstract TRet VisitEmbedExpr(EmbedExpr expr);
         public abstract TRet VisitInitListExpr(InitListExpr expr);
         public abstract TRet VisitDesignatedInitExpr(DesignatedInitExpr expr);
         public abstract TRet VisitNoInitExpr(NoInitExpr expr);
@@ -61,11 +64,13 @@ namespace CppSharp
         public abstract TRet VisitParenListExpr(ParenListExpr expr);
         public abstract TRet VisitGenericSelectionExpr(GenericSelectionExpr expr);
         public abstract TRet VisitExtVectorElementExpr(ExtVectorElementExpr expr);
+        public abstract TRet VisitMatrixElementExpr(MatrixElementExpr expr);
         public abstract TRet VisitBlockExpr(BlockExpr expr);
         public abstract TRet VisitAsTypeExpr(AsTypeExpr expr);
         public abstract TRet VisitPseudoObjectExpr(PseudoObjectExpr expr);
         public abstract TRet VisitAtomicExpr(AtomicExpr expr);
-        public abstract TRet VisitTypoExpr(TypoExpr expr);
+        public abstract TRet VisitArraySectionExpr(ArraySectionExpr expr);
+        public abstract TRet VisitHLSLOutArgExpr(HLSLOutArgExpr expr);
         public abstract TRet VisitRecoveryExpr(RecoveryExpr expr);
         public abstract TRet VisitCXXOperatorCallExpr(CXXOperatorCallExpr expr);
         public abstract TRet VisitCXXMemberCallExpr(CXXMemberCallExpr expr);
@@ -102,6 +107,7 @@ namespace CppSharp
         public abstract TRet VisitArrayTypeTraitExpr(ArrayTypeTraitExpr expr);
         public abstract TRet VisitExpressionTraitExpr(ExpressionTraitExpr expr);
         public abstract TRet VisitUnresolvedLookupExpr(UnresolvedLookupExpr expr);
+        public abstract TRet VisitDependentTemplateIdExpr(DependentTemplateIdExpr expr);
         public abstract TRet VisitDependentScopeDeclRefExpr(DependentScopeDeclRefExpr expr);
         public abstract TRet VisitExprWithCleanups(ExprWithCleanups expr);
         public abstract TRet VisitCXXUnresolvedConstructExpr(CXXUnresolvedConstructExpr expr);
@@ -110,6 +116,7 @@ namespace CppSharp
         public abstract TRet VisitCXXNoexceptExpr(CXXNoexceptExpr expr);
         public abstract TRet VisitPackExpansionExpr(PackExpansionExpr expr);
         public abstract TRet VisitSizeOfPackExpr(SizeOfPackExpr expr);
+        public abstract TRet VisitPackIndexingExpr(PackIndexingExpr expr);
         public abstract TRet VisitSubstNonTypeTemplateParmExpr(SubstNonTypeTemplateParmExpr expr);
         public abstract TRet VisitSubstNonTypeTemplateParmPackExpr(SubstNonTypeTemplateParmPackExpr expr);
         public abstract TRet VisitFunctionParmPackExpr(FunctionParmPackExpr expr);
@@ -120,6 +127,8 @@ namespace CppSharp
         public abstract TRet VisitDependentCoawaitExpr(DependentCoawaitExpr expr);
         public abstract TRet VisitCoyieldExpr(CoyieldExpr expr);
         public abstract TRet VisitBuiltinBitCastExpr(BuiltinBitCastExpr expr);
+        public abstract TRet VisitCXXReflectExpr(CXXReflectExpr expr);
+        public abstract TRet VisitCXXExpansionSelectExpr(CXXExpansionSelectExpr expr);
 
         public virtual TRet Visit(Parser.AST.Expr expr)
         {
@@ -178,6 +187,11 @@ namespace CppSharp
                     var _expr = PredefinedExpr.__CreateInstance(expr.__Instance);
                     return VisitPredefinedExpr(_expr);
                 }
+                case StmtClass.OpenACCAsteriskSizeExpr:
+                {
+                    var _expr = OpenACCAsteriskSizeExpr.__CreateInstance(expr.__Instance);
+                    return VisitOpenACCAsteriskSizeExpr(_expr);
+                }
                 case StmtClass.SYCLUniqueStableNameExpr:
                 {
                     var _expr = SYCLUniqueStableNameExpr.__CreateInstance(expr.__Instance);
@@ -207,6 +221,11 @@ namespace CppSharp
                 {
                     var _expr = ArraySubscriptExpr.__CreateInstance(expr.__Instance);
                     return VisitArraySubscriptExpr(_expr);
+                }
+                case StmtClass.MatrixSingleSubscriptExpr:
+                {
+                    var _expr = MatrixSingleSubscriptExpr.__CreateInstance(expr.__Instance);
+                    return VisitMatrixSingleSubscriptExpr(_expr);
                 }
                 case StmtClass.MatrixSubscriptExpr:
                 {
@@ -298,6 +317,11 @@ namespace CppSharp
                     var _expr = SourceLocExpr.__CreateInstance(expr.__Instance);
                     return VisitSourceLocExpr(_expr);
                 }
+                case StmtClass.EmbedExpr:
+                {
+                    var _expr = EmbedExpr.__CreateInstance(expr.__Instance);
+                    return VisitEmbedExpr(_expr);
+                }
                 case StmtClass.InitListExpr:
                 {
                     var _expr = InitListExpr.__CreateInstance(expr.__Instance);
@@ -348,6 +372,11 @@ namespace CppSharp
                     var _expr = ExtVectorElementExpr.__CreateInstance(expr.__Instance);
                     return VisitExtVectorElementExpr(_expr);
                 }
+                case StmtClass.MatrixElementExpr:
+                {
+                    var _expr = MatrixElementExpr.__CreateInstance(expr.__Instance);
+                    return VisitMatrixElementExpr(_expr);
+                }
                 case StmtClass.BlockExpr:
                 {
                     var _expr = BlockExpr.__CreateInstance(expr.__Instance);
@@ -368,10 +397,15 @@ namespace CppSharp
                     var _expr = AtomicExpr.__CreateInstance(expr.__Instance);
                     return VisitAtomicExpr(_expr);
                 }
-                case StmtClass.TypoExpr:
+                case StmtClass.ArraySectionExpr:
                 {
-                    var _expr = TypoExpr.__CreateInstance(expr.__Instance);
-                    return VisitTypoExpr(_expr);
+                    var _expr = ArraySectionExpr.__CreateInstance(expr.__Instance);
+                    return VisitArraySectionExpr(_expr);
+                }
+                case StmtClass.HLSLOutArgExpr:
+                {
+                    var _expr = HLSLOutArgExpr.__CreateInstance(expr.__Instance);
+                    return VisitHLSLOutArgExpr(_expr);
                 }
                 case StmtClass.RecoveryExpr:
                 {
@@ -553,6 +587,11 @@ namespace CppSharp
                     var _expr = UnresolvedLookupExpr.__CreateInstance(expr.__Instance);
                     return VisitUnresolvedLookupExpr(_expr);
                 }
+                case StmtClass.DependentTemplateIdExpr:
+                {
+                    var _expr = DependentTemplateIdExpr.__CreateInstance(expr.__Instance);
+                    return VisitDependentTemplateIdExpr(_expr);
+                }
                 case StmtClass.DependentScopeDeclRefExpr:
                 {
                     var _expr = DependentScopeDeclRefExpr.__CreateInstance(expr.__Instance);
@@ -592,6 +631,11 @@ namespace CppSharp
                 {
                     var _expr = SizeOfPackExpr.__CreateInstance(expr.__Instance);
                     return VisitSizeOfPackExpr(_expr);
+                }
+                case StmtClass.PackIndexingExpr:
+                {
+                    var _expr = PackIndexingExpr.__CreateInstance(expr.__Instance);
+                    return VisitPackIndexingExpr(_expr);
                 }
                 case StmtClass.SubstNonTypeTemplateParmExpr:
                 {
@@ -643,6 +687,16 @@ namespace CppSharp
                     var _expr = BuiltinBitCastExpr.__CreateInstance(expr.__Instance);
                     return VisitBuiltinBitCastExpr(_expr);
                 }
+                case StmtClass.CXXReflectExpr:
+                {
+                    var _expr = CXXReflectExpr.__CreateInstance(expr.__Instance);
+                    return VisitCXXReflectExpr(_expr);
+                }
+                case StmtClass.CXXExpansionSelectExpr:
+                {
+                    var _expr = CXXExpansionSelectExpr.__CreateInstance(expr.__Instance);
+                    return VisitCXXExpansionSelectExpr(_expr);
+                }
                 default:
                     throw new System.NotImplementedException(expr.StmtClass.ToString());
             }
@@ -674,7 +728,7 @@ namespace CppSharp
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.SubExpr = VisitExpression(expr.SubExpr) as AST.Expr;
-            _expr.resultStorageKind = (AST.ConstantExpr.ResultStorageKind) expr.resultStorageKind;
+            _expr.ResultStorageKind = (AST.ConstantResultStorageKind) expr.ResultStorageKind;
             _expr.IsImmediateInvocation = expr.IsImmediateInvocation;
             _expr.HasAPValueResult = expr.HasAPValueResult;
             return _expr;
@@ -744,6 +798,7 @@ namespace CppSharp
             _expr.IsNonOdrUse = (AST.NonOdrUseReason) expr.IsNonOdrUse;
             _expr.RefersToEnclosingVariableOrCapture = expr.RefersToEnclosingVariableOrCapture;
             _expr.IsImmediateEscalating = expr.IsImmediateEscalating;
+            _expr.IsCapturedByCopyInLambdaWithExplicitObjectParameter = expr.IsCapturedByCopyInLambdaWithExplicitObjectParameter;
             return _expr;
         }
 
@@ -798,7 +853,6 @@ namespace CppSharp
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.Location = VisitSourceLocation(expr.Location);
             _expr.Scale = expr.Scale;
-            _expr.Value = expr.Value;
             return _expr;
         }
 
@@ -825,7 +879,7 @@ namespace CppSharp
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.Location = VisitSourceLocation(expr.Location);
-            _expr.Kind = (AST.CharacterLiteral.CharacterKind) expr.Kind;
+            _expr.Kind = (AST.CharacterLiteralKind) expr.Kind;
             _expr.Value = expr.Value;
             return _expr;
         }
@@ -912,7 +966,6 @@ namespace CppSharp
             _expr.ByteLength = expr.ByteLength;
             _expr.Length = expr.Length;
             _expr.CharByteWidth = expr.CharByteWidth;
-            _expr.Kind = (AST.StringLiteral.StringKind) expr.Kind;
             _expr.IsOrdinary = expr.IsOrdinary;
             _expr.IsWide = expr.IsWide;
             _expr.IsUTF8 = expr.IsUTF8;
@@ -948,10 +1001,36 @@ namespace CppSharp
             _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
-            _expr.identKind = (AST.PredefinedExpr.IdentKind) expr.identKind;
+            _expr.IdentKind = (AST.PredefinedIdentKind) expr.IdentKind;
             _expr.IsTransparent = expr.IsTransparent;
             _expr.Location = VisitSourceLocation(expr.Location);
             _expr.IdentKindName = expr.IdentKindName;
+            return _expr;
+        }
+
+        public override AST.Expr VisitOpenACCAsteriskSizeExpr(OpenACCAsteriskSizeExpr expr)
+        {
+            var _expr = new AST.OpenACCAsteriskSizeExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.Location = VisitSourceLocation(expr.Location);
             return _expr;
         }
 
@@ -1008,6 +1087,7 @@ namespace CppSharp
             _expr.SubExpr = VisitExpression(expr.SubExpr) as AST.Expr;
             _expr.LParen = VisitSourceLocation(expr.LParen);
             _expr.RParen = VisitSourceLocation(expr.RParen);
+            _expr.IsProducedByFoldExpansion = expr.IsProducedByFoldExpansion;
             return _expr;
         }
 
@@ -1137,6 +1217,35 @@ namespace CppSharp
             return _expr;
         }
 
+        public override AST.Expr VisitMatrixSingleSubscriptExpr(MatrixSingleSubscriptExpr expr)
+        {
+            var _expr = new AST.MatrixSingleSubscriptExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.Base = VisitExpression(expr.Base) as AST.Expr;
+            _expr.RowIdx = VisitExpression(expr.RowIdx) as AST.Expr;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.RBracketLoc = VisitSourceLocation(expr.RBracketLoc);
+            return _expr;
+        }
+
         public override AST.Expr VisitMatrixSubscriptExpr(MatrixSubscriptExpr expr)
         {
             var _expr = new AST.MatrixSubscriptExpr();
@@ -1194,6 +1303,8 @@ namespace CppSharp
             _expr.aDLCallKind = (AST.CallExpr.ADLCallKind) expr.aDLCallKind;
             _expr.UsesADL = expr.UsesADL;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.UsesMemberSyntax = expr.UsesMemberSyntax;
+            _expr.CoroElideSafe = expr.CoroElideSafe;
             _expr.NumArgs = expr.NumArgs;
             _expr.BuiltinCallee = expr.BuiltinCallee;
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -1271,6 +1382,7 @@ namespace CppSharp
             _expr.Initializer = VisitExpression(expr.Initializer) as AST.Expr;
             _expr.FileScope = expr.FileScope;
             _expr.LParenLoc = VisitSourceLocation(expr.LParenLoc);
+            _expr.HasStaticStorage = expr.HasStaticStorage;
             return _expr;
         }
 
@@ -1303,6 +1415,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.IsPartOfExplicitCast = expr.IsPartOfExplicitCast;
             return _expr;
         }
@@ -1336,6 +1449,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.LParenLoc = VisitSourceLocation(expr.LParenLoc);
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -1384,6 +1498,7 @@ namespace CppSharp
             _expr.IsCompoundAssignmentOp = expr.IsCompoundAssignmentOp;
             _expr.IsShiftAssignOp = expr.IsShiftAssignOp;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.HasExcludedOverflowPattern = expr.HasExcludedOverflowPattern;
             return _expr;
         }
 
@@ -1429,6 +1544,7 @@ namespace CppSharp
             _expr.IsCompoundAssignmentOp = expr.IsCompoundAssignmentOp;
             _expr.IsShiftAssignOp = expr.IsShiftAssignOp;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.HasExcludedOverflowPattern = expr.HasExcludedOverflowPattern;
             _expr.ComputationLHSType = VisitQualifiedType(expr.ComputationLHSType);
             _expr.ComputationResultType = VisitQualifiedType(expr.ComputationResultType);
             return _expr;
@@ -1610,6 +1726,7 @@ namespace CppSharp
             _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
             _expr.SrcExpr = VisitExpression(expr.SrcExpr) as AST.Expr;
             _expr.BuiltinLoc = VisitSourceLocation(expr.BuiltinLoc);
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -1698,7 +1815,9 @@ namespace CppSharp
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.SubExpr = VisitExpression(expr.SubExpr) as AST.Expr;
+            _expr.VarargABI = (AST.VAArgExpr.VarArgKind) expr.VarargABI;
             _expr.IsMicrosoftABI = expr.IsMicrosoftABI;
+            _expr.IsZOSABI = expr.IsZOSABI;
             _expr.BuiltinLoc = VisitSourceLocation(expr.BuiltinLoc);
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
             return _expr;
@@ -1727,9 +1846,38 @@ namespace CppSharp
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.BuiltinStr = expr.BuiltinStr;
-            _expr.identKind = (AST.SourceLocExpr.IdentKind) expr.identKind;
+            _expr.IdentKind = (AST.SourceLocIdentKind) expr.IdentKind;
             _expr.IsIntType = expr.IsIntType;
             _expr.Location = VisitSourceLocation(expr.Location);
+            return _expr;
+        }
+
+        public override AST.Expr VisitEmbedExpr(EmbedExpr expr)
+        {
+            var _expr = new AST.EmbedExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.Location = VisitSourceLocation(expr.Location);
+            _expr.FileName = expr.FileName;
+            _expr.StartingElementPos = expr.StartingElementPos;
+            _expr.DataElementCount = expr.DataElementCount;
             return _expr;
         }
 
@@ -1756,6 +1904,9 @@ namespace CppSharp
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.NumInits = expr.NumInits;
+            _expr.NumInitsWithEmbedExpanded = expr.NumInitsWithEmbedExpanded;
+            _expr.HasZeroInits = expr.HasZeroInits;
+            _expr.HasOneInit = expr.HasOneInit;
             _expr.ArrayFiller = VisitExpression(expr.ArrayFiller) as AST.Expr;
             _expr.HasArrayFiller = expr.HasArrayFiller;
             _expr.HasDesignatedInit = expr.HasDesignatedInit;
@@ -2023,6 +2174,35 @@ namespace CppSharp
             return _expr;
         }
 
+        public override AST.Expr VisitMatrixElementExpr(MatrixElementExpr expr)
+        {
+            var _expr = new AST.MatrixElementExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.Base = VisitExpression(expr.Base) as AST.Expr;
+            _expr.AccessorLoc = VisitSourceLocation(expr.AccessorLoc);
+            _expr.NumElements = expr.NumElements;
+            _expr.ContainsDuplicateElements = expr.ContainsDuplicateElements;
+            return _expr;
+        }
+
         public override AST.Expr VisitBlockExpr(BlockExpr expr)
         {
             var _expr = new AST.BlockExpr();
@@ -2136,18 +2316,22 @@ namespace CppSharp
             _expr.Weak = VisitExpression(expr.Weak) as AST.Expr;
             _expr.ValueType = VisitQualifiedType(expr.ValueType);
             _expr.Op = (AST.AtomicExpr.AtomicOp) expr.Op;
+            _expr.OpAsString = expr.OpAsString;
             _expr.NumSubExprs = expr.NumSubExprs;
             _expr.IsVolatile = expr.IsVolatile;
             _expr.IsCmpXChg = expr.IsCmpXChg;
+            _expr.HasVal1Operand = expr.HasVal1Operand;
             _expr.IsOpenCL = expr.IsOpenCL;
+            _expr.IsHIP = expr.IsHIP;
+            _expr.ThreadPrivateMemoryAtomicsAreUndefined = expr.ThreadPrivateMemoryAtomicsAreUndefined;
             _expr.BuiltinLoc = VisitSourceLocation(expr.BuiltinLoc);
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
             return _expr;
         }
 
-        public override AST.Expr VisitTypoExpr(TypoExpr expr)
+        public override AST.Expr VisitArraySectionExpr(ArraySectionExpr expr)
         {
-            var _expr = new AST.TypoExpr();
+            var _expr = new AST.ArraySectionExpr();
             _expr.SourceRange = VisitSourceRange(expr.SourceRange);
             _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
             _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
@@ -2167,6 +2351,40 @@ namespace CppSharp
             _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.ElementType = VisitQualifiedType(expr.ElementType);
+            _expr.BaseType = VisitQualifiedType(expr.BaseType);
+            _expr.IsOMPArraySection = expr.IsOMPArraySection;
+            _expr.IsOpenACCArraySection = expr.IsOpenACCArraySection;
+            _expr.ColonLocFirst = VisitSourceLocation(expr.ColonLocFirst);
+            _expr.ColonLocSecond = VisitSourceLocation(expr.ColonLocSecond);
+            _expr.RBracketLoc = VisitSourceLocation(expr.RBracketLoc);
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            return _expr;
+        }
+
+        public override AST.Expr VisitHLSLOutArgExpr(HLSLOutArgExpr expr)
+        {
+            var _expr = new AST.HLSLOutArgExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.IsInOut = expr.IsInOut;
             return _expr;
         }
 
@@ -2221,6 +2439,8 @@ namespace CppSharp
             _expr.aDLCallKind = (AST.CallExpr.ADLCallKind) expr.aDLCallKind;
             _expr.UsesADL = expr.UsesADL;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.UsesMemberSyntax = expr.UsesMemberSyntax;
+            _expr.CoroElideSafe = expr.CoroElideSafe;
             _expr.NumArgs = expr.NumArgs;
             _expr.BuiltinCallee = expr.BuiltinCallee;
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -2233,6 +2453,7 @@ namespace CppSharp
             _expr.Operator = (AST.OverloadedOperatorKind) expr.Operator;
             _expr.IsAssignmentOp = expr.IsAssignmentOp;
             _expr.IsComparisonOp = expr.IsComparisonOp;
+            _expr.IsReversed = expr.IsReversed;
             _expr.IsInfixBinaryOp = expr.IsInfixBinaryOp;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
             _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
@@ -2266,6 +2487,8 @@ namespace CppSharp
             _expr.aDLCallKind = (AST.CallExpr.ADLCallKind) expr.aDLCallKind;
             _expr.UsesADL = expr.UsesADL;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.UsesMemberSyntax = expr.UsesMemberSyntax;
+            _expr.CoroElideSafe = expr.CoroElideSafe;
             _expr.NumArgs = expr.NumArgs;
             _expr.BuiltinCallee = expr.BuiltinCallee;
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -2308,6 +2531,8 @@ namespace CppSharp
             _expr.aDLCallKind = (AST.CallExpr.ADLCallKind) expr.aDLCallKind;
             _expr.UsesADL = expr.UsesADL;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.UsesMemberSyntax = expr.UsesMemberSyntax;
+            _expr.CoroElideSafe = expr.CoroElideSafe;
             _expr.NumArgs = expr.NumArgs;
             _expr.BuiltinCallee = expr.BuiltinCallee;
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -2385,6 +2610,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.CastName = expr.CastName;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
@@ -2422,6 +2648,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.CastName = expr.CastName;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
@@ -2460,6 +2687,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.CastName = expr.CastName;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
@@ -2497,6 +2725,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.CastName = expr.CastName;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
@@ -2534,6 +2763,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.CastName = expr.CastName;
             _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
@@ -2568,6 +2798,8 @@ namespace CppSharp
             _expr.aDLCallKind = (AST.CallExpr.ADLCallKind) expr.aDLCallKind;
             _expr.UsesADL = expr.UsesADL;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.UsesMemberSyntax = expr.UsesMemberSyntax;
+            _expr.CoroElideSafe = expr.CoroElideSafe;
             _expr.NumArgs = expr.NumArgs;
             _expr.BuiltinCallee = expr.BuiltinCallee;
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -2687,6 +2919,7 @@ namespace CppSharp
             _expr.IsTypeOperand = expr.IsTypeOperand;
             _expr.ExprOperand = VisitExpression(expr.ExprOperand) as AST.Expr;
             _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.HasNullCheck = expr.HasNullCheck;
             return _expr;
         }
 
@@ -2800,6 +3033,7 @@ namespace CppSharp
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.Location = VisitSourceLocation(expr.Location);
             _expr.Implicit = expr.Implicit;
+            _expr.CapturedByCopyInLambdaWithExplicitObjectParameter = expr.CapturedByCopyInLambdaWithExplicitObjectParameter;
             return _expr;
         }
 
@@ -3007,6 +3241,7 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
             _expr.LParenLoc = VisitSourceLocation(expr.LParenLoc);
             _expr.RParenLoc = VisitSourceLocation(expr.RParenLoc);
@@ -3079,8 +3314,6 @@ namespace CppSharp
             _expr.CaptureSize = expr.CaptureSize;
             _expr.IntroducerRange = VisitSourceRange(expr.IntroducerRange);
             _expr.CallOperator = VisitDeclaration(expr.CallOperator) as AST.Method;
-            _expr.DependentCallOperator = VisitDeclaration(expr.DependentCallOperator) as AST.FunctionTemplate;
-            _expr.TrailingRequiresClause = VisitExpression(expr.TrailingRequiresClause) as AST.Expr;
             _expr.IsGenericLambda = expr.IsGenericLambda;
             _expr.Body = VisitStatement(expr.Body) as AST.Stmt;
             _expr.IsMutable = expr.IsMutable;
@@ -3147,11 +3380,12 @@ namespace CppSharp
             _expr.OperatorDelete = VisitDeclaration(expr.OperatorDelete) as AST.Function;
             _expr.IsArray = expr.IsArray;
             _expr.NumPlacementArgs = expr.NumPlacementArgs;
+            _expr.NumImplicitArgs = expr.NumImplicitArgs;
             _expr.IsParenTypeId = expr.IsParenTypeId;
             _expr.TypeIdParens = VisitSourceRange(expr.TypeIdParens);
             _expr.IsGlobalNew = expr.IsGlobalNew;
             _expr.HasInitializer = expr.HasInitializer;
-            _expr.initializationStyle = (AST.CXXNewExpr.InitializationStyle) expr.initializationStyle;
+            _expr.InitializationStyle = (AST.CXXNewInitializationStyle) expr.InitializationStyle;
             _expr.ConstructExpr = VisitExpression(expr.ConstructExpr) as AST.CXXConstructExpr;
             _expr.DirectInitRange = VisitSourceRange(expr.DirectInitRange);
             _expr.SourceRange = VisitSourceRange(expr.SourceRange);
@@ -3248,7 +3482,9 @@ namespace CppSharp
             _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
             _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
-            _expr.Value = expr.Value;
+            _expr.IsStoredAsBoolean = expr.IsStoredAsBoolean;
+            _expr.IsStoredAsComparisonResult = expr.IsStoredAsComparisonResult;
+            _expr.BoolValue = expr.BoolValue;
             _expr.NumArgs = expr.NumArgs;
             return _expr;
         }
@@ -3339,7 +3575,36 @@ namespace CppSharp
             _expr.HasExplicitTemplateArgs = expr.HasExplicitTemplateArgs;
             _expr.NumTemplateArgs = expr.NumTemplateArgs;
             _expr.RequiresADL = expr.RequiresADL;
-            _expr.IsOverloaded = expr.IsOverloaded;
+            return _expr;
+        }
+
+        public override AST.Expr VisitDependentTemplateIdExpr(DependentTemplateIdExpr expr)
+        {
+            var _expr = new AST.DependentTemplateIdExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.NameLoc = VisitSourceLocation(expr.NameLoc);
+            _expr.IsConceptReference = expr.IsConceptReference;
+            _expr.LAngleLoc = VisitSourceLocation(expr.LAngleLoc);
+            _expr.RAngleLoc = VisitSourceLocation(expr.RAngleLoc);
+            _expr.NumTemplateArgs = expr.NumTemplateArgs;
             return _expr;
         }
 
@@ -3601,6 +3866,40 @@ namespace CppSharp
             return _expr;
         }
 
+        public override AST.Expr VisitPackIndexingExpr(PackIndexingExpr expr)
+        {
+            var _expr = new AST.PackIndexingExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.IsFullySubstituted = expr.IsFullySubstituted;
+            _expr.ExpandsToEmptyPack = expr.ExpandsToEmptyPack;
+            _expr.EllipsisLoc = VisitSourceLocation(expr.EllipsisLoc);
+            _expr.PackLoc = VisitSourceLocation(expr.PackLoc);
+            _expr.RSquareLoc = VisitSourceLocation(expr.RSquareLoc);
+            _expr.PackIdExpression = VisitExpression(expr.PackIdExpression) as AST.Expr;
+            _expr.PackDecl = VisitDeclaration(expr.PackDecl) as AST.Declaration;
+            _expr.IndexExpr = VisitExpression(expr.IndexExpr) as AST.Expr;
+            _expr.SelectedExpr = VisitExpression(expr.SelectedExpr) as AST.Expr;
+            return _expr;
+        }
+
         public override AST.Expr VisitSubstNonTypeTemplateParmExpr(SubstNonTypeTemplateParmExpr expr)
         {
             var _expr = new AST.SubstNonTypeTemplateParmExpr();
@@ -3627,7 +3926,8 @@ namespace CppSharp
             _expr.Replacement = VisitExpression(expr.Replacement) as AST.Expr;
             _expr.AssociatedDecl = VisitDeclaration(expr.AssociatedDecl) as AST.Declaration;
             _expr.Index = expr.Index;
-            _expr.IsReferenceParameter = expr.IsReferenceParameter;
+            _expr.Final = expr.Final;
+            _expr.ParameterType = VisitQualifiedType(expr.ParameterType);
             return _expr;
         }
 
@@ -3655,6 +3955,7 @@ namespace CppSharp
             _expr.HasPlaceholderType = expr.HasPlaceholderType;
             _expr.AssociatedDecl = VisitDeclaration(expr.AssociatedDecl) as AST.Declaration;
             _expr.Index = expr.Index;
+            _expr.Final = expr.Final;
             _expr.ParameterPackLocation = VisitSourceLocation(expr.ParameterPackLocation);
             _expr.ArgumentPack = VisitTemplateArgument(expr.ArgumentPack);
             return _expr;
@@ -3807,6 +4108,7 @@ namespace CppSharp
             _expr.SuspendExpr = VisitExpression(expr.SuspendExpr) as AST.Expr;
             _expr.ResumeExpr = VisitExpression(expr.ResumeExpr) as AST.Expr;
             _expr.Operand = VisitExpression(expr.Operand) as AST.Expr;
+            _expr.suspendReturnType = (AST.CoroutineSuspendExpr.SuspendReturnType) expr.suspendReturnType;
             _expr.KeywordLoc = VisitSourceLocation(expr.KeywordLoc);
             _expr.IsImplicit = expr.IsImplicit;
             return _expr;
@@ -3868,6 +4170,7 @@ namespace CppSharp
             _expr.SuspendExpr = VisitExpression(expr.SuspendExpr) as AST.Expr;
             _expr.ResumeExpr = VisitExpression(expr.ResumeExpr) as AST.Expr;
             _expr.Operand = VisitExpression(expr.Operand) as AST.Expr;
+            _expr.suspendReturnType = (AST.CoroutineSuspendExpr.SuspendReturnType) expr.suspendReturnType;
             _expr.KeywordLoc = VisitSourceLocation(expr.KeywordLoc);
             return _expr;
         }
@@ -3901,7 +4204,62 @@ namespace CppSharp
             _expr.PathEmpty = expr.PathEmpty;
             _expr.PathSize = expr.PathSize;
             _expr.HasStoredFPFeatures = expr.HasStoredFPFeatures;
+            _expr.ChangesVolatileQualification = expr.ChangesVolatileQualification;
             _expr.TypeAsWritten = VisitQualifiedType(expr.TypeAsWritten);
+            return _expr;
+        }
+
+        public override AST.Expr VisitCXXReflectExpr(CXXReflectExpr expr)
+        {
+            var _expr = new AST.CXXReflectExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.OperatorLoc = VisitSourceLocation(expr.OperatorLoc);
+            _expr.Kind = (AST.ReflectionKind) expr.Kind;
+            return _expr;
+        }
+
+        public override AST.Expr VisitCXXExpansionSelectExpr(CXXExpansionSelectExpr expr)
+        {
+            var _expr = new AST.CXXExpansionSelectExpr();
+            _expr.SourceRange = VisitSourceRange(expr.SourceRange);
+            _expr.BeginLoc = VisitSourceLocation(expr.BeginLoc);
+            _expr.EndLoc = VisitSourceLocation(expr.EndLoc);
+            _expr.Dependence = (AST.ExprDependence) expr.Dependence;
+            _expr.Type = VisitQualifiedType(expr.Type);
+            _expr.IsValueDependent = expr.IsValueDependent;
+            _expr.IsTypeDependent = expr.IsTypeDependent;
+            _expr.IsInstantiationDependent = expr.IsInstantiationDependent;
+            _expr.ContainsUnexpandedParameterPack = expr.ContainsUnexpandedParameterPack;
+            _expr.ContainsErrors = expr.ContainsErrors;
+            _expr.ExprLoc = VisitSourceLocation(expr.ExprLoc);
+            _expr.IsReadIfDiscardedInCPlusPlus11 = expr.IsReadIfDiscardedInCPlusPlus11;
+            _expr.IsLValue = expr.IsLValue;
+            _expr.IsPRValue = expr.IsPRValue;
+            _expr.IsXValue = expr.IsXValue;
+            _expr.IsGLValue = expr.IsGLValue;
+            _expr.IsOrdinaryOrBitFieldObject = expr.IsOrdinaryOrBitFieldObject;
+            _expr.RefersToMatrixElement = expr.RefersToMatrixElement;
+            _expr.HasPlaceholderType = expr.HasPlaceholderType;
+            _expr.RangeExpr = VisitExpression(expr.RangeExpr) as AST.InitListExpr;
+            _expr.IndexExpr = VisitExpression(expr.IndexExpr) as AST.Expr;
             return _expr;
         }
     }

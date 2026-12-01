@@ -133,6 +133,8 @@ void CppSharp::Parser::AST::NativeLibrary::ArchType::set(CppSharp::Parser::AST::
 
 void CppSharp::Parser::AST::NativeLibrary::Symbols::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -156,6 +158,8 @@ void CppSharp::Parser::AST::NativeLibrary::Symbols::set(::System::Collections::G
 
 void CppSharp::Parser::AST::NativeLibrary::Dependencies::set(::System::Collections::Generic::List<::System::String^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::std::string>();
     for each(::System::String^ _element in value)
     {
@@ -353,7 +357,7 @@ void CppSharp::Parser::AST::FullComment::AddBlocks(CppSharp::Parser::AST::BlockC
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::BlockContentComment*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::BlockContentComment*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::FullComment*)NativePtr)->addBlocks(__arg0);
 }
 
@@ -386,10 +390,12 @@ CppSharp::Parser::AST::FullComment::FullComment(CppSharp::Parser::AST::FullComme
 
 void CppSharp::Parser::AST::FullComment::Blocks::set(::System::Collections::Generic::List<CppSharp::Parser::AST::BlockContentComment^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::BlockContentComment*>();
     for each(CppSharp::Parser::AST::BlockContentComment^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::BlockContentComment*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::BlockContentComment*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::FullComment*)NativePtr)->Blocks = _tmpvalue;
@@ -516,7 +522,7 @@ void CppSharp::Parser::AST::ParagraphComment::AddContent(CppSharp::Parser::AST::
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::InlineContentComment*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::InlineContentComment*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::ParagraphComment*)NativePtr)->addContent(__arg0);
 }
 
@@ -559,10 +565,12 @@ void CppSharp::Parser::AST::ParagraphComment::IsWhitespace::set(bool value)
 
 void CppSharp::Parser::AST::ParagraphComment::Content::set(::System::Collections::Generic::List<CppSharp::Parser::AST::InlineContentComment^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::InlineContentComment*>();
     for each(CppSharp::Parser::AST::InlineContentComment^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::InlineContentComment*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::InlineContentComment*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::ParagraphComment*)NativePtr)->Content = _tmpvalue;
@@ -736,7 +744,7 @@ CppSharp::Parser::AST::ParagraphComment^ CppSharp::Parser::AST::BlockCommandComm
 
 void CppSharp::Parser::AST::BlockCommandComment::ParagraphComment::set(CppSharp::Parser::AST::ParagraphComment^ value)
 {
-    ((class ::CppSharp::CppParser::AST::BlockCommandComment*)NativePtr)->paragraphComment = (class ::CppSharp::CppParser::AST::ParagraphComment*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::BlockCommandComment*)NativePtr)->paragraphComment = value != nullptr ? (class ::CppSharp::CppParser::AST::ParagraphComment*)value->NativePtr : nullptr;
 }
 
 ::System::Collections::Generic::List<CppSharp::Parser::AST::BlockCommandComment::Argument^>^ CppSharp::Parser::AST::BlockCommandComment::Arguments::get()
@@ -754,6 +762,8 @@ void CppSharp::Parser::AST::BlockCommandComment::ParagraphComment::set(CppSharp:
 
 void CppSharp::Parser::AST::BlockCommandComment::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::BlockCommandComment::Argument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::BlockCommandComment::Argument>();
     for each(CppSharp::Parser::AST::BlockCommandComment::Argument^ _element in value)
     {
@@ -917,6 +927,8 @@ CppSharp::Parser::AST::TParamCommandComment::TParamCommandComment(CppSharp::Pars
 
 void CppSharp::Parser::AST::TParamCommandComment::Position::set(::System::Collections::Generic::List<unsigned int>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<unsigned int>();
     for each(unsigned int _element in value)
     {
@@ -1037,7 +1049,7 @@ void CppSharp::Parser::AST::VerbatimBlockComment::AddLines(CppSharp::Parser::AST
 {
     if (ReferenceEquals(s, nullptr))
         throw gcnew ::System::ArgumentNullException("s", "Cannot be null because it is a C++ reference (&).");
-    auto __arg0 = (class ::CppSharp::CppParser::AST::VerbatimBlockLineComment*)s->NativePtr;
+    auto __arg0 = s != nullptr ? (class ::CppSharp::CppParser::AST::VerbatimBlockLineComment*)s->NativePtr : nullptr;
     ((class ::CppSharp::CppParser::AST::VerbatimBlockComment*)NativePtr)->addLines(__arg0);
 }
 
@@ -1070,10 +1082,12 @@ CppSharp::Parser::AST::VerbatimBlockComment::VerbatimBlockComment(CppSharp::Pars
 
 void CppSharp::Parser::AST::VerbatimBlockComment::Lines::set(::System::Collections::Generic::List<CppSharp::Parser::AST::VerbatimBlockLineComment^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::VerbatimBlockLineComment*>();
     for each(CppSharp::Parser::AST::VerbatimBlockLineComment^ _element in value)
     {
-        auto _marshalElement = (class ::CppSharp::CppParser::AST::VerbatimBlockLineComment*)_element->NativePtr;
+        auto _marshalElement = _element != nullptr ? (class ::CppSharp::CppParser::AST::VerbatimBlockLineComment*)_element->NativePtr : nullptr;
         _tmpvalue.push_back(_marshalElement);
     }
     ((class ::CppSharp::CppParser::AST::VerbatimBlockComment*)NativePtr)->Lines = _tmpvalue;
@@ -1306,6 +1320,8 @@ void CppSharp::Parser::AST::InlineCommandComment::CommentRenderKind::set(CppShar
 
 void CppSharp::Parser::AST::InlineCommandComment::Arguments::set(::System::Collections::Generic::List<CppSharp::Parser::AST::InlineCommandComment::Argument^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::InlineCommandComment::Argument>();
     for each(CppSharp::Parser::AST::InlineCommandComment::Argument^ _element in value)
     {
@@ -1544,6 +1560,8 @@ void CppSharp::Parser::AST::HTMLStartTagComment::TagName::set(::System::String^ 
 
 void CppSharp::Parser::AST::HTMLStartTagComment::Attributes::set(::System::Collections::Generic::List<CppSharp::Parser::AST::HTMLStartTagComment::Attribute^>^ value)
 {
+    if (ReferenceEquals(value, nullptr))
+        throw gcnew ::System::ArgumentNullException("value", "Cannot be null because it is a C++ std::vector.");
     auto _tmpvalue = std::vector<::CppSharp::CppParser::AST::HTMLStartTagComment::Attribute>();
     for each(CppSharp::Parser::AST::HTMLStartTagComment::Attribute^ _element in value)
     {
@@ -1764,7 +1782,7 @@ CppSharp::Parser::AST::FullComment^ CppSharp::Parser::AST::RawComment::FullComme
 
 void CppSharp::Parser::AST::RawComment::FullCommentBlock::set(CppSharp::Parser::AST::FullComment^ value)
 {
-    ((class ::CppSharp::CppParser::AST::RawComment*)NativePtr)->fullCommentBlock = (class ::CppSharp::CppParser::AST::FullComment*)value->NativePtr;
+    ((class ::CppSharp::CppParser::AST::RawComment*)NativePtr)->fullCommentBlock = value != nullptr ? (class ::CppSharp::CppParser::AST::FullComment*)value->NativePtr : nullptr;
 }
 
 CppSharp::Parser::AST::DocCommentGroup::DocCommentGroup(class ::CppSharp::CppParser::AST::DocCommentGroup* native)
@@ -1868,3 +1886,4 @@ void CppSharp::Parser::AST::DocCommentGroup::Parent::set(CppSharp::Parser::AST::
 {
     ((class ::CppSharp::CppParser::AST::DocCommentGroup*)NativePtr)->parent = value != nullptr ? (class ::CppSharp::CppParser::AST::DocCommentGroup*)value->NativePtr : nullptr;
 }
+

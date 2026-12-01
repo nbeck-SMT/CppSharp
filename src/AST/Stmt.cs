@@ -13,141 +13,169 @@ namespace CppSharp.AST
     public enum StmtClass
     {
         NoStmt = 0,
-        GCCAsmStmt = 1,
-        MSAsmStmt = 2,
-        BreakStmt = 3,
-        CXXCatchStmt = 4,
-        CXXForRangeStmt = 5,
-        CXXTryStmt = 6,
-        CapturedStmt = 7,
-        CompoundStmt = 8,
-        ContinueStmt = 9,
-        CoreturnStmt = 10,
-        CoroutineBodyStmt = 11,
-        DeclStmt = 12,
-        DoStmt = 13,
-        ForStmt = 14,
-        GotoStmt = 15,
-        IfStmt = 16,
-        IndirectGotoStmt = 17,
-        MSDependentExistsStmt = 18,
-        NullStmt = 19,
-        ReturnStmt = 99,
-        SEHExceptStmt = 100,
-        SEHFinallyStmt = 101,
-        SEHLeaveStmt = 102,
-        SEHTryStmt = 103,
-        CaseStmt = 104,
-        DefaultStmt = 105,
-        SwitchStmt = 106,
-        AttributedStmt = 107,
-        BinaryConditionalOperator = 108,
-        ConditionalOperator = 109,
-        AddrLabelExpr = 110,
-        ArrayInitIndexExpr = 111,
-        ArrayInitLoopExpr = 112,
-        ArraySubscriptExpr = 113,
-        ArrayTypeTraitExpr = 114,
-        AsTypeExpr = 115,
-        AtomicExpr = 116,
-        BinaryOperator = 117,
-        CompoundAssignOperator = 118,
-        BlockExpr = 119,
-        CXXBindTemporaryExpr = 120,
-        CXXBoolLiteralExpr = 121,
-        CXXConstructExpr = 122,
-        CXXTemporaryObjectExpr = 123,
-        CXXDefaultArgExpr = 124,
-        CXXDefaultInitExpr = 125,
-        CXXDeleteExpr = 126,
-        CXXDependentScopeMemberExpr = 127,
-        CXXFoldExpr = 128,
-        CXXInheritedCtorInitExpr = 129,
-        CXXNewExpr = 130,
-        CXXNoexceptExpr = 131,
-        CXXNullPtrLiteralExpr = 132,
-        CXXParenListInitExpr = 133,
-        CXXPseudoDestructorExpr = 134,
-        CXXRewrittenBinaryOperator = 135,
-        CXXScalarValueInitExpr = 136,
-        CXXStdInitializerListExpr = 137,
-        CXXThisExpr = 138,
-        CXXThrowExpr = 139,
-        CXXTypeidExpr = 140,
-        CXXUnresolvedConstructExpr = 141,
-        CXXUuidofExpr = 142,
-        CallExpr = 143,
-        CUDAKernelCallExpr = 144,
-        CXXMemberCallExpr = 145,
-        CXXOperatorCallExpr = 146,
-        UserDefinedLiteral = 147,
-        BuiltinBitCastExpr = 148,
-        CStyleCastExpr = 149,
-        CXXFunctionalCastExpr = 150,
-        CXXAddrspaceCastExpr = 151,
-        CXXConstCastExpr = 152,
-        CXXDynamicCastExpr = 153,
-        CXXReinterpretCastExpr = 154,
-        CXXStaticCastExpr = 155,
-        ImplicitCastExpr = 157,
-        CharacterLiteral = 158,
-        ChooseExpr = 159,
-        CompoundLiteralExpr = 160,
-        ConceptSpecializationExpr = 161,
-        ConvertVectorExpr = 162,
-        CoawaitExpr = 163,
-        CoyieldExpr = 164,
-        DeclRefExpr = 165,
-        DependentCoawaitExpr = 166,
-        DependentScopeDeclRefExpr = 167,
-        DesignatedInitExpr = 168,
-        DesignatedInitUpdateExpr = 169,
-        ExpressionTraitExpr = 170,
-        ExtVectorElementExpr = 171,
-        FixedPointLiteral = 172,
-        FloatingLiteral = 173,
-        ConstantExpr = 174,
-        ExprWithCleanups = 175,
-        FunctionParmPackExpr = 176,
-        GNUNullExpr = 177,
-        GenericSelectionExpr = 178,
-        ImaginaryLiteral = 179,
-        ImplicitValueInitExpr = 180,
-        InitListExpr = 181,
-        IntegerLiteral = 182,
-        LambdaExpr = 183,
-        MSPropertyRefExpr = 184,
-        MSPropertySubscriptExpr = 185,
-        MaterializeTemporaryExpr = 186,
-        MatrixSubscriptExpr = 187,
-        MemberExpr = 188,
-        NoInitExpr = 189,
-        OffsetOfExpr = 208,
-        OpaqueValueExpr = 209,
-        UnresolvedLookupExpr = 210,
-        UnresolvedMemberExpr = 211,
-        PackExpansionExpr = 212,
-        ParenExpr = 213,
-        ParenListExpr = 214,
-        PredefinedExpr = 215,
-        PseudoObjectExpr = 216,
-        RecoveryExpr = 217,
-        RequiresExpr = 218,
-        SYCLUniqueStableNameExpr = 219,
-        ShuffleVectorExpr = 220,
-        SizeOfPackExpr = 221,
-        SourceLocExpr = 222,
-        StmtExpr = 223,
-        StringLiteral = 224,
-        SubstNonTypeTemplateParmExpr = 225,
-        SubstNonTypeTemplateParmPackExpr = 226,
-        TypeTraitExpr = 227,
-        TypoExpr = 228,
-        UnaryExprOrTypeTraitExpr = 229,
-        UnaryOperator = 230,
-        VAArgExpr = 231,
-        LabelStmt = 232,
-        WhileStmt = 233,
+        WhileStmt = 1,
+        LabelStmt = 2,
+        VAArgExpr = 3,
+        UnaryOperator = 4,
+        UnaryExprOrTypeTraitExpr = 5,
+        TypeTraitExpr = 6,
+        SubstNonTypeTemplateParmPackExpr = 7,
+        SubstNonTypeTemplateParmExpr = 8,
+        StringLiteral = 9,
+        StmtExpr = 10,
+        SourceLocExpr = 11,
+        SizeOfPackExpr = 12,
+        ShuffleVectorExpr = 13,
+        SYCLUniqueStableNameExpr = 14,
+        RequiresExpr = 15,
+        RecoveryExpr = 16,
+        PseudoObjectExpr = 17,
+        PredefinedExpr = 18,
+        ParenListExpr = 19,
+        ParenExpr = 20,
+        PackIndexingExpr = 21,
+        PackExpansionExpr = 22,
+        UnresolvedMemberExpr = 23,
+        UnresolvedLookupExpr = 24,
+        OpenACCAsteriskSizeExpr = 25,
+        OpaqueValueExpr = 26,
+        OffsetOfExpr = 27,
+        NoInitExpr = 45,
+        MemberExpr = 46,
+        MatrixSubscriptExpr = 47,
+        MatrixSingleSubscriptExpr = 48,
+        MatrixElementExpr = 49,
+        MaterializeTemporaryExpr = 50,
+        MSPropertySubscriptExpr = 51,
+        MSPropertyRefExpr = 52,
+        LambdaExpr = 53,
+        IntegerLiteral = 54,
+        InitListExpr = 55,
+        ImplicitValueInitExpr = 56,
+        ImaginaryLiteral = 57,
+        HLSLOutArgExpr = 58,
+        GenericSelectionExpr = 59,
+        GNUNullExpr = 60,
+        FunctionParmPackExpr = 61,
+        ExprWithCleanups = 62,
+        ConstantExpr = 63,
+        FloatingLiteral = 64,
+        FixedPointLiteral = 65,
+        ExtVectorElementExpr = 66,
+        ExpressionTraitExpr = 67,
+        EmbedExpr = 68,
+        DesignatedInitUpdateExpr = 69,
+        DesignatedInitExpr = 70,
+        DependentTemplateIdExpr = 71,
+        DependentScopeDeclRefExpr = 72,
+        DependentCoawaitExpr = 73,
+        DeclRefExpr = 74,
+        CoyieldExpr = 75,
+        CoawaitExpr = 76,
+        ConvertVectorExpr = 77,
+        ConceptSpecializationExpr = 78,
+        CompoundLiteralExpr = 79,
+        ChooseExpr = 80,
+        CharacterLiteral = 81,
+        ImplicitCastExpr = 82,
+        CXXStaticCastExpr = 84,
+        CXXReinterpretCastExpr = 85,
+        CXXDynamicCastExpr = 86,
+        CXXConstCastExpr = 87,
+        CXXAddrspaceCastExpr = 88,
+        CXXFunctionalCastExpr = 89,
+        CStyleCastExpr = 90,
+        BuiltinBitCastExpr = 91,
+        CallExpr = 92,
+        UserDefinedLiteral = 93,
+        CXXOperatorCallExpr = 94,
+        CXXMemberCallExpr = 95,
+        CUDAKernelCallExpr = 96,
+        CXXUuidofExpr = 97,
+        CXXUnresolvedConstructExpr = 98,
+        CXXTypeidExpr = 99,
+        CXXThrowExpr = 100,
+        CXXThisExpr = 101,
+        CXXStdInitializerListExpr = 102,
+        CXXScalarValueInitExpr = 103,
+        CXXRewrittenBinaryOperator = 104,
+        CXXReflectExpr = 105,
+        CXXPseudoDestructorExpr = 106,
+        CXXParenListInitExpr = 107,
+        CXXNullPtrLiteralExpr = 108,
+        CXXNoexceptExpr = 109,
+        CXXNewExpr = 110,
+        CXXInheritedCtorInitExpr = 111,
+        CXXFoldExpr = 112,
+        CXXExpansionSelectExpr = 113,
+        CXXDependentScopeMemberExpr = 114,
+        CXXDeleteExpr = 115,
+        CXXDefaultInitExpr = 116,
+        CXXDefaultArgExpr = 117,
+        CXXConstructExpr = 118,
+        CXXTemporaryObjectExpr = 119,
+        CXXBoolLiteralExpr = 120,
+        CXXBindTemporaryExpr = 121,
+        BlockExpr = 122,
+        BinaryOperator = 123,
+        CompoundAssignOperator = 124,
+        AtomicExpr = 125,
+        AsTypeExpr = 126,
+        ArrayTypeTraitExpr = 127,
+        ArraySubscriptExpr = 128,
+        ArraySectionExpr = 129,
+        ArrayInitLoopExpr = 130,
+        ArrayInitIndexExpr = 131,
+        AddrLabelExpr = 132,
+        ConditionalOperator = 133,
+        BinaryConditionalOperator = 134,
+        AttributedStmt = 135,
+        UnresolvedSYCLKernelCallStmt = 136,
+        SwitchStmt = 137,
+        DefaultStmt = 138,
+        CaseStmt = 139,
+        SYCLKernelCallStmt = 140,
+        SEHTryStmt = 141,
+        SEHLeaveStmt = 142,
+        SEHFinallyStmt = 143,
+        SEHExceptStmt = 144,
+        ReturnStmt = 145,
+        OpenACCWaitConstruct = 146,
+        OpenACCUpdateConstruct = 147,
+        OpenACCShutdownConstruct = 148,
+        OpenACCSetConstruct = 149,
+        OpenACCInitConstruct = 150,
+        OpenACCExitDataConstruct = 151,
+        OpenACCEnterDataConstruct = 152,
+        OpenACCCacheConstruct = 153,
+        OpenACCLoopConstruct = 154,
+        OpenACCHostDataConstruct = 155,
+        OpenACCDataConstruct = 156,
+        OpenACCComputeConstruct = 157,
+        OpenACCCombinedConstruct = 158,
+        OpenACCAtomicConstruct = 159,
+        NullStmt = 249,
+        MSDependentExistsStmt = 250,
+        ContinueStmt = 251,
+        BreakStmt = 252,
+        IndirectGotoStmt = 253,
+        IfStmt = 254,
+        GotoStmt = 255,
+        ForStmt = 256,
+        DoStmt = 257,
+        DeferStmt = 258,
+        DeclStmt = 259,
+        CoroutineBodyStmt = 260,
+        CoreturnStmt = 261,
+        CompoundStmt = 262,
+        CapturedStmt = 263,
+        CXXTryStmt = 264,
+        CXXForRangeStmt = 265,
+        CXXExpansionStmtPattern = 266,
+        CXXExpansionStmtInstantiation = 267,
+        CXXCatchStmt = 268,
+        MSAsmStmt = 269,
+        GCCAsmStmt = 270,
     }
 
     public enum IfStatementKind : uint
@@ -432,25 +460,35 @@ namespace CppSharp.AST
             visitor.VisitIndirectGotoStmt(this);
     }
 
-    public partial class ContinueStmt : Stmt
+    public abstract partial class LoopControlStmt : Stmt
+    {
+        public LoopControlStmt()
+        {
+        }
+
+        public SourceLocation KwLoc { get; set; }
+        public bool IsNamed { get; set; }
+        public SourceLocation LabelLoc { get; set; }
+        public Stmt NamedLoopOrSwitch { get; set; }
+    }
+
+    public partial class ContinueStmt : LoopControlStmt
     {
         public ContinueStmt()
         {
         }
 
-        public SourceLocation ContinueLoc { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitContinueStmt(this);
     }
 
-    public partial class BreakStmt : Stmt
+    public partial class BreakStmt : LoopControlStmt
     {
         public BreakStmt()
         {
         }
 
-        public SourceLocation BreakLoc { get; set; }
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitBreakStmt(this);
@@ -467,6 +505,19 @@ namespace CppSharp.AST
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitReturnStmt(this);
+    }
+
+    public partial class DeferStmt : Stmt
+    {
+        public DeferStmt()
+        {
+        }
+
+        public SourceLocation DeferLoc { get; set; }
+        public Stmt Body { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitDeferStmt(this);
     }
 
     public abstract partial class AsmStmt : Stmt
@@ -513,6 +564,8 @@ namespace CppSharp.AST
 
         public List<AddrLabelExpr> Labels { get; private set; } = new List<AddrLabelExpr>();
         public SourceLocation RParenLoc { get; set; }
+        public Expr AsmStringExpr { get; set; }
+        public string AsmString { get; set; }
         public bool IsAsmGoto { get; set; }
         public uint NumLabels { get; set; }
 
@@ -773,5 +826,70 @@ namespace CppSharp.AST
 
         public override T Visit<T>(IStmtVisitor<T> visitor) =>
             visitor.VisitCoreturnStmt(this);
+    }
+
+    public partial class CXXExpansionStmtPattern : Stmt
+    {
+        public enum ExpansionStmtKind : byte
+        {
+            Enumerating = 0,
+            Iterating = 1,
+            Destructuring = 2,
+            Dependent = 3
+        }
+
+        internal enum SubStmt
+        {
+            INIT = 0,
+            VAR = 1,
+            BODY = 2,
+            FIRST_CHILD_STMT = 3,
+            COUNT_Enumerating = 3,
+            EXPANSION_INITIALIZER = 3,
+            COUNT_Dependent = 4,
+            DECOMP_DECL = 3,
+            COUNT_Destructuring = 4,
+            RANGE = 3,
+            BEGIN = 4,
+            ITER = 5,
+            COUNT_Iterating = 6
+        }
+
+        public CXXExpansionStmtPattern()
+        {
+        }
+
+        public SourceLocation LParenLoc { get; set; }
+        public SourceLocation ColonLoc { get; set; }
+        public SourceLocation RParenLoc { get; set; }
+        public CXXExpansionStmtPattern.ExpansionStmtKind Kind { get; set; }
+        public bool IsDependent { get; set; }
+        public bool IsEnumerating { get; set; }
+        public bool IsIterating { get; set; }
+        public bool IsDestructuring { get; set; }
+        public uint NumSubStmts { get; set; }
+        public Stmt Init { get; set; }
+        public Stmt Body { get; set; }
+        public DeclStmt RangeVarStmt { get; set; }
+        public DeclStmt BeginVarStmt { get; set; }
+        public DeclStmt IterVarStmt { get; set; }
+        public Stmt DecompositionDeclStmt { get; set; }
+        public Expr ExpansionInitializer { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitCXXExpansionStmtPattern(this);
+    }
+
+    public partial class CXXExpansionStmtInstantiation : Stmt
+    {
+        public CXXExpansionStmtInstantiation()
+        {
+        }
+
+        public uint NumSubStmts { get; set; }
+        public bool ShouldApplyLifetimeExtensionToPreamble { get; set; }
+
+        public override T Visit<T>(IStmtVisitor<T> visitor) =>
+            visitor.VisitCXXExpansionStmtInstantiation(this);
     }
 }
