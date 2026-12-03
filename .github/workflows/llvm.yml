@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, macos-13]
+        os: [ubuntu-22.04, macos-15]
         platform: [x64, arm64]
         build-cfg: [Debug, DebugOpt, Release]
 
@@ -49,7 +49,10 @@ jobs:
           sudo rm -rf /Library/Frameworks/Xamarin.Android.framework
           sudo rm -rf /Users/runner/Library/Android
           sudo rm -rf /usr/local/share/powershell
-          sudo find /Applications -type d -name "Xcode_*.app" ! -name "Xcode_$XCODE_VERSION.app" -prune -exec rm -rf "{}" \;
+          # Keep the selected Xcode (Xcode.app is a link to one of the Xcode_*.app).
+          SELECTED_XCODE=$(basename "$(realpath "$(xcode-select -p)/../..")")
+          echo "Keeping $SELECTED_XCODE"
+          sudo find /Applications -maxdepth 1 -type d -name "Xcode_*.app" ! -name "$SELECTED_XCODE" -prune -exec rm -rf "{}" \;
       - run: df -h
 
       - name: Install cross compilers

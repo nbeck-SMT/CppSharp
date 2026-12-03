@@ -534,6 +534,19 @@ function build_llvm(llvm_build)
 			end
 		end
 
+		-- Apple Silicon hosts (macos-14 and later runners) cross-compile x64.
+		if target_architecture() == "x64" and os.host() == "macosx" and
+			unix_host_architecture() == "arm64" then
+			options = options .. ""
+				.. ' -DCMAKE_SYSTEM_NAME=Darwin'
+				.. ' -DCMAKE_SYSTEM_PROCESSOR=x86_64'
+				.. ' -DCMAKE_OSX_ARCHITECTURES=x86_64'
+				.. ' -DCMAKE_C_COMPILER_TARGET=x86_64-apple-darwin21.6.0'
+				.. ' -DCMAKE_CXX_COMPILER_TARGET=x86_64-apple-darwin21.6.0'
+				.. ' -DCMAKE_ASM_COMPILER_TARGET=x86_64-apple-darwin21.6.0'
+				.. ' ' .. options
+		end
+
 
 		cmake("Ninja", conf, llvm_build, options)
 		ninja('"' .. llvm_build .. '"')
