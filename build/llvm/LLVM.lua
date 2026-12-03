@@ -268,8 +268,8 @@ function cmake(gen, conf, builddir, options)
 	os.chdir(builddir)
 
 	local cmake = "cmake"
-	result, error = os.outputof(cmake)
-	local found = error ~= 127 -- command not found
+	local _, exitCode = os.outputof(cmake)
+	local found = exitCode ~= 127 -- command not found
 
 	if not found and os.ishost("macosx") then
 		local cmake = "/Applications/CMake.app/Contents/bin/cmake"
@@ -301,6 +301,7 @@ function cmake(gen, conf, builddir, options)
 		.. ' -DLLVM_ENABLE_TERMINFO=false'
 		.. ' -DLLVM_ENABLE_ZLIB=false'
 		.. ' -DLLVM_ENABLE_ZSTD=false'
+		.. ' -DLLVM_INCLUDE_BENCHMARKS=false'
 		.. ' -DLLVM_INCLUDE_DOCS=false'
 		.. ' -DLLVM_INCLUDE_EXAMPLES=false'
 		.. ' -DLLVM_TARGETS_TO_BUILD="X86;AArch64"'
