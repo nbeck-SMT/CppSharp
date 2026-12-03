@@ -57,7 +57,9 @@ jobs:
 
       - name: Install cross compilers
         if: startsWith(matrix.os, 'ubuntu') && startsWith(matrix.platform, 'arm64')
-        run: sudo apt install -y g++-aarch64-linux-gnu gcc-aarch64-linux-gnu
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-aarch64-linux-gnu gcc-aarch64-linux-gnu
 
       - name: Clone LLVM
         shell: bash
