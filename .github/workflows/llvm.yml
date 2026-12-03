@@ -22,7 +22,7 @@ jobs:
       ACTIONS_ALLOW_UNSECURE_COMMANDS: true
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: lukka/get-cmake@latest
 
       - run: df -h
@@ -74,7 +74,7 @@ jobs:
         run: build/build.sh package_llvm -platform $PLATFORM -configuration $BUILD_CONFIGURATION
 
       - name: 'Upload Artifact'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: llvm-${{ matrix.os }}-${{ matrix.platform }}-${{ matrix.build-cfg }}
           overwrite: true

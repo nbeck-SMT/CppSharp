@@ -34,7 +34,7 @@ jobs:
       EMSCRIPTEN_VERSION: 3.1.65
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -129,7 +129,7 @@ jobs:
       - name: Upload Artifacts
         # We only need a release version of this in the create_package job
         if: matrix.build-cfg == 'Release'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: intermediate-${{ runner.os }}-${{ matrix.build-cfg }}-${{ matrix.platform }}
           retention-days: 7
@@ -150,14 +150,14 @@ jobs:
       BUILD_CONFIGURATION: Release
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           
       - name: Set version
         run: nbgv cloud --all-vars
 
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v7
         with:
           pattern: intermediate*
           merge-multiple: true
@@ -171,7 +171,7 @@ jobs:
         run: build/build.sh pack -configuration $BUILD_CONFIGURATION
 
       - name: Upload package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: CppSharp.nupkg
           path: |
