@@ -323,7 +323,8 @@ class Derived : public Base<Derived>
 };
 
 // Tests the MoveFunctionToClassPass
-class DLL_API common{};
+class DLL_API common
+{};
 
 DLL_API int test(common& s);
 
@@ -391,13 +392,15 @@ void DLL_API f2(void (*)());
 
 // Tests memory leaks in constructors
 //  C#:  Marshal.FreeHGlobal(arg0);
-struct DLL_API TestMemoryLeaks{
-    TestMemoryLeaks(const char* name){}
+struct DLL_API TestMemoryLeaks
+{
+    TestMemoryLeaks(const char* name) {}
 };
 
 // Tests that finalizers are generated
 /* CLI: ~TestFinalizers() */
-struct DLL_API TestFinalizers{};
+struct DLL_API TestFinalizers
+{};
 
 // Tests static classes
 struct DLL_API TestStaticClass
@@ -903,7 +906,8 @@ public:
     } ct;
 };
 
-class DLL_API RefTypeClassPassTry{};
+class DLL_API RefTypeClassPassTry
+{};
 
 void DLL_API funcTryRefTypePtrOut(CS_OUT RefTypeClassPassTry* classTry);
 void DLL_API funcTryRefTypeOut(CS_OUT RefTypeClassPassTry classTry);
@@ -940,7 +944,8 @@ protected:
     void setProperty(int value);
 };
 
-class DLL_API Empty{};
+class DLL_API Empty
+{};
 
 class DLL_API ReturnsEmpty
 {
@@ -948,7 +953,8 @@ public:
     Empty getEmpty();
 };
 
-class DLL_API CS_VALUE_TYPE ValueTypeClassPassTry{};
+class DLL_API CS_VALUE_TYPE ValueTypeClassPassTry
+{};
 
 void DLL_API funcTryValTypePtrOut(CS_OUT ValueTypeClassPassTry* classTry);
 void DLL_API funcTryValTypeOut(CS_OUT ValueTypeClassPassTry classTry);

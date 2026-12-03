@@ -12,9 +12,11 @@ protected:
     ~DeriveProtectedDtor() {}
 };
 
-class DLL_API QString{};
+class DLL_API QString
+{};
 
-class DLL_API T1{};
+class DLL_API T1
+{};
 
 class DLL_API T2
 {
@@ -29,7 +31,8 @@ private:
     int field;
 };
 
-class DLL_API Ignored{};
+class DLL_API Ignored
+{};
 
 template <typename T>
 class HasAbstractReturnPointer
@@ -961,11 +964,13 @@ private:
 class SpecializationOfClassWithNonTypeTemplateArgument : public ClassWithNonTypeTemplateArgument<0>
 {};
 template <std::size_t N>
-class DLL_API FloatArrayF{
-    public :
-        template <typename... V, class = typename std::enable_if_t<sizeof...(V) == N>>
-        FloatArrayF(V... x){}
-
+class DLL_API FloatArrayF
+{
+public:
+    template <typename... V, class = typename std::enable_if_t<sizeof...(V) == N>>
+    FloatArrayF(V... x)
+    {
+    }
 };
 const FloatArrayF<6> I6{ 1., 1., 1., 0., 0., 0. };
 

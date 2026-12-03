@@ -103,18 +103,18 @@ extern "C"
 
         // bool disconnect(Slot slot) { return 0; }
     overload0:
-    {
-        int slot;
-        if (JS_ToInt32(ctx, (int32_t*)&slot, argv[0]))
-            return JS_EXCEPTION;
+        {
+            int slot;
+            if (JS_ToInt32(ctx, (int32_t*)&slot, argv[0]))
+                return JS_EXCEPTION;
 
-        // auto __arg0 = (::Slot)slot;
-        // bool __ret = instance->disconnect(__arg0);
+            // auto __arg0 = (::Slot)slot;
+            // bool __ret = instance->disconnect(__arg0);
 
-        JSValue ____ret = JS_NewBool(ctx, 0);
+            JSValue ____ret = JS_NewBool(ctx, 0);
 
-        return ____ret;
-    }
+            return ____ret;
+        }
     }
 
     // Signal::isEmpty

@@ -11,7 +11,8 @@ enum ColorsEnum
     green,
 };
 
-class DLL_API InBaseLib{};
+class DLL_API InBaseLib
+{};
 } // namespace OverlappingNamespace
 
 

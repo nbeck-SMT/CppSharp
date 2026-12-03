@@ -557,7 +557,8 @@ public:
     virtual int property() = 0;
 };
 
-class DLL_API IgnoredType{};
+class DLL_API IgnoredType
+{};
 
 class DLL_API IgnoredTypeInheritingNonIgnoredWithNoEmptyCtor : public P
 {
@@ -766,7 +767,8 @@ public:
     void setProperty(int value);
 };
 
-class DLL_API TestParamToInterfacePassBaseOne{};
+class DLL_API TestParamToInterfacePassBaseOne
+{};
 
 class DLL_API TestParamToInterfacePassBaseTwo
 {
@@ -1012,8 +1014,9 @@ class DLL_API ClassWithVirtualBase : public virtual Foo
 };
 
 namespace NamespaceA {
-CS_VALUE_TYPE class DLL_API A{};
-}
+CS_VALUE_TYPE class DLL_API A
+{};
+} // namespace NamespaceA
 
 namespace NamespaceB {
 class DLL_API B
@@ -1454,7 +1457,8 @@ public:
     Foo* fixedArrayOfPointers[3];
 };
 
-struct DLL_API CSharp{};
+struct DLL_API CSharp
+{};
 
 static int FOOBAR_CONSTANT = 42;
 
@@ -1624,9 +1628,11 @@ struct DLL_API StructWithEmbeddedArrayOfStructObjectAlignment
     EmbeddedStruct embedded_struct[2];
 };
 
-class DLL_API ProtectedConstructorDestructor{
-    protected :
-        ProtectedConstructorDestructor(){} ~ProtectedConstructorDestructor(){}
+class DLL_API ProtectedConstructorDestructor
+{
+protected:
+    ProtectedConstructorDestructor() {}
+    ~ProtectedConstructorDestructor() {}
 };
 
 DLL_API extern const unsigned ClassCustomTypeAlignmentOffsets[5];

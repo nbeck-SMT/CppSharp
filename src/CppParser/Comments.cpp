@@ -236,8 +236,7 @@ void Parser::HandleComments(const clang::Decl* D, Declaration* Decl)
 
 //-----------------------------------//
 
-static bool IsLocInRange(const clang::SourceManager& SM, clang::SourceLocation Loc,
-                         clang::FileID File, unsigned Begin, unsigned End)
+static bool IsLocInRange(const clang::SourceManager& SM, clang::SourceLocation Loc, clang::FileID File, unsigned Begin, unsigned End)
 {
     if (Loc.isInvalid())
         return false;
