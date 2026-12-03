@@ -223,7 +223,9 @@ function download_llvm()
           "Please upgrade to a newer VS version or compile LLVM manually.")
   end
 
-  local base = "https://github.com/mono/CppSharp/releases/download/CppSharp/"
+  -- Packages are attached to a release tagged after the LLVM commit, e.g. llvm-4618bb.
+  local tag = "llvm-" .. string.sub(get_llvm_rev(), 0, 6)
+  local base = "https://github.com/nbeck-SMT/CppSharp/releases/download/" .. tag .. "/"
   local pkg_name = get_llvm_package_name()
   local archive = pkg_name .. archive_ext
 
