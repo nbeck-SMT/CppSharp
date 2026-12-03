@@ -294,6 +294,7 @@ function cmake(gen, conf, builddir, options)
 		.. ' -DLLVM_BUILD_TOOLS=false'
 		.. ' -DLLVM_ENABLE_DUMP=true'
 		.. ' -DLLVM_ENABLE_PROJECTS="clang;lld"'
+		.. ' -DCLANG_ENABLE_CIR=false'
 		.. ' -DLLVM_INCLUDE_TESTS=false'
 		.. ' -DLLVM_ENABLE_LIBEDIT=false'
 		.. ' -DLLVM_ENABLE_LIBXML2=false'
@@ -626,13 +627,19 @@ function archive_llvm(dir)
 	end
 end
 
+-- The build tree goes in a short folder: MSBuild's file tracker fails on paths
+-- over 260 characters, and the package name made some of them too long.
+function get_llvm_build_path()
+  return path.join(llvm, "build-" .. get_llvm_configuration_name())
+end
+
 if _ACTION == "clone_llvm" then
   clone_llvm()
   os.exit()
 end
 
 if _ACTION == "build_llvm" then
-  local llvm_build = path.join(llvm, get_llvm_package_name())
+  local llvm_build = get_llvm_build_path()
   clean_llvm(llvm_build)
   build_llvm(llvm_build)
   os.exit()
@@ -640,7 +647,7 @@ end
 
 if _ACTION == "package_llvm" then
   local conf = get_llvm_configuration_name()
-  local llvm_build = path.join(llvm, get_llvm_package_name())
+  local llvm_build = get_llvm_build_path()
   local pkg = package_llvm(conf, llvm, llvm_build)
   archive_llvm(pkg)
   os.exit()
