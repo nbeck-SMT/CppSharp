@@ -600,11 +600,11 @@ function package_llvm(conf, llvm_base, llvm_build)
 	local out_lib_dir = out .. "/build/lib"
 	if os.ishost("windows") then
 		os.rmfiles(out_lib_dir, "clang*ARC*.lib")
-		os.rmfiles(out_lib_dir, "clang*Rewrite*.lib")
+		os.rmfiles(out_lib_dir, "clangRewriteFrontend.lib")
 		os.rmfiles(out_lib_dir, "clang*StaticAnalyzer*.lib")
 	else
 		os.rmfiles(out_lib_dir, "libclang*ARC*.a")
-		os.rmfiles(out_lib_dir, "libclang*Rewrite*.a")
+		os.rmfiles(out_lib_dir, "libclangRewriteFrontend.a")
 		os.rmfiles(out_lib_dir, "libclang*StaticAnalyzer*.a")
 	end
 
