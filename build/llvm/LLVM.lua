@@ -498,8 +498,10 @@ function build_llvm(llvm_build)
 		end
 		msbuild('"' .. llvm_sln .. '"', conf, platform)
 	else
+		-- DTRACE=false skips clang's perf-training targets, which need the clang
+		-- driver target that CLANG_TOOL_DRIVER_BUILD=false removes.
 		local options = os.ishost("macosx") and
-			"-DLLVM_ENABLE_LIBCXX=true" or ""
+			"-DLLVM_ENABLE_LIBCXX=true -DDTRACE=false" or ""
 		local is32bits = target_architecture() == "x86"
 		local targetIsArm64 = target_architecture() == "arm64"
 
