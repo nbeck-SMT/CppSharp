@@ -146,7 +146,7 @@ public class CLITests
     }
 
     [Test]
-    public void TestUnsizedArrayParams()
+    public void TestUnsizedArrays()
     {
         Assert.AreEqual(6.0, TestUnsizedArrayParams.Sum(new[] { 1.0, 2.0, 3.0 }, 3));
         Assert.AreEqual(0.0, TestUnsizedArrayParams.Sum(null, 0));
