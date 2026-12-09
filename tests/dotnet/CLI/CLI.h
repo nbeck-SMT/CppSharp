@@ -248,3 +248,17 @@ public:
     static int CountClasses(TestNullPointerParamTarget* targets[], int count) { return count; }
     static const char* Names[];
 };
+
+typedef long long TestConstTypedefId;
+
+// Qualifiers of typedefs are kept, e.g. in references to pointers to const
+class DLL_API TestConstTypedefParams
+{
+public:
+    static int GetIds(TestConstTypedefId const*& ids)
+    {
+        static const TestConstTypedefId values[] = { 4, 5, 6 };
+        ids = values;
+        return 3;
+    }
+};

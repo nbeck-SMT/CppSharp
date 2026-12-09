@@ -129,6 +129,13 @@ public class CLITests
     }
 
     [Test]
+    public unsafe void TestReferenceToPointerToConstTypedef()
+    {
+        long* ids = null;
+        Assert.AreEqual(3, TestConstTypedefParams.GetIds(ids));
+    }
+
+    [Test]
     public void TestUnsizedArrayParams()
     {
         Assert.AreEqual(6.0, TestUnsizedArrayParams.Sum(new[] { 1.0, 2.0, 3.0 }, 3));
