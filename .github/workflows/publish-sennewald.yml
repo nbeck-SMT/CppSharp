@@ -22,6 +22,13 @@ on:
         description: Push the packages to the Sennewald feed (otherwise only upload them as a workflow artifact)
         type: boolean
         default: true
+      target-framework:
+        description: .NET version the packages are built for (consumers need this version or newer)
+        type: choice
+        options:
+          - net10.0
+          - net11.0
+        default: net10.0
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,6 +40,7 @@ env:
   VS_VERSION: "Program Files/Microsoft Visual Studio/18"
   PLATFORM: x64
   BUILD_CONFIGURATION: Release
+  TARGET_FRAMEWORK: ${{ inputs.target-framework }}
   PACKAGE_PREFIX: Sennewald.
   FEED_URL: https://nuget.pkg.github.com/Sennewald/index.json
 
@@ -69,10 +77,19 @@ jobs:
         shell: bash
         run: echo "/c/$VS_VERSION/Enterprise/MSBuild/Current/Bin" >> $GITHUB_PATH
 
+      # The runner's newest SDK may be newer than the target framework, and the
+      # tests need the matching runtime.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ inputs.target-framework == 'net11.0' && '11.0.x' || '10.0.x' }}
+
       - name: Setup
         shell: bash
         run: |
-          build/build.sh generate -platform $PLATFORM -configuration $BUILD_CONFIGURATION
+          # Pass the target framework explicitly: otherwise build.sh takes it from
+          # the newest installed SDK, which is not what consumers target.
+          build/build.sh generate -platform $PLATFORM -configuration $BUILD_CONFIGURATION -target-framework $TARGET_FRAMEWORK
           build/build.sh download_llvm -platform $PLATFORM -configuration $BUILD_CONFIGURATION
 
       - name: Restore
@@ -90,7 +107,12 @@ jobs:
 
       - name: Prepack
         shell: bash
-        run: build/build.sh prepack -platform $PLATFORM -configuration $BUILD_CONFIGURATION
+        run: |
+          build/build.sh prepack -platform $PLATFORM -configuration $BUILD_CONFIGURATION
+          if [ ! -d "artifacts/package/ref/$TARGET_FRAMEWORK" ]; then
+            echo "::error::Expected assemblies for $TARGET_FRAMEWORK, found: $(ls artifacts/package/ref)"
+            exit 1
+          fi
 
       # Same as `build/build.sh pack`, but with the Sennewald package IDs.
       # RepositoryUrl is cleared because Directory.Build.props points it at
