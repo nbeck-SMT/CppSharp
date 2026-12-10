@@ -155,7 +155,12 @@ download_premake()
     premake_url=https://github.com/premake/premake-core/releases/download/v$premake_version/$premake_archive
     curl -L -O $premake_url
     if [ $oshost = "windows" ]; then
-      unzip -o $premake_archive $premake_filename -d "$premake_dir"
+      if command -v unzip &> /dev/null; then
+        unzip -o $premake_archive $premake_filename -d "$premake_dir"
+      else
+        # Not every Git Bash has unzip, but Windows' own tar (bsdtar) extracts zip archives
+        "$(cygpath -u "$SYSTEMROOT")/System32/tar.exe" -xf $premake_archive -C "$premake_dir" $premake_filename
+      fi
     else
       tar -xf $premake_archive -C "$premake_dir" $premake_filename
     fi
