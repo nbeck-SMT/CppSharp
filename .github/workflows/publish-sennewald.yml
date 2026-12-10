@@ -138,7 +138,19 @@ jobs:
         env:
           NUGET_TOKEN: ${{ secrets.NUGET_REGISTRY_PASSWORD }}
         run: |
-          dotnet nuget push "artifacts/nuget/*.nupkg" \
-            --source "$FEED_URL" \
-            --api-key "$NUGET_TOKEN" \
-            --skip-duplicate
+          # Let bash expand the file names: dotnet nuget push does not resolve a
+          # wildcard in a relative path with forward slashes on Windows.
+          shopt -s nullglob
+          packages=(artifacts/nuget/*.nupkg)
+          if [ ${#packages[@]} -eq 0 ]; then
+            echo "::error::No packages found in artifacts/nuget."
+            exit 1
+          fi
+
+          for package in "${packages[@]}"; do
+            echo "Pushing $package"
+            dotnet nuget push "$package" \
+              --source "$FEED_URL" \
+              --api-key "$NUGET_TOKEN" \
+              --skip-duplicate
+          done
