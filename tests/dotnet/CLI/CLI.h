@@ -213,6 +213,19 @@ public:
 
 DLL_API inline int FreeFunctionDefaultArgument(int a, int b = 4) { return a * b; }
 
+// Overloads for default arguments must not make the native call ambiguous
+class DLL_API TestDefaultArgumentsOverloaded
+{
+public:
+    // Calling Same(a) natively is ambiguous, so no Same(int) overload is generated
+    int Same(int a, int b = 10) { return a + b; }
+    int Same(int a) { return -a; }
+
+    // Different(a) with an int resolves to the first one, so Different(int) is generated
+    int Different(int a, int b = 10) { return a + b; }
+    int Different(double d) { return -1; }
+};
+
 // Lists and fixed-size arrays with null and with null elements
 class DLL_API TestNullCollections
 {
