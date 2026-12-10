@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CppSharp.AST;
 using CppSharp.Generators.C;
+using CppSharp.Passes;
 
 namespace CppSharp.Generators.CLI
 {
@@ -27,7 +28,15 @@ namespace CppSharp.Generators.CLI
             return outputs;
         }
 
-        public override bool SetupPasses() => true;
+        public override bool SetupPasses()
+        {
+            // C++/CLI does not allow default arguments on members of managed types,
+            // so generate overloads that let the native call fall back to the C++ defaults.
+            if (Context.Options.GenerateDefaultValuesForArguments)
+                Context.TranslationUnitPasses.AddPass(new GenerateDefaultArgumentOverloadsPass());
+
+            return true;
+        }
 
         public static bool ShouldGenerateClassNativeField(Class @class)
         {

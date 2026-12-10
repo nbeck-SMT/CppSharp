@@ -66,6 +66,48 @@ public class CLITests
     }
 
     [Test]
+    public void TestDefaultArgumentOverloads()
+    {
+        using (var defaults = new TestDefaultArguments())
+        {
+            Assert.AreEqual(3, defaults.Initial);
+
+            Assert.AreEqual(5, defaults.GetValue());
+            Assert.AreEqual(1, defaults.GetValue(1));
+
+            Assert.AreEqual(6, defaults.Sum(1));
+            Assert.AreEqual(14, defaults.Sum(1, 10));
+            Assert.AreEqual(111, defaults.Sum(1, 10, 100));
+
+            Assert.AreEqual(DefaultArgumentsEnum.C, defaults.GetEnum());
+            Assert.AreEqual(DefaultArgumentsEnum.A, defaults.GetEnum(DefaultArgumentsEnum.A));
+
+            Assert.IsTrue(defaults.IsNull());
+            using (var target = new TestNullPointerParamTarget())
+                Assert.IsFalse(defaults.IsNull(target));
+
+            Assert.AreEqual(7, defaults.GetFromValue());
+            Assert.AreEqual("default", defaults.GetString());
+            Assert.AreEqual("other", defaults.GetString("other"));
+
+            Assert.AreEqual(11, TestDefaultArguments.StaticValue());
+            Assert.AreEqual(13, defaults.VirtualValue());
+        }
+
+        using (var defaults = new TestDefaultArguments(9))
+            Assert.AreEqual(9, defaults.Initial);
+
+        using (var derived = new TestDefaultArgumentsDerived())
+        {
+            Assert.AreEqual(113, derived.VirtualValue());
+            Assert.AreEqual(101, derived.VirtualValue(1));
+        }
+
+        Assert.AreEqual(8, CLICool.FreeFunctionDefaultArgument(2));
+        Assert.AreEqual(6, CLICool.FreeFunctionDefaultArgument(2, 3));
+    }
+
+    [Test]
     public void TestNullPointerParameter()
     {
         using (var target = new TestNullPointerParamTarget())

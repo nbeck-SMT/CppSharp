@@ -177,6 +177,42 @@ public:
     bool TakesReference(TestNullPointerParamTarget& target) { return true; }
 };
 
+// Default arguments are generated as overloads omitting the defaulted parameters
+enum class DefaultArgumentsEnum { A, B, C };
+
+struct DLL_API DefaultArgumentsValue
+{
+    DefaultArgumentsValue(int value = 7) : Value(value) {}
+    int Value;
+};
+
+class DLL_API TestDefaultArguments
+{
+public:
+    TestDefaultArguments(int initial = 3) : initial(initial) {}
+    int GetInitial() { return initial; }
+
+    int GetValue(int value = 5) { return value; }
+    int Sum(int a, int b = 2, int c = 3) { return a + b + c; }
+    DefaultArgumentsEnum GetEnum(DefaultArgumentsEnum e = DefaultArgumentsEnum::C) { return e; }
+    bool IsNull(TestNullPointerParamTarget* target = nullptr) { return target == nullptr; }
+    int GetFromValue(const DefaultArgumentsValue& value = DefaultArgumentsValue()) { return value.Value; }
+    std::string GetString(const std::string& s = "default") { return s; }
+    static int StaticValue(int value = 11) { return value; }
+    virtual int VirtualValue(int value = 13) { return value; }
+
+private:
+    int initial;
+};
+
+class DLL_API TestDefaultArgumentsDerived : public TestDefaultArguments
+{
+public:
+    int VirtualValue(int value = 13) override { return value + 100; }
+};
+
+DLL_API inline int FreeFunctionDefaultArgument(int a, int b = 4) { return a * b; }
+
 // Lists and fixed-size arrays with null and with null elements
 class DLL_API TestNullCollections
 {
