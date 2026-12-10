@@ -108,6 +108,20 @@ public class CLITests
     }
 
     [Test]
+    public void TestDefaultArgumentOverloadsWithNativeOverloads()
+    {
+        using (var overloaded = new TestDefaultArgumentsOverloaded())
+        {
+            Assert.AreEqual(3, overloaded.Same(1, 2));
+            Assert.IsNull(typeof(TestDefaultArgumentsOverloaded).GetMethod("Same", new[] { typeof(int) }));
+
+            Assert.AreEqual(11, overloaded.Different(1));
+            Assert.AreEqual(3, overloaded.Different(1, 2));
+            Assert.AreEqual(-1, overloaded.Different(1.5));
+        }
+    }
+
+    [Test]
     public void TestNullPointerParameter()
     {
         using (var target = new TestNullPointerParamTarget())

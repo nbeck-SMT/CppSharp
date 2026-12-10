@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using CppSharp.AST;
+using CppSharp.AST.Extensions;
 
 namespace CppSharp.Passes
 {
@@ -66,8 +67,87 @@ namespace CppSharp.Passes
                     f.Name == function.Name && HasSameParameters(f, function, count)))
                     continue;
 
+                if (IsNativeCallAmbiguous(function, count))
+                    continue;
+
                 yield return CreateOverload(function, count);
             }
+        }
+
+        /// <summary>
+        /// Checks whether calling the native function with only its first
+        /// <paramref name="count"/> arguments could resolve to another native overload.
+        /// The overload passes arguments of exactly its own parameter types, so it is
+        /// an exact match and only another overload taking the same types (ignoring
+        /// references and const) can tie with it, or win, in C++ overload resolution.
+        /// Ignored overloads are included: they are still visible to the C++ compiler.
+        /// </summary>
+        private static bool IsNativeCallAmbiguous(Function function, int count)
+        {
+            var nativeNamespace = function.OriginalNamespace ?? function.Namespace;
+
+            // A function template with the same name can match any arguments.
+            if (nativeNamespace.Templates.OfType<FunctionTemplate>().Any(
+                    t => t.OriginalName == function.OriginalName))
+                return true;
+
+            var siblings = NativeFunctions(function.Namespace)
+                .Concat(NativeFunctions(nativeNamespace))
+                .Distinct()
+                .Where(f => f != function && f.SynthKind == FunctionSynthKind.None &&
+                    f.OriginalName == function.OriginalName &&
+                    (f.OriginalNamespace ?? f.Namespace) == nativeNamespace);
+
+            foreach (var sibling in siblings)
+            {
+                var parameters = sibling.Parameters
+                    .Where(p => p.Kind != ParameterKind.IndirectReturnType).ToList();
+                var required = parameters.Count(p => !p.HasDefaultValue);
+                if (count < required || (count > parameters.Count && !sibling.IsVariadic))
+                    continue;
+
+                var sameTypes = true;
+                for (var i = 0; i < count && i < parameters.Count; i++)
+                {
+                    if (!IsSameNativeType(function.Parameters[i].Type, parameters[i].Type))
+                    {
+                        sameTypes = false;
+                        break;
+                    }
+                }
+
+                if (sameTypes)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static IEnumerable<Function> NativeFunctions(DeclarationContext context)
+        {
+            if (context == null)
+                return Enumerable.Empty<Function>();
+
+            var functions = context.Functions;
+            return context is Class @class ? functions.Concat(@class.Methods) : functions;
+        }
+
+        private static bool IsSameNativeType(Type type, Type other)
+        {
+            type = type.Desugar();
+            other = other.Desugar();
+
+            // A reference binds to an argument of the referenced type as an exact match.
+            if (type is PointerType { IsReference: true } reference)
+                return IsSameNativeType(reference.Pointee, other);
+            if (other is PointerType { IsReference: true } otherReference)
+                return IsSameNativeType(type, otherReference.Pointee);
+
+            // Adding const to the pointee is a qualification adjustment, also an exact match.
+            if (type is PointerType pointer && other is PointerType otherPointer)
+                return IsSameNativeType(pointer.Pointee, otherPointer.Pointee);
+
+            return type.Equals(other);
         }
 
         private static bool ShouldGenerateOverloads(Function function)
