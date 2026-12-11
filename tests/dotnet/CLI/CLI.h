@@ -229,6 +229,15 @@ public:
     // Different(a) with an int resolves to the first one, so Different(int) is generated
     int Different(int a, int b = 10) { return a + b; }
     int Different(double d) { return -1; }
+
+    // The template needs three arguments, so it does not compete with Observe(event)
+    int Observe(int event, int observer = 1) { return event + observer; }
+
+    // A parameterless overload would hide Object::ToString()
+    std::string ToString(int precision = 6) { return std::to_string(precision); }
+
+private:
+    template <class T> int Observe(int event, T observer, T other) { return -1; }
 };
 
 // Lists and fixed-size arrays with null and with null elements

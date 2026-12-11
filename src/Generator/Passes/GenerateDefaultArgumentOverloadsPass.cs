@@ -70,8 +70,26 @@ namespace CppSharp.Passes
                 if (IsNativeCallAmbiguous(function, count))
                     continue;
 
+                if (HidesObjectMember(function, count))
+                    continue;
+
                 yield return CreateOverload(function, count);
             }
+        }
+
+        private static readonly HashSet<string> parameterlessObjectMembers =
+            new HashSet<string> { "ToString", "GetHashCode", "GetType" };
+
+        /// <summary>
+        /// Checks whether the overload would take the signature of a System.Object member,
+        /// e.g. ToString() for vtkVariant::ToString(int formatting = DEFAULT_FORMATTING,
+        /// int precision = 6): it would hide or clash with the member every managed object has.
+        /// </summary>
+        private static bool HidesObjectMember(Function function, int count)
+        {
+            var managedCount = function is Method { Conversion: MethodConversionKind.FunctionToInstanceMethod }
+                ? count - 1 : count;
+            return managedCount == 0 && parameterlessObjectMembers.Contains(function.Name);
         }
 
         /// <summary>
@@ -86,11 +104,6 @@ namespace CppSharp.Passes
         {
             var nativeNamespace = function.OriginalNamespace ?? function.Namespace;
 
-            // A function template with the same name can match any arguments.
-            if (nativeNamespace.Templates.OfType<FunctionTemplate>().Any(
-                    t => t.OriginalName == function.OriginalName))
-                return true;
-
             var siblings = NativeFunctions(function.Namespace)
                 .Concat(NativeFunctions(nativeNamespace))
                 .Distinct()
@@ -98,29 +111,49 @@ namespace CppSharp.Passes
                     f.OriginalName == function.OriginalName &&
                     (f.OriginalNamespace ?? f.Namespace) == nativeNamespace);
 
-            foreach (var sibling in siblings)
+            if (siblings.Any(sibling => CanTakeSameArguments(function, count, sibling)))
+                return true;
+
+            // Function templates of the same name, e.g. the vtkObject::AddObserver templates
+            // taking a member function pointer, compete only if they take that many arguments.
+            foreach (var template in nativeNamespace.Templates.OfType<FunctionTemplate>()
+                .Where(t => t.OriginalName == function.OriginalName))
             {
-                var parameters = sibling.Parameters
-                    .Where(p => p.Kind != ParameterKind.IndirectReturnType).ToList();
-                var required = parameters.Count(p => !p.HasDefaultValue);
-                if (count < required || (count > parameters.Count && !sibling.IsVariadic))
-                    continue;
-
-                var sameTypes = true;
-                for (var i = 0; i < count && i < parameters.Count; i++)
-                {
-                    if (!IsSameNativeType(function.Parameters[i].Type, parameters[i].Type))
-                    {
-                        sameTypes = false;
-                        break;
-                    }
-                }
-
-                if (sameTypes)
+                // Without the templated declaration nothing is known about its parameters.
+                if (template.TemplatedFunction == null ||
+                    CanTakeSameArguments(function, count, template.TemplatedFunction))
                     return true;
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Checks whether <paramref name="other"/> accepts <paramref name="count"/> arguments
+        /// of the types of the first parameters of <paramref name="function"/> as an exact
+        /// match. Parameters of a template type match any argument.
+        /// </summary>
+        private static bool CanTakeSameArguments(Function function, int count, Function other)
+        {
+            var parameters = other.Parameters
+                .Where(p => p.Kind != ParameterKind.IndirectReturnType).ToList();
+            var isPack = parameters.Any(p => p.Type.Desugar() is PackExpansionType);
+            var required = parameters.Count(p => !p.HasDefaultValue &&
+                !(p.Type.Desugar() is PackExpansionType));
+            if (count < required || (count > parameters.Count && !other.IsVariadic && !isPack))
+                return false;
+
+            for (var i = 0; i < count && i < parameters.Count; i++)
+            {
+                var type = parameters[i].Type;
+                if (type.IsDependent || type.Desugar() is PackExpansionType)
+                    continue;
+
+                if (!IsSameNativeType(function.Parameters[i].Type, type))
+                    return false;
+            }
+
+            return true;
         }
 
         private static IEnumerable<Function> NativeFunctions(DeclarationContext context)

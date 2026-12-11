@@ -124,6 +124,13 @@ public class CLITests
             Assert.AreEqual(11, overloaded.Different(1));
             Assert.AreEqual(3, overloaded.Different(1, 2));
             Assert.AreEqual(-1, overloaded.Different(1.5));
+
+            Assert.AreEqual(6, overloaded.Observe(5));
+            Assert.AreEqual(7, overloaded.Observe(5, 2));
+
+            Assert.AreEqual("3", overloaded.ToString(3));
+            var toString = typeof(TestDefaultArgumentsOverloaded).GetMethod("ToString", Type.EmptyTypes);
+            Assert.AreEqual(typeof(object), toString.GetBaseDefinition().DeclaringType);
         }
     }
 
