@@ -200,6 +200,8 @@ public:
     std::string GetString(const std::string& s = "default") { return s; }
     static int StaticValue(int value = 11) { return value; }
     virtual int VirtualValue(int value = 13) { return value; }
+    virtual int ChangedDefault(int value = 1) { return value; }
+    virtual int OverrideWithoutDefault(int value = 3) { return value; }
 
 private:
     int initial;
@@ -209,6 +211,9 @@ class DLL_API TestDefaultArgumentsDerived : public TestDefaultArguments
 {
 public:
     int VirtualValue(int value = 13) override { return value + 100; }
+    // C++ takes the default from the static type, so the overloads must too
+    int ChangedDefault(int value = 2) override { return value + 100; }
+    int OverrideWithoutDefault(int value) override { return value + 100; }
 };
 
 DLL_API inline int FreeFunctionDefaultArgument(int a, int b = 4) { return a * b; }

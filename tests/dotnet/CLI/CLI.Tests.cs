@@ -101,6 +101,12 @@ public class CLITests
         {
             Assert.AreEqual(113, derived.VirtualValue());
             Assert.AreEqual(101, derived.VirtualValue(1));
+
+            // The default comes from the static type, as in C++
+            Assert.AreEqual(102, derived.ChangedDefault());
+            Assert.AreEqual(101, ((TestDefaultArguments)derived).ChangedDefault());
+            // Without a default of its own the override uses the base's
+            Assert.AreEqual(103, derived.OverrideWithoutDefault());
         }
 
         Assert.AreEqual(8, CLICool.FreeFunctionDefaultArgument(2));

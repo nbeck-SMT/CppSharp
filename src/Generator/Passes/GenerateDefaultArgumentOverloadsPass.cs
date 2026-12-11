@@ -165,10 +165,11 @@ namespace CppSharp.Passes
                     method.OperatorKind == CXXOperatorKind.ExplicitConversion)
                     return false;
 
-                // The overloads generated for the overridden base method are inherited, and
-                // calling them dispatches virtually to the override on the native side.
-                if (method.IsGeneratedOverride())
-                    return false;
+                // Overrides get their own overloads: C++ takes default arguments from the
+                // static type, and an override may declare different ones than the base,
+                // e.g. vtkDataSetAttributes::CopyAllOn(int ctype = ALLCOPY) overriding
+                // vtkFieldData::CopyAllOn(int unused = 0). An override without defaults of
+                // its own has none here and keeps using the base's overloads, as in C++.
             }
 
             return true;
@@ -198,6 +199,8 @@ namespace CppSharp.Passes
                     IsPure = false,
                     IsFinal = false
                 };
+                // The overload is a new, non-virtual method, even next to an override.
+                ((Method)overload).OverriddenMethods.Clear();
             }
             else
             {
